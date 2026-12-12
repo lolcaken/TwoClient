@@ -6,6 +6,7 @@ mod cluster;
 mod error;
 mod manager;
 mod options;
+pub mod performance;
 mod profile;
 mod stage;
 
