@@ -1,0 +1,99 @@
+name: CI
+
+# TwoClient's own pipeline. Read-only, no publishing, no signing, no secrets.
+# Unsigned Windows artifacts below are CI evidence only (see docs/RELEASE.md).
+
+on:
+  push:
+    branches: [main, codex/twoclient]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    # Report-only until the inherited upstream formatting baseline (526 hunks
+    # under rustfmt 1.98.1) is normalized in its own commit. See
+    # docs/audit/baseline/BASELINE.md.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.98.1
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.98.1
+        with:
+          components: clippy
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+      # No -D warnings: upstream warnings are baselined, errors still fail.
+      - run: cargo clippy --workspace --all-targets --locked -j 2
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.98.1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-test-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-test-
+            ${{ runner.os }}-cargo-
+      - run: cargo test --workspace --locked -j 2
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.98.1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-release-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-release-
+      # Thin LTO override: upstream fat LTO OOMs the link step on 16 GB hosts
+      # (docs/audit/baseline/BASELINE.md). Deviation is CI-only; the committed
+      # release profile is unchanged.
+      - name: Build TwoClient.exe (unsigned, thin LTO)
+        env:
+          CARGO_PROFILE_RELEASE_LTO: thin
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        run: cargo build --release -p twoclient_app --locked -j 2
+      - name: Dependency inventory
+        run: cargo tree --locked --prefix none > dependencies.txt
+      - name: Upload unsigned artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TwoClient-unsigned-dev
+          path: |
+            target/release/TwoClient.exe
+            dependencies.txt
+          if-no-files-found: error

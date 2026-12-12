@@ -1,11 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Discord
-    about: Ask questions or share feature requests on our Discord Server.
-    url: https://polyfrost.org/discord
-  - name: Polyfrost Documentation
-    about: Useful documentation about Polyfrost, OneConfig, and other Polyfrost projects.
-    url: https://docs.polyfrost.org
-  - name: Polyfrost Docs^2
-    about: Useful documentation about how you can contribute to Polyfrost projects.
-    url: https://contributing.polyfrost.org
+  - name: TwoClient documentation
+    about: Build instructions, performance notes and compatibility matrices live in the repository docs.
+    url: https://github.com/lolcaken/TwoClient/tree/main/docs
+  - name: Upstream OneLauncher
+    about: TwoClient is an independent fork of Polyfrost OneLauncher; upstream issues belong upstream.
+    url: https://github.com/Polyfrost/OneLauncher/issues

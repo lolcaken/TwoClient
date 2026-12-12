@@ -58,6 +58,21 @@ def find_crt_dir(arch: str) -> Path:
 
 
 def collect(crt_dir: Path, out_dir: Path) -> list[Path]:
+    # F14 guard: this helper recursively deletes out_dir, so it may only ever
+    # target the build staging tree under <repo>/target, never the repo root,
+    # the CRT source, or paths overlapping either.
+    out_dir = out_dir.resolve()
+    crt_dir = crt_dir.resolve()
+    staging_root = (REPO_ROOT / "target").resolve()
+    if not out_dir.is_relative_to(staging_root) or out_dir == staging_root:
+        sys.exit(f"error: --out-dir must be inside {staging_root}, got {out_dir}")
+    if (
+        out_dir == crt_dir
+        or crt_dir.is_relative_to(out_dir)
+        or out_dir.is_relative_to(crt_dir)
+    ):
+        sys.exit("error: --out-dir overlaps the CRT source directory")
+
     dlls = sorted(crt_dir.glob("*.dll"))
     if not dlls:
         sys.exit(f"error: no DLLs in {crt_dir}")
