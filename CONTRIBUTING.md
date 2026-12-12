@@ -1,4 +1,4 @@
-# Contributing to TwoClient/TwoClient
+# Contributing to TwoClient
 
 Welcome!
 
@@ -21,7 +21,7 @@ To familiarize yourself with the project, please read the [README]. Here are som
 
 #### Creating a New Issue
 
-If you come across an issue or have a feature request for TwoClient/TwoClient, please [search if a related issue has already been reported]. If no relevant issue exists, you can open a new issue using the appropriate [issue form].
+If you come across an issue or have a feature request for TwoClient, please [search if a related issue has already been reported]. If no relevant issue exists, you can open a new issue using the appropriate [issue form].
 
 #### Solving an Issue
 
@@ -37,9 +37,9 @@ is via [rustup].
 
 To make changes locally, follow these steps:
 
-1. Clone the repository: `git clone https://github.com/Polyfrost/TwoClient`
+1. Clone the repository: `git clone https://github.com/lolcaken/TwoClient`
 2. Navigate to the project directory: `cd TwoClient`
-3. Configure your system environment for TwoClient/TwoClient development:
+3. Configure your system environment for TwoClient development:
    1. Install a Rust toolchain that supports edition 2024: `rustup toolchain install stable`
    2. Freya renders with [Skia]; on Linux you may also need system libraries such as a C
       compiler, `pkg-config`, and the usual GUI/graphics dev packages. See the
@@ -64,9 +64,9 @@ Installers are built with [cargo-packager] (config in
 - `cargo build --release -p twoclient_app`
 - `cargo packager --release -p twoclient_app --formats <nsis|app,dmg|deb,appimage>`
 
-Releases are cut by dispatching the `TwoClient Release Build` GitHub Actions
-workflow. See the **Packaging / Releasing** section of the [README] for details
-and per-OS prerequisites.
+There is no publishing workflow yet: signing and release hosting are not
+configured. CI (`.github/workflows/ci.yml`) builds an unsigned Windows
+artifact for verification only. See [docs/RELEASE.md](docs/RELEASE.md).
 
 ### Pull Request
 
@@ -111,7 +111,7 @@ This CONTRIBUTING.md file was inspired by the [`github/docs` CONTRIBUTING.md] fi
 [Freya setup guide]: https://book.freyaui.dev/setup.html
 [`cargo`]: https://doc.rust-lang.org/cargo/getting-started/installation.html
 [rustup]: https://rustup.rs/
-[Labels]: https://github.com/Polyfrost/TwoClient/labels
+[Labels]: https://github.com/lolcaken/TwoClient/labels
 [The Rust Book]: https://doc.rust-lang.org/book/
 [The `cargo` CLI]: https://doc.rust-lang.org/cargo/
 [Collaborating with pull requests]: https://docs.github.com/en/github/collaborating-with-pull-requests
@@ -121,8 +121,8 @@ This CONTRIBUTING.md file was inspired by the [`github/docs` CONTRIBUTING.md] fi
 [Code of Conduct]: ./CODE_OF_CONDUCT.md
 [README]: ./README.md
 [search if a related issue has already been reported]: https://docs.github.com/en/github/searching-for-information-on-github/searching-on-github/searching-issues-and-pull-requests#search-by-the-title-body-or-comments
-[issue form]: https://github.com/Polyfrost/TwoClient/issues/new/choose
-[existing issues]: https://github.com/Polyfrost/TwoClient/issues
+[issue form]: https://github.com/lolcaken/TwoClient/issues/new/choose
+[existing issues]: https://github.com/lolcaken/TwoClient/issues
 [`github/docs` CONTRIBUTING.md]: https://github.com/github/docs/blob/main/CONTRIBUTING.md
 [link your PR to the issue]: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue
 [allow maintainer edits]: https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/allowing-changes-to-a-pull-request-branch-created-from-a-fork

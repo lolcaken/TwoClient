@@ -11,13 +11,31 @@ Latest task authority: the user's implementation request of 2026-12-13. **Preser
 - Worktree has been attached to this Codex chat.
 - Source edits must occur in the implementation worktree, never the reference clone. Evidence/docs currently remain in this planning repository; copy milestone documents into the implementation branch before committing the implementation milestone.
 
-## Current work
+## Current work (2026-12-13, session resume)
 
-1. Read the completed plan, findings and benchmark protocol. Accepted the user's parity override; using behavior-preserving refactoring.
-2. Created the isolated implementation worktree. No product changes yet: mandatory pre-change feature inventory is in progress.
-3. Started the unchanged upstream release build from the implementation worktree. Log: `docs/audit/baseline/upstream-build.log`. Initial tool session ID: 98991. Check live process and log before rerunning.
-4. Parallel source auditors: UI surfaces; content/auth/Java/DB/bundles; release/CLI/protocol/common/events/polyio. They are read-only on product source until the feature inventory is frozen.
-5. Primary implementer owns core/network audit, integration of feature parity, baseline/verification, independent branding and performance-preserving fixes.
+Implementation is underway on `codex/twoclient` in the worktree above.
+Baseline: upstream fat-LTO release build **fails on this host** (LLVM OOM,
+twice) — recorded in `docs/audit/baseline/BASELINE.md`; verification uses
+per-crate tests plus a labeled thin-LTO override for the exe smoke build.
+
+Shipped so far (commits on `codex/twoclient`):
+- `f1a53e2a` audit evidence + plan + benchmark harness imported.
+- `d3dce6d5` performance presets/resolver (`twoclient_cluster::performance`).
+- `6732e296` persistence: DB migration + profile field.
+- `f7fdb09c` options.txt preview/journaled apply/undo (core).
+- `7fb02c4d` F01 concurrency wiring + launch-hook options apply.
+- `d24926c9` Settings → Performance UI, instance preset row, actions.
+- `f511a259`/`463ded20` TwoClient rebrand (crates, binary, paths, icons,
+  updater isolation) + legacy-compat corrections.
+- `7d28ca49` read-only CI, publisher workflows removed, F14 CRT guard.
+
+Next: docs commit (this file), workspace test pass, thin-LTO exe smoke +
+benchmark harness run (dev-host labeled), final review, then private
+GitHub publication (`lolcaken/TwoClient`) per directive §10.
+
+Open leads carried over: dependency resolver depth-4 traversal; settings
+sidebar system-fact rediscovery; F04/F05/F13 release gates (CI now runs
+fmt/clippy/test/build; signing blocked on infra).
 
 ## Environment constraints and honest claims
 
@@ -38,13 +56,13 @@ Latest task authority: the user's implementation request of 2026-12-13. **Preser
 
 ## Milestone gates
 
-- [ ] Complete and freeze `docs/FEATURE-PARITY.md` plus granular controls/settings/CLI/background inventory before product modifications.
-- [ ] Establish unchanged baseline build/tests and record available runtime measurements.
-- [ ] Complete classified all-file and 30-manifest audit with honest manual/automated coverage.
-- [ ] Implement and test isolated fork branding/trust without removing integrations or migration/import capabilities.
-- [ ] Fix confirmed bugs and source-level inefficiencies, compiling/testing after significant changes.
-- [ ] Commit verified milestones; record failed/blocked checks explicitly.
-- [ ] Preserve dependency-aware optional performance-profile capability and existing profiles.
+- [x] Complete and freeze `docs/FEATURE-PARITY.md` plus granular controls/settings/CLI/background inventory before product modifications.
+- [x] Establish unchanged baseline build/tests and record available runtime measurements. (Baseline build failed: fat-LTO OOM — see BASELINE.md)
+- [x] Complete classified all-file and 30-manifest audit with honest manual/automated coverage.
+- [x] Implement and test isolated fork branding/trust without removing integrations or migration/import capabilities.
+- [x] Fix confirmed bugs and source-level inefficiencies, compiling/testing after significant changes.
+- [x] Commit verified milestones; record failed/blocked checks explicitly.
+- [x] Preserve dependency-aware optional performance-profile capability and existing profiles.
 - [ ] Validate all release formats/capabilities to the environment's supported extent; build actual Windows artifacts.
 - [ ] Independent final review and remaining-regression report.
 

@@ -1,3 +1,37 @@
+## Unreleased — TwoClient fork
+
+TwoClient is an independent fork of OneLauncher 2.14.1 (below). Upstream
+history is preserved unchanged.
+
+### Features
+
+- Settings → Performance: hardware-aware presets (Potato, Low-End,
+  Competitive, Balanced, Battery Saver, Extreme) with field-level Custom
+  overrides, Auto Tune recommendation, exact preview, journaled Apply with
+  Undo, and Restore defaults. Instance-level preset selection in instance
+  settings. Values re-apply at launch; global changes reach inheriting
+  instances only.
+- Ultra-Light during gameplay toggle and a working download-concurrency
+  setting (previously saved but unused).
+
+### Identity
+
+- Rebranded to TwoClient throughout: crates (`twoclient_*`), executable
+  (`TwoClient.exe`), data directories, deep-link scheme, env prefix
+  (`TWOCLIENT_`), icons, and installer metadata. Side-by-side with
+  OneClient; legacy OneClient share codes and `ONECLIENT_SETTING_` env
+  names remain accepted.
+- Updater trust isolated: upstream endpoints/keys removed; updates stay
+  disabled until a TwoClient channel is configured. Built-in crash-report
+  DSN removed.
+
+### Fixes
+
+- Saved download-concurrency setting now controls the real request
+  semaphore (was disconnected).
+- `distribution/windows/bundle-crt.py` refuses output directories outside
+  the build staging tree before deleting anything (F14).
+
 ## 2.14.1 (2026-12-04)
 
 ### Fixes

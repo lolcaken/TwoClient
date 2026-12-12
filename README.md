@@ -1,108 +1,201 @@
 <div align="center">
 
-<img src=".github/media/RepoBanner.png" alt="Repository Banner" />
+<img src="packages/twoclient_app/icons/icon.png" alt="TwoClient icon" width="128" />
 
-# TwoClient  |  TwoClient
-The monorepo containing the code for TwoClient, TwoClient, and their core backend.
+# TwoClient
 
-TwoClient is a Minecraft client featuring fully 100% open-source components, offering many packaged and pre-configured mods in one click.
+A lightweight, performance-focused Minecraft launcher and client, engineered
+for low-end laptops, integrated graphics, and memory-constrained systems.
+
+[![CI](https://github.com/lolcaken/TwoClient/actions/workflows/ci.yml/badge.svg)](https://github.com/lolcaken/TwoClient/actions/workflows/ci.yml)
+
+TwoClient is an independent fork of [Polyfrost OneLauncher](https://github.com/Polyfrost/OneLauncher)
+(OneClient), GPL-3.0-only. Upstream attribution and licenses are preserved;
+see [Credits](#credits) and `THIRD_PARTY_NOTICES.md`.
 
 </div>
 
-## Installing
+## Status
 
-You can install the latest release of TwoClient from our website: [https://polyfrost.org/projects/twoclient](https://polyfrost.org/projects/twoclient)
-as well as our [GitHub releases](https://github.com/Polyfrost/TwoClient/releases/latest).
+TwoClient builds and runs from source. There is **no signed installer and no
+auto-update channel yet**: the updater ships disabled until a TwoClient
+signing key and release hosting are configured (see
+[docs/RELEASE.md](docs/RELEASE.md)). CI produces an unsigned development
+artifact on GitHub Actions for verification only — do not treat it as a
+release build.
 
-| Windows (x86_64 & ARM64) | macOS (Intel & Apple Silicon) | Linux (x86_64)                                          |
-|--------------------------|-------------------------------|---------------------------------------------------------|
-| Installer 🔄      | DMG 🔄                        | AppImage 🔄                                             |
-|                  | App Bundle 🔄                 | DEB                                                     |
-|                  |                               | RPM                                                     |
-|                  |                               | *[RPM (COPR)](https://copr.fedorainfracloud.org/coprs/polyfrost/TwoClient/) 🔄 |
-|                  |                               | [AUR](https://aur.archlinux.org/packages/twoclient-bin)|
-|                  |                               | Flatpak|
+Primary development target:
 
-> 🔄 = Has support for autoupdating built-in
+| Component | Reference hardware |
+| --- | --- |
+| CPU | Intel Core i5-8265U (4 cores / 8 threads) |
+| GPU | Intel UHD Graphics 620 (integrated, shared memory) |
+| RAM | 8 GB system memory (shared with the GPU; the "4 GB VRAM" some tools report is a shared limit, not additional memory) |
+| OS | Windows 10 / 11 x64 |
 
-<details>
+Secondary targets: older Intel HD/UHD integrated graphics, older low-power
+i3/i5 and AMD integrated systems, 4 GB RAM machines for light instances, and
+HDD or SATA SSD storage. Performance numbers for the reference laptop are
+**not yet measured** — see [Benchmarks](#benchmarks). Nothing in this README
+claims a specific FPS.
 
-<summary><h3>Flatpak Installation</h3></summary>
+## Features
 
-On most big distros, you can just double-click the .flatpak file to install it. You can also:
-1. First, navigate to the folder the .flatpak was downloaded in: (e.g. Downloads)
+Everything upstream OneLauncher ships is preserved (accounts, instances,
+loaders, mods/bundles, resource packs, servers, saves, logs, CLI,
+accessibility, offline use) — see [docs/FEATURE-PARITY.md](docs/FEATURE-PARITY.md)
+for the per-feature ledger. TwoClient adds:
+
+- **Settings → Performance** with hardware-aware presets (Potato, Low-End,
+  Competitive, Balanced, Battery Saver, Extreme, plus field-level Custom
+  overrides), a read-only preview of exact `options.txt` + heap changes,
+  journaled Apply with Undo, and Restore defaults.
+- **Auto Tune recommendation** — labeled as a hardware-based estimate, never
+  as a measured FPS claim.
+- **Instance → Performance preset** (Inherit / preset / Custom) in instance
+  settings, with one resolver shared by preview, validation and launch.
+- **Ultra-Light during gameplay** — hide the launcher while playing, disable
+  decorative animation/background, restore on exit.
+- **Working download-concurrency control** (upstream saved this setting but
+  never used it). Applies immediately, clamped to 1–64.
+- **Independent identity**: separate app data, updater trust (disabled until
+  configured), executable metadata, icons, and env-var prefix
+  (`TWOCLIENT_`). TwoClient installs side-by-side with OneClient without
+  touching its data. Explicit copy-based import from OneClient is available
+  in onboarding; credentials are never copied by import.
+
+TwoClient develops **no custom Minecraft mods**. Optimization comes from the
+existing open-source mod bundles (Sodium, Lithium, FerriteCore, …),
+version-pinned and hash-verified upstream — see
+[docs/OPTIMIZATION-MODS.md](docs/OPTIMIZATION-MODS.md).
+
+## Performance profiles
+
+| Profile | Render / sim distance | FPS cap (initial) | Intent |
+| --- | --- | --- | --- |
+| Potato | 4 / 4 | 30 | Fastest settings; minimal particles, clouds/entity shadows off |
+| Low-End | 6 / 5 | 60 | First recommendation on the 8 GB reference laptop |
+| Competitive | 6 / 5 | 60 (compare uncapped) | Reduced effects, VSync off, pacing-focused |
+| Balanced | 8 / 5 | 60 | Native resolution, moderate effects |
+| Battery Saver | 5 / 5 | 30 | Reduced load and background work |
+| Extreme | 4 / 2 | Unlimited (game setting kept) | Maximum FPS candidate for weak integrated GPUs |
+| Custom | your values | your values | Field-level overrides win over any preset |
+
+Full details: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+## System requirements
+
+| | Minimum (light instances) | Recommended |
+| --- | --- | --- |
+| OS | Windows 10 22H2 x64 | Windows 11 x64 |
+| CPU | 2 cores / 4 threads | Intel Core i5-8265U class or better |
+| GPU | Intel HD 520-class integrated | Intel UHD 620 or better |
+| RAM | 4 GB (Potato profile, small instances only) | 8 GB |
+| Disk | 5 GB free for launcher + one instance | SSD recommended; HDD works |
+
+Supported Minecraft versions/loaders are exactly the upstream catalog
+(1.8.9 Ornithe; 1.21.1, 1.21.10, 1.21.11, 26.1.2–26.4 Fabric). Bundles
+currently declare Java 25. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+
+## Installation
+
+No signed installer is published yet. Options today:
+
+1. **From source** — see [Building](#building). Produces
+   `target/release/TwoClient.exe` (unsigned).
+2. **CI artifact** — the `build-windows` job in
+   [CI](https://github.com/lolcaken/TwoClient/actions/workflows/ci.yml)
+   uploads an unsigned `TwoClient.exe` on each run. Development builds only;
+   Windows SmartScreen will warn.
+
+The planned release artifacts are `TwoClient-Setup.exe` (installer) and
+`TwoClient-Portable.zip`; neither exists yet. See
+[docs/RELEASE.md](docs/RELEASE.md).
+
+## Building
+
+Prerequisites: Windows 10/11 x64, Visual Studio 2022 (MSVC v143 tools +
+Windows SDK), Rust (workspace `rust-version = 1.97`; development used
+1.98.1). Full instructions: [docs/BUILDING.md](docs/BUILDING.md).
+
+```powershell
+cargo test --workspace --locked
+cargo build --release -p twoclient_app --locked
 ```
-cd Downloads
-```
-2. You can then install the package: (change filename with the one you downloaded)
-```
-flatpak install ./TwoClient_2.11.0_linux_x86_64.flatpak 
-```
-</details>
-<details>
 
-<summary><h3>COPR Installation</h3></summary>
+Note: the upstream fat-LTO release profile OOMs the link step on 16 GB
+hosts. For local verification builds use the labeled thin-LTO override in
+[docs/BUILDING.md](docs/BUILDING.md); the committed release profile is
+unchanged.
 
-On supported distributions (RHEL, Fedora, etc.), you can make use of the Fedora COPR instead of using the AppImage or manually installing the RPM file.
-1. First, you have to enable the repository:
-```
-sudo dnf copr enable polyfrost/TwoClient
-```
-2. You can then install the package:
-```
-sudo dnf install twoclient-bin
-```
+## Architecture
 
-</details>
+Rust workspace (Freya/Skia GUI), 17 crates under `packages/twoclient_*`
+plus `twoclient_io`. Overview: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Benchmarks
+
+Methodology: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Harness:
+`benchmarks/measure-launcher.ps1`. No benchmark results are published yet:
+the upstream baseline binary could not be linked on the development host
+(fat-LTO OOM, recorded in `docs/audit/baseline/BASELINE.md`), and the
+reference laptop has not been measured. FPS, frame-time and memory claims
+will only appear here with raw data and the exact scenario that produced
+them.
+
+## Troubleshooting
+
+- **Settings preview says an option is missing** — older game versions
+  lack some keys (e.g. simulation distance). The preview skips them with a
+  reason; nothing is invented.
+- **"options.txt changed since the preview"** — the file changed between
+  preview and Apply. Nothing was written; review and apply again. Close
+  Minecraft before applying: the game overwrites `options.txt` on exit.
+- **Heap conflict warnings** — a `-Xmx` already present in your JVM
+  arguments would duplicate the launcher heap argument. Remove it from
+  JVM Arguments or clear the preset heap.
+- **Start the game once first** — `options.txt` is created by the game on
+  first launch; performance previews need it.
+
+More: [docs/BUILDING.md](docs/BUILDING.md), `docs/audit/FINDINGS.md`.
+
+## Known limitations
+
+- No signed installer, no auto-update channel (disabled by design until
+  configured).
+- Bundle/mod metadata is still served from upstream-hosted catalogs
+  (functional dependency, documented in
+  [docs/REBRANDING-AUDIT.md](docs/REBRANDING-AUDIT.md)).
+- macOS/Linux packaging is deferred; the codebase remains portable.
+- Reference-laptop (i5-8265U/UHD 620/8 GB) performance is unverified.
+
+## Roadmap
+
+1. Measure: baseline vs TwoClient on the reference laptop
+   ([docs/BENCHMARKS.md](docs/BENCHMARKS.md) runs A–D), then tune presets.
+2. TwoClient-owned signed release + update channel
+   ([docs/RELEASE.md](docs/RELEASE.md)).
+3. Independent icon/brand polish and screenshots from the real build.
+4. Normalize inherited formatting/lint baseline in dedicated commits.
 
 ## Contributing
 
-We welcome contributions! Please read our [contributing guidelines](CONTRIBUTING.md) before getting started.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please keep changes small,
+reversible, and verified; never commit credentials or signing material.
 
+## Credits
 
-### Requirements
+- [Polyfrost](https://github.com/Polyfrost) — OneLauncher/OneClient
+  upstream, its contributors, and the `interfrost` / `plusrenderer`
+  libraries. TwoClient is an independent fork; upstream code remains under
+  GPL-3.0-only (see `LICENSE`), and Polyfrost branding assets are **not**
+  used by TwoClient (see `ATTRIBUTION.md` and `THIRD_PARTY_NOTICES.md`).
+- Mod authors whose work ships inside the upstream bundles — see
+  [docs/OPTIMIZATION-MODS.md](docs/OPTIMIZATION-MODS.md).
+- Mojang/Microsoft trademarks belong to their owners; TwoClient is not
+  affiliated with Mojang, Microsoft, or Polyfrost.
 
-The project targets **Rust 1.97** or later. You can install Rust via [rustup](https://rustup.rs/).
+## License
 
-
-### Building & Running
-
-```sh
-# Run the app
-cargo run -p twoclient_app
-
-# Build a release binary
-cargo build -p twoclient_app --release
-```
-
-
-### Packaging / Releasing
-
-Installers are produced with [**cargo-packager**](https://github.com/crabnebula-dev/cargo-packager)
-(the standalone bundler spun out of the Tauri bundler). Config lives in
-[`packages/twoclient_app/Cargo.toml`](./packages/twoclient_app/Cargo.toml) under
-`[package.metadata.packager]`.
-
-```sh
-cargo install cargo-packager --locked
-
-# Build the binary, then bundle it for the current OS:
-cargo build --release -p twoclient_app
-cargo packager --release -p twoclient_app --formats <targets>
-#   Windows: nsis      macOS: app,dmg      Linux: deb,appimage
-```
-
-
-### Versioning
-
-The workspace shares a single version, defined in the root [`Cargo.toml`](./Cargo.toml) under `[workspace.package]`.
-
-Versions and release notes come from [Knope](https://knope.tech) change files in [`.changeset/`](./.changeset).
-Add one per user-facing change with `knope document-change` (installed via `cargo install knope`). The
-`TwoClient Release Build` workflow consumes them, bumps the version, writes [`CHANGELOG.md`](./CHANGELOG.md),
-and uses the new entry as the GitHub release body, which is what the launcher's changelog page shows.
-
-
-## Code signing
-
-This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install), and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install). We thank them very much to their contributions to OSS software!
+GPL-3.0-only for TwoClient code, as upstream. See `LICENSE`. Third-party
+notices: `THIRD_PARTY_NOTICES.md`.

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (inline, user-supplied) with superpowers:test-driven-development per task.
 
-**Goal:** Ship Settings → Performance (presets incl. Extreme, Auto Tune recommendation, preview/apply/undo, Ultra-Light combo) on the existing TwoClient fork, then rebrand to TwoClient, then publish private repo lolcaken/TwoClient.
+**Goal:** Ship Settings → Performance (presets incl. Extreme, Auto Tune recommendation, preview/apply/undo, Ultra-Light combo) on the existing OneLauncher fork, then rebrand to TwoClient, then publish private repo lolcaken/TwoClient.
 
 **Architecture:** Typed sparse `PerformanceProfile` extends existing `GameSettingsProfile` (global in settings.json, named profiles in DB via new TEXT column + migration). One resolver expands preset→field values with per-field source (instance override > global > preset). `options.txt` adapter in twoclient_core builds preview, applies with snapshot journal + atomic write, undo merges preserving unrelated edits. Launch path re-applies resolved values best-effort. UI is one settings page reusing existing rows/dropdowns/dispatch.
 
@@ -75,7 +75,7 @@
 ### Task 9: Workflows + private GitHub publish
 **Files:** `.github/workflows/` — remove upstream publisher workflows (aur/copr/flatpak/nix-updater/crowdin/changelog_publish/twoclient_release/twoclient_nightly), add `ci.yml` (fmt/clippy/test/build windows, no publish/deploy/step-security none) + `windows-build.yml` workflow_dispatch unsigned artifact only.
 - [ ] Secrets scan of diff vs 497f744d (rg token patterns), review Actions triggers.
-- [ ] `gh repo create lolcaken/TwoClient --private` (verify not exists first), origin=lolcaken/TwoClient, upstream=Polyfrost/TwoClient, push codex/twoclient + main, set default main, verify visibility PRIVATE + README renders. Commit/push only intended commits.
+- [ ] `gh repo create lolcaken/TwoClient --private` (verify not exists first), origin=lolcaken/TwoClient, upstream=Polyfrost/OneLauncher, push codex/twoclient + main, set default main, verify visibility PRIVATE + README renders. Commit/push only intended commits.
 - [ ] Final whole-branch review (cavecrew-reviewer subagent on diff), fix Critical/Important, rerun suites.
 
 ### Task 10: Verification + handoff
