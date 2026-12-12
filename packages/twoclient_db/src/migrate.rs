@@ -96,6 +96,33 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn upgrade_from_a_database_without_the_performance_column() {
+        let (_dir, path, pool) = migrated().await;
+
+        // Simulate a pre-performance database: drop the column and forget
+        // its migration, then re-run. The upgrade must restore it.
+        sqlx::query("ALTER TABLE setting_profiles DROP COLUMN performance")
+            .execute(&pool)
+            .await
+            .expect("drop column");
+        sqlx::query("DELETE FROM _sqlx_migrations WHERE version = 20261213000000")
+            .execute(&pool)
+            .await
+            .expect("forget migration");
+
+        run(&pool, &path).await.expect("upgrade migrates");
+
+        let column: Option<i64> = sqlx::query_scalar(
+            "SELECT 1 FROM pragma_table_info('setting_profiles') WHERE name = ?",
+        )
+        .bind("performance")
+        .fetch_optional(&pool)
+        .await
+        .expect("probe");
+        assert!(column.is_some());
+    }
+
+    #[tokio::test]
     async fn running_twice_is_a_no_op() {
         let (_dir, path, pool) = migrated().await;
         run(&pool, &path).await.expect("second run");

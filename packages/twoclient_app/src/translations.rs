@@ -12,7 +12,7 @@ use tokio::sync::{Notify, watch};
 use crate::i18n;
 use crate::launcher;
 
-const DISTRIBUTION_URL: &str = "https://translations.r2.polyfrost.org/twoclient/v1";
+const DISTRIBUTION_URL: &str = "https://translations.r2.polyfrost.org/oneclient/v1";
 const FILE_NAME: &str = "twoclient.json";
 const MANIFEST_TTL: Duration = Duration::from_secs(6 * 60 * 60);
 const RETRY_DELAY: Duration = Duration::from_secs(10 * 60);

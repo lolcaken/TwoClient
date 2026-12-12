@@ -517,24 +517,42 @@ impl Actions {
                 }
             };
             let global = state.settings.read().global_game_settings.clone();
-            let raw_instance = match twoclient_cluster::profiles::get_profile_or_default(
+            // No named profile means no instance layer at all. Passing None
+            // to get_profile_or_default would return the global clone, whose
+            // values would then masquerade as instance-explicit overrides.
+            let raw_instance = match cluster.setting_profile_name.as_deref() {
+                Some(name) => {
+                    match twoclient_cluster::profiles::get_profile_or_default(
+                        &state.services.db,
+                        &global,
+                        Some(name),
+                    )
+                    .await
+                    {
+                        Ok(profile) => profile.performance,
+                        Err(err) => return notify_failed(&err.to_string()),
+                    }
+                }
+                None => None,
+            };
+            let resolved = twoclient_cluster::performance::resolve(
+                Some(&new_performance),
+                raw_instance.as_ref(),
+            );
+            // Validate against the instance's effective launch args (merged
+            // profile): an instance-level -Xmx must block here, not only at
+            // launch after the preview was already applied.
+            let merged_args = match twoclient_cluster::profiles::resolve_cluster_profile(
                 &state.services.db,
                 &global,
                 cluster.setting_profile_name.as_deref(),
             )
             .await
             {
-                Ok(profile) => profile.performance,
+                Ok(merged) => merged.launch_args.unwrap_or_default(),
                 Err(err) => return notify_failed(&err.to_string()),
             };
-            let resolved = twoclient_cluster::performance::resolve(
-                Some(&new_performance),
-                raw_instance.as_ref(),
-            );
-            let errors = twoclient_cluster::performance::validate(
-                &resolved.values,
-                global.launch_args.as_deref().unwrap_or_default(),
-            );
+            let errors = twoclient_cluster::performance::validate(&resolved.values, &merged_args);
             if !errors.is_empty() {
                 return notify_failed(&errors.join("; "));
             }
@@ -548,6 +566,7 @@ impl Actions {
                 &preview,
                 global.mem_max,
                 global.performance.clone(),
+                false,
             )
             .await
             {
@@ -568,6 +587,9 @@ impl Actions {
             }
             .apply(&mut updated_global);
             if let Err(err) = save_global_profile(&state.settings, updated_global).await {
+                // Options were already written; roll them back so a failed
+                // profile save does not leave a half-applied preset behind.
+                let _ = twoclient_core::game::undo_performance(&state, &game_dir, None).await;
                 return notify_failed(&err.to_string());
             }
             actions.mutate_settings(|_| {});

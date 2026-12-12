@@ -303,11 +303,15 @@ fn journal_path(game_dir: &Path) -> PathBuf {
 
 /// Write the preview to options.txt with full rollback. `mem_max_before` is
 /// the profile heap captured by the caller; it is restored by undo, not here.
+/// With `keep_existing_journal` (launch re-apply) an existing journal — the
+/// snapshot from the user's manual apply — is left in place so Undo still
+/// reaches the true original.
 pub async fn apply_with_journal(
     game_dir: &Path,
     preview: &PerformancePreview,
     mem_max_before: Option<u32>,
     performance_before: Option<PerformanceProfile>,
+    keep_existing_journal: bool,
 ) -> LauncherResult<UndoJournal> {
     let path = game_dir.join(OPTIONS_NAME);
     let existed = path.exists();
@@ -330,7 +334,18 @@ pub async fn apply_with_journal(
         performance_before,
     };
     let journal_file = journal_path(game_dir);
-    twoclient_io::write_atomic(&journal_file, serde_json::to_vec_pretty(&journal)?).await?;
+    let kept_journal = if keep_existing_journal {
+        match tokio::fs::read_to_string(&journal_file).await {
+            Ok(raw) => serde_json::from_str::<UndoJournal>(&raw).ok(),
+            Err(_) => None,
+        }
+    } else {
+        None
+    };
+    let wrote_journal = kept_journal.is_none();
+    if wrote_journal {
+        twoclient_io::write_atomic(&journal_file, serde_json::to_vec_pretty(&journal)?).await?;
+    }
 
     let updated = apply_options(&text, &preview.edits);
     let write_result = if existed || !updated.is_empty() {
@@ -339,14 +354,16 @@ pub async fn apply_with_journal(
         Ok(())
     };
     if let Err(err) = write_result {
-        // Roll back: restore the original bytes, drop the journal.
+        // Roll back: restore the original bytes, drop a journal we wrote.
         if existed {
             let _ = twoclient_io::write_atomic(&path, &text).await;
         }
-        let _ = tokio::fs::remove_file(&journal_file).await;
+        if wrote_journal {
+            let _ = tokio::fs::remove_file(&journal_file).await;
+        }
         return Err(err.into());
     }
-    Ok(journal)
+    Ok(kept_journal.unwrap_or(journal))
 }
 
 /// Undo the last journaled apply. Lines the user edited after applying are
@@ -358,8 +375,22 @@ pub async fn undo_with_journal(game_dir: &Path) -> LauncherResult<UndoReport> {
     };
     let journal: UndoJournal = serde_json::from_str(&raw)?;
     let path = game_dir.join(OPTIONS_NAME);
+    if !path.exists() && journal.original_existed {
+        // File deleted since apply: restore the snapshot verbatim instead of
+        // merging against empty text (which would write nothing).
+        twoclient_io::write_atomic(&path, &journal.original_text).await?;
+        let _ = tokio::fs::remove_file(&journal_file).await;
+        return Ok(UndoReport {
+            conflicts: Vec::new(),
+            mem_max_before: journal.mem_max_before,
+            performance_before: journal.performance_before,
+            had_journal: true,
+        });
+    }
+    // Unreadable/non-UTF8 propagates: the journal stays for a retry rather
+    // than being consumed after overwriting the file with merged-empty text.
     let current = if path.exists() {
-        tokio::fs::read_to_string(&path).await.unwrap_or_default()
+        tokio::fs::read_to_string(&path).await?
     } else {
         String::new()
     };
@@ -409,11 +440,19 @@ pub async fn apply_performance(
     preview: &PerformancePreview,
     mem_max_before: Option<u32>,
     performance_before: Option<PerformanceProfile>,
+    keep_existing_journal: bool,
 ) -> LauncherResult<UndoJournal> {
     if let Some(running) = state.games.dir_in_use_by(game_dir, exclude) {
         return Err(GameError::AlreadyRunning(running).into());
     }
-    apply_with_journal(game_dir, preview, mem_max_before, performance_before).await
+    apply_with_journal(
+        game_dir,
+        preview,
+        mem_max_before,
+        performance_before,
+        keep_existing_journal,
+    )
+    .await
 }
 
 pub async fn undo_performance(
@@ -529,7 +568,7 @@ mod tests {
             preset: Some(PerformancePreset::Potato),
             values: Default::default(),
         });
-        apply_with_journal(&game_dir, &preview, Some(3_072), perf_before.clone())
+        apply_with_journal(&game_dir, &preview, Some(3_072), perf_before.clone(), false)
             .await
             .unwrap();
 
@@ -566,7 +605,7 @@ mod tests {
             .await
             .unwrap();
         let preview = build_preview(SAMPLE, &resolved(PerformancePreset::LowEnd), None);
-        apply_with_journal(&game_dir, &preview, None, None)
+        apply_with_journal(&game_dir, &preview, None, None, false)
             .await
             .unwrap();
 
@@ -609,7 +648,7 @@ mod tests {
             .await
             .unwrap();
 
-        let err = apply_with_journal(&game_dir, &preview, None, None)
+        let err = apply_with_journal(&game_dir, &preview, None, None, false)
             .await
             .expect_err("must abort on concurrent edit");
         assert!(err.to_string().contains("changed since"), "{err}");
@@ -618,6 +657,97 @@ mod tests {
             .unwrap();
         assert_eq!(after, changed, "file untouched");
         assert!(!game_dir.join(JOURNAL_NAME).exists(), "no journal left");
+    }
+
+    #[tokio::test]
+    async fn undo_restores_original_when_the_file_was_deleted() {
+        let dir = TempDir::new().await.unwrap();
+        let game_dir = dir.dir_path().to_path_buf();
+        tokio::fs::write(game_dir.join("options.txt"), SAMPLE)
+            .await
+            .unwrap();
+        let preview = build_preview(SAMPLE, &resolved(PerformancePreset::LowEnd), None);
+        apply_with_journal(&game_dir, &preview, None, None, false)
+            .await
+            .unwrap();
+        tokio::fs::remove_file(game_dir.join("options.txt"))
+            .await
+            .unwrap();
+
+        let report = undo_with_journal(&game_dir).await.unwrap();
+        assert!(report.had_journal);
+        let restored = tokio::fs::read_to_string(game_dir.join("options.txt"))
+            .await
+            .unwrap();
+        assert_eq!(restored, SAMPLE);
+    }
+
+    #[tokio::test]
+    async fn undo_propagates_read_errors_and_keeps_the_journal() {
+        let dir = TempDir::new().await.unwrap();
+        let game_dir = dir.dir_path().to_path_buf();
+        tokio::fs::write(game_dir.join("options.txt"), SAMPLE)
+            .await
+            .unwrap();
+        let preview = build_preview(SAMPLE, &resolved(PerformancePreset::LowEnd), None);
+        apply_with_journal(&game_dir, &preview, None, None, false)
+            .await
+            .unwrap();
+        tokio::fs::write(game_dir.join("options.txt"), [0xFF, 0xFE, 0x00])
+            .await
+            .unwrap();
+
+        let err = undo_with_journal(&game_dir)
+            .await
+            .expect_err("non-UTF8 options.txt must not be overwritten with empty");
+        assert!(!err.to_string().is_empty());
+        assert!(
+            game_dir.join(JOURNAL_NAME).exists(),
+            "journal kept for retry"
+        );
+    }
+
+    #[tokio::test]
+    async fn launch_apply_keeps_the_existing_journal() {
+        let dir = TempDir::new().await.unwrap();
+        let game_dir = dir.dir_path().to_path_buf();
+        tokio::fs::write(game_dir.join("options.txt"), SAMPLE)
+            .await
+            .unwrap();
+        let first = build_preview(SAMPLE, &resolved(PerformancePreset::LowEnd), None);
+        apply_with_journal(&game_dir, &first, None, None, false)
+            .await
+            .unwrap();
+
+        // User edits a value; the launch re-apply must not replace the
+        // journal's snapshot of the pre-manual-apply original.
+        let edited = SAMPLE.replace("renderDistance:12", "renderDistance:20");
+        tokio::fs::write(game_dir.join("options.txt"), &edited)
+            .await
+            .unwrap();
+        let second = build_preview(&edited, &resolved(PerformancePreset::Balanced), None);
+        let kept = apply_with_journal(&game_dir, &second, None, None, true)
+            .await
+            .unwrap();
+        assert_eq!(kept.original_text, SAMPLE);
+
+        let report = undo_with_journal(&game_dir).await.unwrap();
+        let restored = tokio::fs::read_to_string(game_dir.join("options.txt"))
+            .await
+            .unwrap();
+        // Keys the second apply moved away from the first journal's applied
+        // values are conflicts and stay; untouched-by-second-apply keys
+        // restore to the true original from the kept journal.
+        assert_eq!(
+            report.conflicts,
+            vec![
+                "graphicsMode".to_string(),
+                "renderClouds".to_string(),
+                "renderDistance".to_string()
+            ]
+        );
+        assert!(restored.contains("renderDistance:8\n"), "{restored}");
+        assert!(restored.contains("simulationDistance:10\n"), "{restored}");
     }
 
     #[test]

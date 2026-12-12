@@ -268,11 +268,8 @@ pub fn resolve(
     let instance = instance.unwrap_or(&empty);
     let preset = instance.preset.or(global.preset);
     let instance_preset_values = instance.preset.map(PerformancePreset::values);
-    let global_preset_values = if instance.preset.is_none() {
-        global.preset.map(PerformancePreset::values)
-    } else {
-        None
-    };
+    // The global preset is the lowest layer, always present as fallback.
+    let global_preset_values = global.preset.map(PerformancePreset::values);
     let (values, sources) = fields(
         instance,
         global,
@@ -417,6 +414,13 @@ pub fn validate(values: &PerformanceValues, launch_args: &str) -> Vec<String> {
         200,
     );
     check_range("mem_max_mb", values.mem_max_mb, 512, 16_384);
+    if let Some(clouds) = values.clouds.as_deref()
+        && !matches!(clouds, "off" | "fast" | "fancy")
+    {
+        errors.push(format!(
+            "clouds {clouds:?} is not one of off, fast, fancy"
+        ));
+    }
     if let Some(fps) = values.max_fps
         && fps != 0
         && !(10..=260).contains(&fps)
@@ -507,6 +511,32 @@ mod tests {
             Some(&ValueSource::Preset)
         );
         assert_eq!(resolved.preset, Some(PerformancePreset::Potato));
+    }
+
+    #[test]
+    fn global_preset_fills_fields_the_instance_preset_leaves_unset() {
+        // Layering: defaults < global < instance. Potato leaves vsync unset;
+        // the global Extreme preset (vsync off) is the lowest layer, not absent.
+        let global = profile(Some(PerformancePreset::Extreme), PerformanceValues::default());
+        let instance = profile(Some(PerformancePreset::Potato), PerformanceValues::default());
+        let resolved = resolve(Some(&global), Some(&instance));
+        assert_eq!(resolved.values.render_distance, Some(4)); // instance preset wins
+        assert_eq!(resolved.values.vsync, Some(false)); // filled from global preset
+        assert_eq!(
+            resolved.sources.get("vsync"),
+            Some(&ValueSource::Preset)
+        );
+    }
+
+    #[test]
+    fn validation_rejects_unknown_clouds_value() {
+        let values = PerformanceValues {
+            clouds: Some("potato".to_string()),
+            ..Default::default()
+        };
+        let errors = validate(&values, "");
+        assert_eq!(errors.len(), 1, "{errors:?}");
+        assert!(errors[0].contains("clouds"), "{errors:?}");
     }
 
     #[test]

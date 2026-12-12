@@ -4,7 +4,7 @@ use twoclient_net::RequestClient;
 use twoclient_net::{EtagPolicy, fetch_cached};
 
 const CHANGELOG_URL: &str =
-    "https://github.com/Polyfrost/TwoClient/releases/latest/download/changelog.json";
+    "https://github.com/lolcaken/TwoClient/releases/latest/download/changelog.json";
 
 #[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
 pub struct ChangelogEntry {

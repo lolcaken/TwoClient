@@ -131,12 +131,12 @@ impl GameSettingsProfile {
         if self.copy_mod_files.is_none() {
             self.copy_mod_files = global.copy_mod_files;
         }
-        match (&mut self.performance, &global.performance) {
-            (None, Some(global_perf)) => {
-                self.performance = Some(global_perf.clone());
-            }
-            (Some(own), Some(global_perf)) => own.merge_sparse(global_perf),
-            _ => {}
+        // Performance stays raw when set: `performance::resolve` layers it
+        // over the global profile at use time. Merging sparse fields here
+        // would flatten that precedence (global values would beat an
+        // instance preset, and the global preset would beat global values).
+        if self.performance.is_none() {
+            self.performance = global.performance.clone();
         }
     }
 
@@ -170,8 +170,7 @@ impl GameSettingsProfile {
             performance: row
                 .performance
                 .as_deref()
-                .map(serde_json::from_str)
-                .transpose()?,
+                .and_then(parse_performance_lenient),
         })
     }
 
@@ -207,6 +206,18 @@ impl GameSettingsProfile {
                 .transpose()?,
         })
     }
+}
+
+/// Unknown preset names from a newer build degrade to "no preset" (values
+/// salvaged) instead of failing the whole profile, mirroring how
+/// `browser_update_mode` handles unrecognized stored values.
+fn parse_performance_lenient(raw: &str) -> Option<PerformanceProfile> {
+    if let Ok(profile) = serde_json::from_str(raw) {
+        return Some(profile);
+    }
+    let mut value: serde_json::Value = serde_json::from_str(raw).ok()?;
+    value.as_object_mut()?.remove("preset");
+    serde_json::from_value(value).ok()
 }
 
 #[cfg(test)]
@@ -287,7 +298,9 @@ mod tests {
         restored.merge_global(&global);
         assert_eq!(restored.performance, global.performance);
 
-        // Sparse instance override keeps its field, inherits the rest.
+        // Sparse instance performance stays raw after merge_global: the
+        // resolver layers it over the global profile at use time, so the
+        // precedent (instance preset vs global values) is not flattened.
         instance.performance = Some(PerformanceProfile {
             preset: None,
             values: PerformanceValues {
@@ -298,9 +311,20 @@ mod tests {
         let mut sparse = GameSettingsProfile::from_row(instance.into_row().unwrap()).unwrap();
         sparse.merge_global(&global);
         let perf = sparse.performance.as_ref().unwrap();
-        assert_eq!(perf.preset, Some(PerformancePreset::LowEnd));
+        assert_eq!(perf.preset, None);
         assert_eq!(perf.values.render_distance, Some(10));
-        assert_eq!(perf.values.max_fps, Some(60));
+        assert_eq!(perf.values.max_fps, None);
+
+        // A profile written by a newer build (unknown preset) degrades to
+        // inherit instead of making the cluster unloadable.
+        let mut row = instance.into_row().unwrap();
+        row.performance = Some(
+            r#"{"preset":"from_the_future","values":{"render_distance":9}}"#.to_string(),
+        );
+        let lenient = GameSettingsProfile::from_row(row).unwrap();
+        let perf = lenient.performance.as_ref().unwrap();
+        assert_eq!(perf.preset, None);
+        assert_eq!(perf.values.render_distance, Some(9));
     }
 
     #[test]

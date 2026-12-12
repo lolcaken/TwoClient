@@ -5,6 +5,12 @@ Excludes historical evidence (docs/audit snapshots/inventories), CHANGELOG,
 ATTRIBUTION and LICENSE, which keep upstream names as history/legal record.
 Residual occurrences after this script are classified in
 docs/REBRANDING-AUDIT.md.
+
+WARNING (learned in review): never blind-replace path segments on hosts
+TwoClient does not control. The unchanged Polyfrost data host serves
+`/oneclient/...` trees (bundles, versions, tos, translations, bad-mods
+explanations, `/v1/oneclient/shares`); those segments were restored after
+the first run. Extend SKIP lists below before re-running on new areas.
 """
 import pathlib
 import sys

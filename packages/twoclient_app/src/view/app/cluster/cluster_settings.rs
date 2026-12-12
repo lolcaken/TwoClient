@@ -156,17 +156,25 @@ impl Component for ClusterSettings {
             Err(_) => Vec::new(),
         };
 
+        // Without a named profile, `profile` here is the global fallback:
+        // show Inherit (disabled) instead of presenting global values as
+        // this instance's own preset.
+        let has_profile = cluster.setting_profile_name.is_some();
         let performance_row: Vec<Element> = vec![
             PerformanceRow {
                 cluster_id,
-                preset: profile
-                    .performance
-                    .as_ref()
-                    .and_then(|perf| perf.preset),
-                values: profile
-                    .performance
-                    .as_ref()
-                    .map(|perf| perf.values.clone())
+                enabled: has_profile,
+                preset: has_profile
+                    .then(|| profile.performance.as_ref().and_then(|perf| perf.preset))
+                    .flatten(),
+                values: has_profile
+                    .then(|| {
+                        profile
+                            .performance
+                            .as_ref()
+                            .map(|perf| perf.values.clone())
+                            .unwrap_or_default()
+                    })
                     .unwrap_or_default(),
             }
             .into_element(),
@@ -1962,6 +1970,7 @@ impl Component for CloudSyncRow {
 #[derive(PartialEq)]
 struct PerformanceRow {
     cluster_id: i64,
+    enabled: bool,
     preset: Option<PerformancePreset>,
     values: PerformanceValues,
 }
@@ -1990,11 +1999,7 @@ impl Component for PerformanceRow {
             )
             .collect();
 
-        settings_row(
-            IconType::LineChartUp01,
-            t("twoclient.cluster.settings.performance.title"),
-            t("twoclient.cluster.settings.performance.description"),
-            Dropdown::new(current, options)
+        let dropdown = Dropdown::new(current, options)
                 .width(Size::px(220.))
                 .height(Size::px(34.))
                 .on_select(move |idx: usize| {
@@ -2012,9 +2017,24 @@ impl Component for PerformanceRow {
                             ..Default::default()
                         },
                     );
-                }),
-        )
-        .into_element()
+                });
+        if self.enabled {
+            settings_row(
+                IconType::LineChartUp01,
+                t("twoclient.cluster.settings.performance.title"),
+                t("twoclient.cluster.settings.performance.description"),
+                dropdown,
+            )
+            .into_element()
+        } else {
+            settings_row_disabled(
+                IconType::LineChartUp01,
+                t("twoclient.cluster.settings.performance.title"),
+                t("twoclient.cluster.settings.performance.description"),
+                dropdown,
+            )
+            .into_element()
+        }
     }
 }
 

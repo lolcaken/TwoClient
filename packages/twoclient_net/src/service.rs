@@ -78,7 +78,7 @@ fn apply_curseforge_auth(
 pub struct RequestClient {
     client: reqwest::Client,
     http1: reqwest::Client,
-    semaphore: Arc<Semaphore>,
+    semaphore: Arc<ArcSwap<Semaphore>>,
     /// Shared across every clone so a settings save is visible to in-flight
     /// handles
     /// `ArcSwap` rather than a lock which would serialise requests
@@ -101,24 +101,13 @@ impl RequestClient {
         );
         let new_limit = crate::config::clamp_inflight_requests(config.max_inflight_requests);
         self.config.store(Arc::new(config));
-        match new_limit.cmp(&old_limit) {
-            std::cmp::Ordering::Greater => {
-                self.semaphore.add_permits(new_limit - old_limit);
-            }
-            std::cmp::Ordering::Less => {
-                // No remove-permits API: acquire the excess permits as they
-                // free up and forget them, shrinking the total for good.
-                let semaphore = self.semaphore.clone();
-                let excess = old_limit - new_limit;
-                tokio::spawn(async move {
-                    for _ in 0..excess {
-                        if let Ok(permit) = semaphore.acquire().await {
-                            permit.forget();
-                        }
-                    }
-                });
-            }
-            std::cmp::Ordering::Equal => {}
+        if new_limit != old_limit {
+            // Swap a fresh semaphore instead of add/forget-permits: a pending
+            // shrink from an earlier call could otherwise forget permits a
+            // later increase just added (permanent drift). In-flight requests
+            // finish on the old semaphore; new ones see the exact new limit.
+            self.semaphore
+                .store(Arc::new(Semaphore::new(new_limit)));
         }
     }
 
@@ -143,8 +132,8 @@ impl RequestClient {
         Ok(Self {
             client,
             http1,
-            semaphore: Arc::new(Semaphore::new(crate::config::clamp_inflight_requests(
-                config.max_inflight_requests,
+            semaphore: Arc::new(ArcSwap::from_pointee(Semaphore::new(
+                crate::config::clamp_inflight_requests(config.max_inflight_requests),
             ))),
             config: Arc::new(ArcSwap::from_pointee(config)),
         })
@@ -185,7 +174,7 @@ impl RequestClient {
 
         let res = loop {
             let permit = if request.options.use_semaphore {
-                self.semaphore.acquire().await.ok()
+                self.semaphore.load_full().acquire_owned().await.ok()
             } else {
                 None
             };
@@ -390,7 +379,7 @@ mod tests {
     fn semaphore_starts_at_the_configured_limit() {
         let config = crate::config::NetConfig::default().with_inflight_requests(2);
         let client = RequestClient::new(config).unwrap();
-        assert_eq!(client.semaphore.available_permits(), 2);
+        assert_eq!(client.semaphore.load_full().available_permits(), 2);
     }
 
     #[test]
@@ -406,19 +395,32 @@ mod tests {
         let client = RequestClient::new(config).unwrap();
 
         client.set_config(crate::config::NetConfig::default().with_inflight_requests(4));
-        assert_eq!(client.semaphore.available_permits(), 4);
+        assert_eq!(client.semaphore.load_full().available_permits(), 4);
 
         client.set_config(crate::config::NetConfig::default().with_inflight_requests(1));
         for _ in 0..50 {
-            if client.semaphore.available_permits() == 1 {
+            if client.semaphore.load_full().available_permits() == 1 {
                 return;
             }
             tokio::time::sleep(std::time::Duration::from_millis(20)).await;
         }
         panic!(
             "permits never shrank to 1 (now {})",
-            client.semaphore.available_permits()
+            client.semaphore.load_full().available_permits()
         );
+    }
+
+    #[test]
+    fn shrink_then_grow_lands_on_the_latest_limit() {
+        // Regression: a pending shrink must not eat permits a later
+        // increase added (permanent drift below the configured limit).
+        let client = RequestClient::new(
+            crate::config::NetConfig::default().with_inflight_requests(4),
+        )
+        .unwrap();
+        client.set_config(crate::config::NetConfig::default().with_inflight_requests(1));
+        client.set_config(crate::config::NetConfig::default().with_inflight_requests(3));
+        assert_eq!(client.semaphore.load_full().available_permits(), 3);
     }
 
     #[test]

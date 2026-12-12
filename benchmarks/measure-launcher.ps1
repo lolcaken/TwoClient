@@ -8,9 +8,14 @@ param(
     [string]$Label = "dev-host",
     [int]$IdleSeconds = 60,
     [int]$Samples = 12,
-    [string]$OutDir = "$PSScriptRoot/results"
+    [string]$OutDir = ""
 )
 $ErrorActionPreference = 'Stop'
+# $PSScriptRoot is empty in some hosts when bound as a parameter default.
+if ([string]::IsNullOrWhiteSpace($OutDir)) {
+    $base = if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { (Get-Location).Path } else { $PSScriptRoot }
+    $OutDir = Join-Path $base "results"
+}
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $out = Join-Path $OutDir "launcher-$($Label)-$stamp.json"

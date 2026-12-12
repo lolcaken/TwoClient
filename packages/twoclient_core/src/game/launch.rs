@@ -348,11 +348,14 @@ async fn start(
     };
 
     let global = state.settings.read().global_game_settings.clone();
-    let profile = state.clusters.resolve_settings(&global, &cluster).await?;
+    let mut profile = state.clusters.resolve_settings(&global, &cluster).await?;
 
     // Re-apply the resolved performance values to options.txt before spawn
     // so a global change reaches inheriting instances on their next launch.
     // Best-effort: a failure here never blocks a launch that would work.
+    // The undo journal keeps any manual apply's snapshot (keep_existing),
+    // and its before-state is the *global* profile's, never this instance's
+    // merged values — Undo writes those back into the global profile.
     {
         let raw_instance = match cluster.setting_profile_name.as_deref() {
             Some(name) => twoclient_cluster::profiles::get_profile_or_default(
@@ -365,8 +368,10 @@ async fn start(
             .and_then(|raw| raw.performance),
             None => None,
         };
-        let resolved_perf =
-            twoclient_cluster::performance::resolve(global.performance.as_ref(), raw_instance.as_ref());
+        let resolved_perf = twoclient_cluster::performance::resolve(
+            global.performance.as_ref(),
+            raw_instance.as_ref(),
+        );
         if !resolved_perf.values.is_empty() {
             let errors = twoclient_cluster::performance::validate(
                 &resolved_perf.values,
@@ -374,22 +379,31 @@ async fn start(
             );
             if !errors.is_empty() {
                 tracing::warn!(cluster_id, ?errors, "performance values failed validation; not applying them");
-            } else if let Ok(text) =
-                tokio::fs::read_to_string(game_dir.join("options.txt")).await
-            {
-                let preview = crate::game::build_preview(&text, &resolved_perf, profile.mem_max);
-                if !preview.edits.is_empty()
-                    && let Err(err) = crate::game::apply_performance(
-                        state,
-                        &game_dir,
-                        Some(cluster_id),
-                        &preview,
-                        profile.mem_max,
-                        global.performance.clone(),
-                    )
-                    .await
+            } else {
+                // Heap-only changes take effect through the local profile
+                // shadow below even when options.txt needs no edits.
+                if let Some(heap) = resolved_perf.values.mem_max_mb {
+                    profile.mem_max = Some(heap);
+                }
+                if let Ok(text) =
+                    tokio::fs::read_to_string(game_dir.join("options.txt")).await
                 {
-                    tracing::warn!(cluster_id, error = %err, "could not apply performance options; launching with the game's current values");
+                    let preview =
+                        crate::game::build_preview(&text, &resolved_perf, profile.mem_max);
+                    if !preview.edits.is_empty()
+                        && let Err(err) = crate::game::apply_performance(
+                            state,
+                            &game_dir,
+                            Some(cluster_id),
+                            &preview,
+                            global.mem_max,
+                            global.performance.clone(),
+                            true,
+                        )
+                        .await
+                    {
+                        tracing::warn!(cluster_id, error = %err, "could not apply performance options; launching with the game's current values");
+                    }
                 }
             }
         }

@@ -118,8 +118,43 @@ impl Component for SettingsPerformance {
             });
         });
 
+        // Resync local fields when the saved global profile changes under us
+        // (Undo, Restore defaults, another window): preview/Apply must never
+        // keep acting on stale values.
+        let global_key = format!("{:?}|{:?}", global_perf.preset, global_perf.values);
+        let mut synced_global = use_state(String::new);
+        if *synced_global.peek() != global_key {
+            synced_global.set(global_key.clone());
+            if let Some(preset) = global_perf.preset {
+                preset_sel.set(preset);
+            }
+            let preset_values = global_perf
+                .preset
+                .map(PerformancePreset::values)
+                .unwrap_or_default();
+            render_dist.set(field_init(
+                global_perf.values.render_distance,
+                preset_values.render_distance,
+            ));
+            sim_dist.set(field_init(
+                global_perf.values.simulation_distance,
+                preset_values.simulation_distance,
+            ));
+            fps_cap.set(
+                global_perf
+                    .values
+                    .max_fps
+                    .or(preset_values.max_fps)
+                    .map(|v| v.to_string())
+                    .unwrap_or_default(),
+            );
+        }
+
         // options.txt of the selected instance, reloaded when it changes.
+        // `options_for` tags each load so a slow read for instance A cannot
+        // overwrite instance B's text.
         let mut options_text = use_state(|| None::<Option<String>>);
+        let mut options_for = use_state(|| None::<i64>);
         {
             let clusters_for_load = clusters.clone();
             use_side_effect_with_deps(&effective_id, move |&id| {
@@ -129,11 +164,14 @@ impl Component for SettingsPerformance {
                 let Ok(game_dir) = cluster.game_dir() else {
                     return;
                 };
+                options_for.set(id);
                 spawn(async move {
                     let text = tokio::fs::read_to_string(game_dir.join("options.txt"))
                         .await
                         .ok();
-                    options_text.set(Some(text));
+                    if *options_for.peek() == id {
+                        options_text.set(Some(text));
+                    }
                 });
             });
         }
@@ -202,6 +240,11 @@ impl Component for SettingsPerformance {
             &proposed,
             raw_instance_perf.as_ref(),
             global_profile.mem_max,
+            (
+                render_dist.read().trim().to_string(),
+                sim_dist.read().trim().to_string(),
+                fps_cap.read().trim().to_string(),
+            ),
         );
 
         let apply_dispatch = dispatch.clone();
@@ -402,6 +445,7 @@ fn preview_rows(
     proposed: &PerformanceProfile,
     raw_instance: Option<&PerformanceProfile>,
     current_heap_mb: Option<u32>,
+    fields: (String, String, String),
 ) -> Vec<Element> {
     let note = |text: String| {
         rect()
@@ -429,7 +473,47 @@ fn preview_rows(
         )];
     };
 
-    let resolved = resolve(Some(proposed), raw_instance);
+    // Non-empty but unparsable numeric fields must surface instead of
+    // silently falling back to preset values in the preview/apply path.
+    let (render_s, sim_s, fps_s) = &fields;
+    for bad in [
+        (!render_s.is_empty() && render_s.parse::<u8>().is_err()).then_some(render_s),
+        (!sim_s.is_empty() && sim_s.parse::<u8>().is_err()).then_some(sim_s),
+        (!fps_s.is_empty() && fps_s.parse::<u32>().is_err()).then_some(fps_s),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        return vec![note(tf(
+            "twoclient.settings.performance.preview.invalid",
+            &[bad],
+        ))];
+    }
+
+    let mut resolved = resolve(Some(proposed), raw_instance);
+    // The heap Apply saves to the global profile comes from the proposed
+    // profile itself, so preview that heap (vs the global baseline passed
+    // in), not an instance-pinned heap the preview is not applying.
+    let proposed_heap = proposed
+        .values
+        .mem_max_mb
+        .or_else(|| proposed.preset.and_then(|p| p.values().mem_max_mb));
+    resolved.values.mem_max_mb = proposed_heap;
+    match proposed_heap {
+        Some(_) if proposed.values.mem_max_mb.is_some() => {
+            resolved
+                .sources
+                .insert("mem_max_mb".to_string(), ValueSource::Global);
+        }
+        Some(_) => {
+            resolved
+                .sources
+                .insert("mem_max_mb".to_string(), ValueSource::Preset);
+        }
+        None => {
+            resolved.sources.remove("mem_max_mb");
+        }
+    }
     let preview = twoclient_core::game::build_preview(text, &resolved, current_heap_mb);
     let mut rows = Vec::new();
     if preview.changes.is_empty() && preview.skipped.is_empty() {
