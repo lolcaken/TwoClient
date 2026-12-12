@@ -8,6 +8,7 @@ pub type ClusterId = i64;
 #[repr(i64)]
 pub enum ClusterKind {
     #[default]
+    #[serde(alias = "one_client")]
     TwoClient = 0,
     Vanilla = 1,
     Modded = 2,

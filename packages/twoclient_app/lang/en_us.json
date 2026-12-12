@@ -2460,7 +2460,6 @@
   "twoclient.settings.performance.pref.smoothness": "Maximum Smoothness",
   "twoclient.settings.performance.preset.description": "Starting point only. The numeric fields below override it field by field.",
   "twoclient.settings.performance.preset.title": "Performance preset",
-  "twoclient.settings.performance.preview.changes": "Proposed changes",
   "twoclient.settings.performance.preview.heap": "Java heap (launcher profile)",
   "twoclient.settings.performance.preview.missing": "Start the game once to create options.txt, then the preview appears here.",
   "twoclient.settings.performance.preview.no_instance": "No instance yet. Create one, start the game once, then preview here.",

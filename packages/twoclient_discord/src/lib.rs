@@ -10,7 +10,9 @@ const RECONNECT_BACKOFF: Duration = Duration::from_secs(60);
 
 const IDLE_POLL: Duration = Duration::from_secs(3600);
 
-const LARGE_IMAGE: &str = "twoclient";
+// Asset key inside the (unchanged) upstream Discord application; a
+// `twoclient` asset does not exist there, so presence art keeps this key.
+const LARGE_IMAGE: &str = "oneclient";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RpcStrings {
