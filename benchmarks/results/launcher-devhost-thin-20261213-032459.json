@@ -1,0 +1,69 @@
+﻿{
+    "host":  {
+                 "computer":  "DESKTOP-1O7ET2R",
+                 "cpu":  "Intel(R) Core(TM) Ultra 5 225U",
+                 "totalRamBytes":  16632401920,
+                 "gpu":  "Intel(R) Graphics",
+                 "os":  "Microsoft Windows NT 10.0.26200.0",
+                 "diskFreeBytes":  1299439616,
+                 "exe":  "C:\\Users\\moath\\.codex\\worktrees\\twoclient\\TwoClient\\target\\release\\TwoClient.exe",
+                 "exeSha256":  "5125B8C7BD3A868293576A5F82BC9BBC7866FAAD5E7681AD2AECACD8F401D3C2",
+                 "exeBytes":  105442304,
+                 "label":  "devhost-thin",
+                 "idleSeconds":  30
+             },
+    "windowReadyMs":  893,
+    "note":  "Launcher readiness = process start to first non-zero main window handle (not Play-button usable). FPS/game numbers require docs/BENCHMARKS.md protocol on target hardware.",
+    "samples":  [
+                    {
+                        "atSeconds":  10.9,
+                        "privateBytes":  98398208,
+                        "workingSetBytes":  167329792,
+                        "cpuPercent":  null,
+                        "threads":  31,
+                        "handles":  400
+                    },
+                    {
+                        "atSeconds":  16,
+                        "privateBytes":  98349056,
+                        "workingSetBytes":  167309312,
+                        "cpuPercent":  0,
+                        "threads":  30,
+                        "handles":  398
+                    },
+                    {
+                        "atSeconds":  21,
+                        "privateBytes":  98349056,
+                        "workingSetBytes":  167309312,
+                        "cpuPercent":  0,
+                        "threads":  30,
+                        "handles":  398
+                    },
+                    {
+                        "atSeconds":  26,
+                        "privateBytes":  98349056,
+                        "workingSetBytes":  167309312,
+                        "cpuPercent":  0,
+                        "threads":  30,
+                        "handles":  398
+                    },
+                    {
+                        "atSeconds":  31,
+                        "privateBytes":  98349056,
+                        "workingSetBytes":  167317504,
+                        "cpuPercent":  0,
+                        "threads":  30,
+                        "handles":  397
+                    },
+                    {
+                        "atSeconds":  36,
+                        "privateBytes":  98349056,
+                        "workingSetBytes":  167317504,
+                        "cpuPercent":  0,
+                        "threads":  30,
+                        "handles":  397
+                    }
+                ],
+    "measuredAt":  "2026-12-13T03:25:38.1934402+04:00",
+    "samplingWallSec":  36
+}
