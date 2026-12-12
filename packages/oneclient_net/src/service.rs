@@ -13,8 +13,6 @@ use crate::response::{ResponseExt, ResponseOptions};
 
 const MAX_THROTTLE_RETRIES: u32 = 6;
 
-const MAX_INFLIGHT_REQUESTS: usize = 64;
-
 fn retry_after(response: &Response) -> Option<std::time::Duration> {
     let raw = response
         .headers()
@@ -98,7 +96,30 @@ impl RequestClient {
     }
 
     pub fn set_config(&self, config: NetConfig) {
+        let old_limit = crate::config::clamp_inflight_requests(
+            self.config.load().max_inflight_requests,
+        );
+        let new_limit = crate::config::clamp_inflight_requests(config.max_inflight_requests);
         self.config.store(Arc::new(config));
+        match new_limit.cmp(&old_limit) {
+            std::cmp::Ordering::Greater => {
+                self.semaphore.add_permits(new_limit - old_limit);
+            }
+            std::cmp::Ordering::Less => {
+                // No remove-permits API: acquire the excess permits as they
+                // free up and forget them, shrinking the total for good.
+                let semaphore = self.semaphore.clone();
+                let excess = old_limit - new_limit;
+                tokio::spawn(async move {
+                    for _ in 0..excess {
+                        if let Ok(permit) = semaphore.acquire().await {
+                            permit.forget();
+                        }
+                    }
+                });
+            }
+            std::cmp::Ordering::Equal => {}
+        }
     }
 
     pub fn new(config: NetConfig) -> Result<Self, RequestError> {
@@ -122,7 +143,9 @@ impl RequestClient {
         Ok(Self {
             client,
             http1,
-            semaphore: Arc::new(Semaphore::new(MAX_INFLIGHT_REQUESTS)),
+            semaphore: Arc::new(Semaphore::new(crate::config::clamp_inflight_requests(
+                config.max_inflight_requests,
+            ))),
             config: Arc::new(ArcSwap::from_pointee(config)),
         })
     }
@@ -361,6 +384,41 @@ mod tests {
         ] {
             assert_eq!(api_key_of(url), None, "unexpected key on {url}");
         }
+    }
+
+    #[test]
+    fn semaphore_starts_at_the_configured_limit() {
+        let config = crate::config::NetConfig::default().with_inflight_requests(2);
+        let client = RequestClient::new(config).unwrap();
+        assert_eq!(client.semaphore.available_permits(), 2);
+    }
+
+    #[test]
+    fn inflight_limit_clamps_to_the_supported_range() {
+        assert_eq!(crate::config::clamp_inflight_requests(0), 1);
+        assert_eq!(crate::config::clamp_inflight_requests(25), 25);
+        assert_eq!(crate::config::clamp_inflight_requests(9_999), 64);
+    }
+
+    #[tokio::test]
+    async fn set_config_resizes_the_semaphore() {
+        let config = crate::config::NetConfig::default().with_inflight_requests(2);
+        let client = RequestClient::new(config).unwrap();
+
+        client.set_config(crate::config::NetConfig::default().with_inflight_requests(4));
+        assert_eq!(client.semaphore.available_permits(), 4);
+
+        client.set_config(crate::config::NetConfig::default().with_inflight_requests(1));
+        for _ in 0..50 {
+            if client.semaphore.available_permits() == 1 {
+                return;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+        }
+        panic!(
+            "permits never shrank to 1 (now {})",
+            client.semaphore.available_permits()
+        );
     }
 
     #[test]

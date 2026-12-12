@@ -1,5 +1,13 @@
 use oneclient_common::constants;
 
+pub const MAX_INFLIGHT_REQUESTS: usize = 64;
+pub const MIN_INFLIGHT_REQUESTS: usize = 1;
+
+#[must_use]
+pub fn clamp_inflight_requests(requests: usize) -> usize {
+    requests.clamp(MIN_INFLIGHT_REQUESTS, MAX_INFLIGHT_REQUESTS)
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct NetConfig {
     pub curseforge_api_key: String,
@@ -10,6 +18,9 @@ pub struct NetConfig {
     pub plus_api_url: String,
     /// Pulls bundles from DataStorageV2's nightly channel instead of stable
     pub nightly_bundles: bool,
+    /// Cap on concurrent in-flight requests (`LauncherSettings` value;
+    /// clamped to 1..=64 at every use)
+    pub max_inflight_requests: usize,
 }
 
 impl Default for NetConfig {
@@ -21,11 +32,18 @@ impl Default for NetConfig {
             meta_url_base: constants::META_URL_BASE.to_string(),
             plus_api_url: constants::PLUS_BACKEND_URL.to_string(),
             nightly_bundles: false,
+            max_inflight_requests: MAX_INFLIGHT_REQUESTS,
         }
     }
 }
 
 impl NetConfig {
+    #[must_use]
+    pub fn with_inflight_requests(mut self, requests: usize) -> Self {
+        self.max_inflight_requests = clamp_inflight_requests(requests);
+        self
+    }
+
     /// Blank is treated as absent so clearing a field in the settings UI
     /// restores the default rather than sending an empty key
     #[must_use]

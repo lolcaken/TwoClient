@@ -18,6 +18,7 @@ pub mod store;
 pub fn net_config(settings: &LauncherSettings) -> oneclient_net::NetConfig {
     oneclient_net::NetConfig {
         nightly_bundles: settings.nightly_bundles,
+        max_inflight_requests: settings.max_concurrent_requests,
         ..oneclient_net::NetConfig::default().with_overrides(
             settings.curseforge_api_key.as_deref(),
             settings.modrinth_api_key.as_deref(),
