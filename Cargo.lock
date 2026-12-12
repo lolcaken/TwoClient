@@ -4756,7 +4756,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
-name = "oneclient_app"
+name = "twoclient_app"
 version = "2.14.1"
 dependencies = [
  "accesskit",
@@ -4778,22 +4778,22 @@ dependencies = [
  "inventory",
  "mimalloc",
  "notify",
- "oneclient_auth",
- "oneclient_cli",
- "oneclient_cluster",
- "oneclient_common",
- "oneclient_content",
- "oneclient_core",
- "oneclient_db",
- "oneclient_events",
- "oneclient_java",
- "oneclient_macro",
- "oneclient_mc",
- "oneclient_net",
- "oneclient_polyplus",
- "oneclient_protocol",
+ "twoclient_auth",
+ "twoclient_cli",
+ "twoclient_cluster",
+ "twoclient_common",
+ "twoclient_content",
+ "twoclient_core",
+ "twoclient_db",
+ "twoclient_events",
+ "twoclient_java",
+ "twoclient_macro",
+ "twoclient_mc",
+ "twoclient_net",
+ "twoclient_polyplus",
+ "twoclient_protocol",
  "plusrenderer",
- "polyio",
+ "twoclient_io",
  "pulldown-cmark",
  "regex",
  "rfd",
@@ -4813,16 +4813,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_auth"
+name = "twoclient_auth"
 version = "2.14.1"
 dependencies = [
  "base64 0.23.1",
  "chrono",
  "md-5",
- "oneclient_common",
- "oneclient_events",
- "oneclient_net",
- "polyio",
+ "twoclient_common",
+ "twoclient_events",
+ "twoclient_net",
+ "twoclient_io",
  "rand 0.10.3",
  "reqwest 0.13.5",
  "serde",
@@ -4837,7 +4837,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_cli"
+name = "twoclient_cli"
 version = "2.14.1"
 dependencies = [
  "anyhow",
@@ -4848,16 +4848,16 @@ dependencies = [
  "directories",
  "dunce",
  "indicatif",
- "oneclient_auth",
- "oneclient_cluster",
- "oneclient_common",
- "oneclient_content",
- "oneclient_core",
- "oneclient_db",
- "oneclient_events",
- "oneclient_java",
- "oneclient_protocol",
- "polyio",
+ "twoclient_auth",
+ "twoclient_cluster",
+ "twoclient_common",
+ "twoclient_content",
+ "twoclient_core",
+ "twoclient_db",
+ "twoclient_events",
+ "twoclient_java",
+ "twoclient_protocol",
+ "twoclient_io",
  "pulldown-cmark",
  "serde",
  "serde_json",
@@ -4872,16 +4872,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_cluster"
+name = "twoclient_cluster"
 version = "2.14.1"
 dependencies = [
  "bytes 1.12.1",
  "chrono",
  "image",
- "oneclient_common",
- "oneclient_db",
- "oneclient_net",
- "polyio",
+ "twoclient_common",
+ "twoclient_db",
+ "twoclient_net",
+ "twoclient_io",
  "regex",
  "reqwest 0.13.5",
  "serde",
@@ -4896,7 +4896,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_common"
+name = "twoclient_common"
 version = "2.14.1"
 dependencies = [
  "directories",
@@ -4909,7 +4909,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_content"
+name = "twoclient_content"
 version = "2.14.1"
 dependencies = [
  "async-trait",
@@ -4918,12 +4918,12 @@ dependencies = [
  "futures-lite",
  "futures-util",
  "htmd",
- "oneclient_cluster",
- "oneclient_common",
- "oneclient_db",
- "oneclient_events",
- "oneclient_net",
- "polyio",
+ "twoclient_cluster",
+ "twoclient_common",
+ "twoclient_db",
+ "twoclient_events",
+ "twoclient_net",
+ "twoclient_io",
  "pulldown-cmark",
  "reqwest 0.13.5",
  "serde",
@@ -4938,7 +4938,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_core"
+name = "twoclient_core"
 version = "2.14.1"
 dependencies = [
  "anyhow",
@@ -4963,19 +4963,19 @@ dependencies = [
  "interfrost",
  "libc",
  "md-5",
- "oneclient_auth",
- "oneclient_cluster",
- "oneclient_common",
- "oneclient_content",
- "oneclient_db",
- "oneclient_discord",
- "oneclient_events",
- "oneclient_java",
- "oneclient_mc",
- "oneclient_net",
- "oneclient_polyplus",
+ "twoclient_auth",
+ "twoclient_cluster",
+ "twoclient_common",
+ "twoclient_content",
+ "twoclient_db",
+ "twoclient_discord",
+ "twoclient_events",
+ "twoclient_java",
+ "twoclient_mc",
+ "twoclient_net",
+ "twoclient_polyplus",
  "parking_lot",
- "polyio",
+ "twoclient_io",
  "rand 0.10.3",
  "regex",
  "reqwest 0.13.5",
@@ -5005,7 +5005,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_db"
+name = "twoclient_db"
 version = "2.14.1"
 dependencies = [
  "async-tempfile",
@@ -5020,19 +5020,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_discord"
+name = "twoclient_discord"
 version = "2.14.1"
 dependencies = [
  "chrono",
  "discord-rich-presence",
- "oneclient_common",
+ "twoclient_common",
  "tokio",
  "tracing",
  "tracing-subscriber",
 ]
 
 [[package]]
-name = "oneclient_events"
+name = "twoclient_events"
 version = "2.14.1"
 dependencies = [
  "thiserror 2.0.21",
@@ -5042,7 +5042,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_java"
+name = "twoclient_java"
 version = "2.14.1"
 dependencies = [
  "astral-tokio-tar",
@@ -5052,10 +5052,10 @@ dependencies = [
  "futures-lite",
  "futures-util",
  "libc",
- "oneclient_common",
- "oneclient_events",
- "oneclient_net",
- "polyio",
+ "twoclient_common",
+ "twoclient_events",
+ "twoclient_net",
+ "twoclient_io",
  "reqwest 0.13.5",
  "serde",
  "serde_json",
@@ -5067,7 +5067,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_macro"
+name = "twoclient_macro"
 version = "2.14.1"
 dependencies = [
  "proc-macro2",
@@ -5076,17 +5076,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_mc"
+name = "twoclient_mc"
 version = "2.14.1"
 dependencies = [
  "base64 0.23.1",
  "chrono",
  "futures-util",
  "interfrost",
- "oneclient_common",
- "oneclient_events",
- "oneclient_net",
- "polyio",
+ "twoclient_common",
+ "twoclient_events",
+ "twoclient_net",
+ "twoclient_io",
  "reqwest 0.13.5",
  "serde",
  "serde_json",
@@ -5098,7 +5098,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_net"
+name = "twoclient_net"
 version = "2.14.1"
 dependencies = [
  "arc-swap",
@@ -5106,9 +5106,9 @@ dependencies = [
  "bytes 1.12.1",
  "futures-lite",
  "futures-util",
- "oneclient_common",
- "oneclient_events",
- "polyio",
+ "twoclient_common",
+ "twoclient_events",
+ "twoclient_io",
  "reqwest 0.13.5",
  "serde",
  "serde_json",
@@ -5120,7 +5120,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_polyplus"
+name = "twoclient_polyplus"
 version = "2.14.1"
 dependencies = [
  "async-tungstenite 0.35.0",
@@ -5128,11 +5128,11 @@ dependencies = [
  "chrono",
  "futures-util",
  "image",
- "oneclient_auth",
- "oneclient_common",
- "oneclient_events",
- "oneclient_net",
- "polyio",
+ "twoclient_auth",
+ "twoclient_common",
+ "twoclient_events",
+ "twoclient_net",
+ "twoclient_io",
  "rand 0.10.3",
  "reqwest 0.13.5",
  "reqwest-websocket",
@@ -5148,14 +5148,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_protocol"
+name = "twoclient_protocol"
 version = "2.14.1"
 dependencies = [
  "anyhow",
  "directories",
  "dunce",
  "image",
- "oneclient_common",
+ "twoclient_common",
  "open",
  "percent-encoding",
  "tracing",
@@ -5528,7 +5528,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2f3a9f18d041e6d0e102a0a46750538147e5e8992d3b4873aaafee2520b00ce3"
 
 [[package]]
-name = "polyio"
+name = "twoclient_io"
 version = "2.14.1"
 dependencies = [
  "astral-tokio-tar",

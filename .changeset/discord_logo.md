@@ -2,4 +2,4 @@
 default: patch
 ---
 
-# Fixed the OneClient logo missing from the Discord status
+# Fixed the TwoClient logo missing from the Discord status
