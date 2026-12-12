@@ -10,15 +10,13 @@ pub fn is_reserved_global_name(name: &str) -> bool {
     name == GLOBAL_PROFILE_NAME
 }
 
+// Runtime queries (not query_as!) so adding a column needs no sqlx-cli
+// offline-cache regeneration; .sqlx stays valid for every other query.
+// Literal SQL (no format!) because sqlx requires its audit feature for
+// dynamic strings.
 pub async fn list_all(pool: &SqlitePool) -> DbResult<Vec<SettingProfileRow>> {
-    let rows = sqlx::query_as!(
-        SettingProfileRow,
-        r#"
-		SELECT name, java_path, resolution, force_fullscreen, mem_max, launch_args, game_args, launch_env,
-		       hook_pre, hook_wrapper, hook_post, os_extra, browser_update_mode, copy_mod_files
-		FROM setting_profiles
-		ORDER BY name ASC
-		"#,
+    let rows = sqlx::query_as::<_, SettingProfileRow>(
+        "SELECT name, java_path, resolution, force_fullscreen, mem_max, launch_args, game_args, launch_env, hook_pre, hook_wrapper, hook_post, os_extra, browser_update_mode, copy_mod_files, performance FROM setting_profiles ORDER BY name ASC",
     )
     .fetch_all(pool)
     .await?;
@@ -27,16 +25,10 @@ pub async fn list_all(pool: &SqlitePool) -> DbResult<Vec<SettingProfileRow>> {
 }
 
 pub async fn get_by_name(pool: &SqlitePool, name: &str) -> DbResult<Option<SettingProfileRow>> {
-    let row = sqlx::query_as!(
-        SettingProfileRow,
-        r#"
-		SELECT name, java_path, resolution, force_fullscreen, mem_max, launch_args, game_args, launch_env,
-		       hook_pre, hook_wrapper, hook_post, os_extra, browser_update_mode, copy_mod_files
-		FROM setting_profiles
-		WHERE name = ?
-		"#,
-        name,
+    let row = sqlx::query_as::<_, SettingProfileRow>(
+        "SELECT name, java_path, resolution, force_fullscreen, mem_max, launch_args, game_args, launch_env, hook_pre, hook_wrapper, hook_post, os_extra, browser_update_mode, copy_mod_files, performance FROM setting_profiles WHERE name = ?",
     )
+    .bind(name)
     .fetch_optional(pool)
     .await?;
 
@@ -54,53 +46,31 @@ pub async fn upsert(
         });
     }
 
-    sqlx::query_as!(
-        SettingProfileRow,
-        r#"
-		INSERT INTO setting_profiles (
-			name, java_path, resolution, force_fullscreen, mem_max, launch_args, game_args, launch_env,
-			hook_pre, hook_wrapper, hook_post, os_extra, browser_update_mode, copy_mod_files
-		)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-		ON CONFLICT(name) DO UPDATE SET
-			java_path = excluded.java_path,
-			resolution = excluded.resolution,
-			force_fullscreen = excluded.force_fullscreen,
-			mem_max = excluded.mem_max,
-			launch_args = excluded.launch_args,
-			game_args = excluded.game_args,
-			launch_env = excluded.launch_env,
-			hook_pre = excluded.hook_pre,
-			hook_wrapper = excluded.hook_wrapper,
-			hook_post = excluded.hook_post,
-			os_extra = excluded.os_extra,
-			browser_update_mode = excluded.browser_update_mode,
-			copy_mod_files = excluded.copy_mod_files
-		RETURNING name, java_path, resolution, force_fullscreen, mem_max, launch_args, game_args, launch_env,
-                  hook_pre, hook_wrapper, hook_post, os_extra, browser_update_mode, copy_mod_files
-		"#,
-        &row.name,
-        &row.java_path,
-        &row.resolution,
-        row.force_fullscreen,
-        row.mem_max,
-        &row.launch_args,
-        &row.game_args,
-        &row.launch_env,
-        &row.hook_pre,
-        &row.hook_wrapper,
-        &row.hook_post,
-        &row.os_extra,
-        &row.browser_update_mode,
-        row.copy_mod_files,
+    sqlx::query_as::<_, SettingProfileRow>(
+        "INSERT INTO setting_profiles (name, java_path, resolution, force_fullscreen, mem_max, launch_args, game_args, launch_env, hook_pre, hook_wrapper, hook_post, os_extra, browser_update_mode, copy_mod_files, performance) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(name) DO UPDATE SET java_path = excluded.java_path, resolution = excluded.resolution, force_fullscreen = excluded.force_fullscreen, mem_max = excluded.mem_max, launch_args = excluded.launch_args, game_args = excluded.game_args, launch_env = excluded.launch_env, hook_pre = excluded.hook_pre, hook_wrapper = excluded.hook_wrapper, hook_post = excluded.hook_post, os_extra = excluded.os_extra, browser_update_mode = excluded.browser_update_mode, copy_mod_files = excluded.copy_mod_files, performance = excluded.performance RETURNING name, java_path, resolution, force_fullscreen, mem_max, launch_args, game_args, launch_env, hook_pre, hook_wrapper, hook_post, os_extra, browser_update_mode, copy_mod_files, performance",
     )
+    .bind(&row.name)
+    .bind(&row.java_path)
+    .bind(&row.resolution)
+    .bind(row.force_fullscreen)
+    .bind(row.mem_max)
+    .bind(&row.launch_args)
+    .bind(&row.game_args)
+    .bind(&row.launch_env)
+    .bind(&row.hook_pre)
+    .bind(&row.hook_wrapper)
+    .bind(&row.hook_post)
+    .bind(&row.os_extra)
+    .bind(&row.browser_update_mode)
+    .bind(row.copy_mod_files)
+    .bind(&row.performance)
     .fetch_one(pool)
     .await
     .map_err(Into::into)
 }
 
 pub async fn delete_by_name(pool: &SqlitePool, name: &str) -> Result<(), DbError> {
-    let result = sqlx::query!(r#"DELETE FROM setting_profiles WHERE name = ?"#, name,)
+    let result = sqlx::query!("DELETE FROM setting_profiles WHERE name = ?", name)
         .execute(pool)
         .await?;
 

@@ -2,6 +2,8 @@ use serde::{Deserialize, Serialize};
 
 use oneclient_db::models::SettingProfileRow;
 
+use crate::performance::PerformanceProfile;
+
 pub const GLOBAL_PROFILE_NAME: &str = "Global";
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -22,6 +24,9 @@ pub struct GameSettingsProfile {
     pub browser_update_mode: Option<PackageUpdateMode>,
     /// Copy mods into the instance instead of linking them from the cache
     pub copy_mod_files: Option<bool>,
+    /// Sparse performance override; `None` inherits the global profile
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub performance: Option<PerformanceProfile>,
 }
 
 // `Resolution` lives in oneclient_common the launch-argument builder needs it
@@ -73,6 +78,7 @@ impl GameSettingsProfile {
             os_extra: Some(SettingsOsExtra::default()),
             browser_update_mode: Some(PackageUpdateMode::default()),
             copy_mod_files: Some(false),
+            performance: None,
         }
     }
 
@@ -125,6 +131,13 @@ impl GameSettingsProfile {
         if self.copy_mod_files.is_none() {
             self.copy_mod_files = global.copy_mod_files;
         }
+        match (&mut self.performance, &global.performance) {
+            (None, Some(global_perf)) => {
+                self.performance = Some(global_perf.clone());
+            }
+            (Some(own), Some(global_perf)) => own.merge_sparse(global_perf),
+            _ => {}
+        }
     }
 
     pub fn from_row(row: SettingProfileRow) -> crate::ClusterResult<Self> {
@@ -154,6 +167,11 @@ impl GameSettingsProfile {
                 .as_deref()
                 .and_then(PackageUpdateMode::parse),
             copy_mod_files: row.copy_mod_files.map(|v| v != 0),
+            performance: row
+                .performance
+                .as_deref()
+                .map(serde_json::from_str)
+                .transpose()?,
         })
     }
 
@@ -182,6 +200,11 @@ impl GameSettingsProfile {
                 .browser_update_mode
                 .map(|mode| mode.as_str().to_string()),
             copy_mod_files: self.copy_mod_files.map(i64::from),
+            performance: self
+                .performance
+                .as_ref()
+                .map(serde_json::to_string)
+                .transpose()?,
         })
     }
 }
@@ -240,6 +263,44 @@ mod tests {
         let original: serde_json::Value = serde_json::from_str(stored).unwrap();
 
         assert_eq!(written, original);
+    }
+
+    #[test]
+    fn performance_survives_storage_and_inherits_from_global() {
+        use crate::performance::{PerformancePreset, PerformanceProfile, PerformanceValues};
+
+        let mut global = GameSettingsProfile::default_global_profile();
+        global.performance = Some(PerformanceProfile {
+            preset: Some(PerformancePreset::LowEnd),
+            values: PerformanceValues {
+                render_distance: Some(8),
+                max_fps: Some(60),
+                ..Default::default()
+            },
+        });
+
+        let mut instance = GameSettingsProfile::default_global_profile();
+        instance.performance = None;
+        let restored = GameSettingsProfile::from_row(instance.into_row().unwrap()).unwrap();
+        assert_eq!(restored.performance, None);
+        let mut restored = restored;
+        restored.merge_global(&global);
+        assert_eq!(restored.performance, global.performance);
+
+        // Sparse instance override keeps its field, inherits the rest.
+        instance.performance = Some(PerformanceProfile {
+            preset: None,
+            values: PerformanceValues {
+                render_distance: Some(10),
+                ..Default::default()
+            },
+        });
+        let mut sparse = GameSettingsProfile::from_row(instance.into_row().unwrap()).unwrap();
+        sparse.merge_global(&global);
+        let perf = sparse.performance.as_ref().unwrap();
+        assert_eq!(perf.preset, Some(PerformancePreset::LowEnd));
+        assert_eq!(perf.values.render_distance, Some(10));
+        assert_eq!(perf.values.max_fps, Some(60));
     }
 
     #[test]

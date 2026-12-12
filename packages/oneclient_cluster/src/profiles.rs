@@ -7,6 +7,7 @@ use oneclient_db::DbPool;
 
 use crate::Cluster;
 use crate::error::{ClusterError, ClusterResult};
+use crate::performance::PerformanceProfile;
 use crate::profile::{GameSettingsProfile, SettingsOsExtra};
 use oneclient_common::Resolution;
 use oneclient_common::domain::PackageUpdateMode;
@@ -124,6 +125,7 @@ pub struct ProfileUpdate {
     pub os_extra: Patch<SettingsOsExtra>,
     pub browser_update_mode: Patch<PackageUpdateMode>,
     pub copy_mod_files: Patch<bool>,
+    pub performance: Patch<PerformanceProfile>,
 }
 
 impl ProfileUpdate {
@@ -149,6 +151,8 @@ impl ProfileUpdate {
             .apply_to_option(&mut profile.browser_update_mode);
         self.copy_mod_files
             .apply_to_option(&mut profile.copy_mod_files);
+        self.performance
+            .apply_to_option(&mut profile.performance);
     }
 }
 

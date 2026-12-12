@@ -81,6 +81,21 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn performance_column_exists_after_migration() {
+        let (_dir, _path, pool) = migrated().await;
+
+        let column: Option<i64> = sqlx::query_scalar(
+            "SELECT 1 FROM pragma_table_info('setting_profiles') WHERE name = ?",
+        )
+        .bind("performance")
+        .fetch_optional(&pool)
+        .await
+        .expect("probe");
+
+        assert!(column.is_some());
+    }
+
+    #[tokio::test]
     async fn running_twice_is_a_no_op() {
         let (_dir, path, pool) = migrated().await;
         run(&pool, &path).await.expect("second run");

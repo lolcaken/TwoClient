@@ -17,4 +17,6 @@ pub struct SettingProfileRow {
     /// `PackageUpdateMode::as_str` NULL inherits the global setting
     pub browser_update_mode: Option<String>,
     pub copy_mod_files: Option<i64>,
+    /// Serialized performance profile JSON; NULL inherits the global profile
+    pub performance: Option<String>,
 }
