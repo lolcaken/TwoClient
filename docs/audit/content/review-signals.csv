@@ -1,0 +1,936 @@
+path,line,text
+packages/oneclient_content/src/bundles/install.rs,1139,p.expect(
+packages/oneclient_content/src/bundles/install.rs,2423,let dir = polyio::tempdir().await.unwrap();
+packages/oneclient_content/src/bundles/install.rs,2426,"let (tx, _rx) = tokio::sync::mpsc::unbounded_channel();"
+packages/oneclient_content/src/bundles/install.rs,2430,".unwrap(),"
+packages/oneclient_content/src/bundles/install.rs,2431,"oneclient_net::RequestClient::new(oneclient_net::NetConfig::default()).unwrap(),"
+packages/oneclient_content/src/bundles/install.rs,2440,.unwrap();
+packages/oneclient_content/src/bundles/install.rs,2450,.unwrap();
+packages/oneclient_content/src/bundles/install.rs,2464,.unwrap();
+packages/oneclient_content/src/bundles/install.rs,2469,.unwrap();
+packages/oneclient_content/src/bundles/install.rs,2471,assert!(!version.primary_file().unwrap().url.is_empty());
+packages/oneclient_content/src/bundles/manager.rs,542,let dir = polyio::tempdir().await.unwrap();
+packages/oneclient_content/src/bundles/manager.rs,543,"let (tx, _rx) = tokio::sync::mpsc::unbounded_channel();"
+packages/oneclient_content/src/bundles/manager.rs,547,".unwrap(),"
+packages/oneclient_content/src/bundles/manager.rs,548,"RequestClient::new(NetConfig::default()).unwrap(),"
+packages/oneclient_content/src/bundles/manager.rs,563,assert!(read.await.unwrap().is_empty());
+packages/oneclient_content/src/bundles/overrides.rs,127,"tracing::warn!(entry = %name, ""skipping an override with an unsafe path"");"
+packages/oneclient_content/src/bundles/overrides.rs,212,"session.expect(TaskCategory::Packages, 1, total_bytes.max(1));"
+packages/oneclient_content/src/bundles/overrides.rs,918,let text = std::str::from_utf8(bytes).unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,919,"let start = text.find('""').unwrap() + 1;"
+packages/oneclient_content/src/bundles/overrides.rs,920,"let end = start + text[start..].find('""').unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,927,"let out = compose_bytes(FABRIC_DEPS, None, vec![part.clone()]).unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,935,"let out = compose_bytes(FABRIC_DEPS, Some(base), vec![part]).unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,938,let merged: serde_json::Value = serde_json::from_slice(&out).unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,948,"let out = compose_bytes(FABRIC_DEPS, None, vec![a, b]).unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,951,let merged: serde_json::Value = serde_json::from_slice(&out).unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,983,let file = tokio::fs::File::create(path).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,990,"writer.write_entry_whole(builder, data).await.unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,992,writer.close().await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1002,.unwrap()
+packages/oneclient_content/src/bundles/overrides.rs,1010,"polyio::write_atomic(&dest, b""shared"").await.unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,1020,lock.save(root.as_ref()).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1025,assert!(polyio::try_exists(&dest).await.unwrap());
+packages/oneclient_content/src/bundles/overrides.rs,1029,assert!(!polyio::try_exists(&dest).await.unwrap());
+packages/oneclient_content/src/bundles/overrides.rs,1044,.unwrap()
+packages/oneclient_content/src/bundles/overrides.rs,1053,"assert_eq!(read(&shared).await.unwrap(), b""same"");"
+packages/oneclient_content/src/bundles/overrides.rs,1062,"let root = polyio::testing::ScratchDir::new(""unsafe-overrides"");"
+packages/oneclient_content/src/bundles/overrides.rs,1077,"let layers = OverrideLayers::open(&zip, &[""overrides/""]).await.unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,1111,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1114,"assert_eq!(read(&root.join(""options.txt"")).await.unwrap(), b""client"");"
+packages/oneclient_content/src/bundles/overrides.rs,1115,"assert_eq!(read(&root.join(""config/a.toml"")).await.unwrap(), b""alpha"");"
+packages/oneclient_content/src/bundles/overrides.rs,1121,"let root = polyio::testing::ScratchDir::new(""unsafe-paths"");"
+packages/oneclient_content/src/bundles/overrides.rs,1137,"let layers = OverrideLayers::open(&zip, &[""overrides/""]).await.unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,1165,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1174,"polyio::create_dir_all(root.join(""config"")).await.unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,1177,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1180,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1183,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1238,"assert_eq!(read(&root.join(""config/a.toml"")).await.unwrap(), b""alpha"");"
+packages/oneclient_content/src/bundles/overrides.rs,1240,"read(&root.join(""config/nested/b.cfg"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/overrides.rs,1272,"read(&root.join(""config/a.toml"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/overrides.rs,1286,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1292,"read(&root.join(""config/a.toml"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/overrides.rs,1306,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1316,"read(&root.join(""config/a.toml"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/overrides.rs,1322,"read(&root.join(""config/a.toml"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/overrides.rs,1336,.unwrap()
+packages/oneclient_content/src/bundles/overrides.rs,1347,let merged: serde_json::Value = serde_json::from_slice(bytes).unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1358,"assert_eq!(read(&root.join(FABRIC_DEPS)).await.unwrap(), PACK_DEPS);"
+packages/oneclient_content/src/bundles/overrides.rs,1376,assert_both_merged(&read(&root.join(FABRIC_DEPS)).await.unwrap());
+packages/oneclient_content/src/bundles/overrides.rs,1387,assert_both_merged(&read(&root.join(FABRIC_DEPS)).await.unwrap());
+packages/oneclient_content/src/bundles/overrides.rs,1396,"assert_eq!(read(&root.join(FABRIC_DEPS)).await.unwrap(), PACK_DEPS);"
+packages/oneclient_content/src/bundles/overrides.rs,1401,"assert_eq!(read(&root.join(FABRIC_DEPS)).await.unwrap(), PACK_DEPS);"
+packages/oneclient_content/src/bundles/overrides.rs,1419,"let text = std::str::from_utf8(bytes).expect(""utf-8"");"
+packages/oneclient_content/src/bundles/overrides.rs,1427,"let value: serde_json::Value = serde_json::from_str(text).expect(""valid json"");"
+packages/oneclient_content/src/bundles/overrides.rs,1428,"let root = value.as_object().expect(""object root"");"
+packages/oneclient_content/src/bundles/overrides.rs,1436,"for (mod_id, container) in overrides.as_object().expect(""overrides object"") {"
+packages/oneclient_content/src/bundles/overrides.rs,1446,"for (dep, range) in deps.as_object().expect(""dependency object"") {"
+packages/oneclient_content/src/bundles/overrides.rs,1458,"let value = parse_json(bytes).expect(""json"");"
+packages/oneclient_content/src/bundles/overrides.rs,1475,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1488,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1505,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1514,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1524,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1534,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1545,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1556,assert_fabric_accepts(&deps_on_disk(&root).await.unwrap());
+packages/oneclient_content/src/bundles/overrides.rs,1558,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1568,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1573,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1585,assert_fabric_accepts(&deps_on_disk(&root).await.unwrap());
+packages/oneclient_content/src/bundles/overrides.rs,1588,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1593,"assert_eq!(deps_on_disk(&root).await.unwrap(), QOL_BUNDLE_DEPS.as_bytes());"
+packages/oneclient_content/src/bundles/overrides.rs,1602,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1612,"assert_eq!(deps_on_disk(&root).await.unwrap(), ONECLIENT_PACK_DEPS.as_bytes());"
+packages/oneclient_content/src/bundles/overrides.rs,1623,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1636,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1638,let merged = parse_json(&out).unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1651,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1653,assert_fabric_accepts(&deps_on_disk(&root).await.unwrap());
+packages/oneclient_content/src/bundles/overrides.rs,1655,let out = deps_on_disk(&root).await.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1670,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1677,"assert_eq!(read(&root.join(path)).await.unwrap(), b""deps-v2"");"
+packages/oneclient_content/src/bundles/overrides.rs,1696,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1706,"read(&root.join(""config/kept.toml"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/overrides.rs,1715,"polyio::create_dir_all(root.join(""config"")).await.unwrap();"
+packages/oneclient_content/src/bundles/overrides.rs,1718,.unwrap();
+packages/oneclient_content/src/bundles/overrides.rs,1727,"read(&root.join(""config/a.toml"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/overrides.rs,1734,"read(&root.join(""config/a.toml"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/updates.rs,658,"s.expect(oneclient_events::TaskCategory::Packages, count, bytes);"
+packages/oneclient_content/src/bundles/updates.rs,1689,"let (tx, rx) = tokio::sync::mpsc::unbounded_channel();"
+packages/oneclient_content/src/bundles/updates.rs,1692,"oneclient_db::connect(dir.join(""test.db"")).await.unwrap(),"
+packages/oneclient_content/src/bundles/updates.rs,1693,"RequestClient::new(NetConfig::default()).unwrap(),"
+packages/oneclient_content/src/bundles/updates.rs,1724,let dir = polyio::tempdir().await.unwrap();
+packages/oneclient_content/src/bundles/updates.rs,1747,let dir = polyio::tempdir().await.unwrap();
+packages/oneclient_content/src/bundles/updates.rs,1752,assert!(ctx.prefetches.running.lock().unwrap().is_empty());
+packages/oneclient_content/src/bundles/updates.rs,1755,"assert_eq!(ctx.prefetches.running.lock().unwrap().len(), 1);"
+packages/oneclient_content/src/bundles/updates.rs,1777,let dir = polyio::tempdir().await.unwrap();
+packages/oneclient_content/src/bundles/updates.rs,1784,.unwrap();
+packages/oneclient_content/src/bundles/updates.rs,1812,"assert_eq!(ctx.prefetches.running.lock().unwrap().len(), 7);"
+packages/oneclient_content/src/bundles/updates.rs,1817,let dir = polyio::tempdir().await.unwrap();
+packages/oneclient_content/src/bundles/updates.rs,1825,let source = ctx.prefetches.running.lock().unwrap()[&prefetch_key(&file)]
+packages/oneclient_content/src/bundles/updates.rs,1852,let dir = polyio::tempdir().await.unwrap();
+packages/oneclient_content/src/bundles/updates.rs,1860,.unwrap();
+packages/oneclient_content/src/bundles/updates.rs,1874,assert!(ctx.prefetches.running.lock().unwrap().is_empty());
+packages/oneclient_content/src/modpacks/checker.rs,231,let requests = checker_requests(&serde_json::to_vec(&config).unwrap());
+packages/oneclient_content/src/modpacks/curseforge.rs,307,"parse_loader(&[loader(""fabric-0.15.3"", false), loader(""forge-47.2.0"", true)]).unwrap(),"
+packages/oneclient_content/src/modpacks/curseforge.rs,311,"parse_loader(&[loader(""neoforge-21.1.72"", true)]).unwrap(),"
+packages/oneclient_content/src/modpacks/curseforge.rs,314,"assert_eq!(parse_loader(&[]).unwrap(), (GameLoader::Vanilla, None));"
+packages/oneclient_content/src/modpacks/curseforge.rs,327,assert!(is_modpack_manifest(&serde_json::to_vec(&pack).unwrap()));
+packages/oneclient_content/src/modpacks/curseforge.rs,328,assert!(!is_modpack_manifest(&serde_json::to_vec(&other).unwrap()));
+packages/oneclient_content/src/modpacks/curseforge.rs,340,"header(&serde_json::to_vec(&pack).unwrap()).unwrap(),"
+packages/oneclient_content/src/modpacks/install.rs,794,"tokio::fs::write(&renamed, wanted).await.unwrap();"
+packages/oneclient_content/src/modpacks/install.rs,797,.unwrap();
+packages/oneclient_content/src/modpacks/mrpack.rs,86,"tracing::warn!(path = %entry.path, ""skipping modpack file with an unsafe path"");"
+packages/oneclient_content/src/modpacks/mrpack.rs,186,.unwrap()
+packages/oneclient_content/src/modpacks/mrpack.rs,235,let manifest = parse(&bytes).unwrap();
+packages/oneclient_content/src/modpacks/mrpack.rs,299,let manifest = parse(&bytes).unwrap();
+packages/oneclient_content/src/modpacks/mrpack.rs,316,"assert_eq!(parse(&bytes).unwrap().loader, loader, ""{key}"");"
+packages/oneclient_content/src/modpacks/settings.rs,88,let scan = tokio::task::spawn_blocking(move || scan_settings(&game_dir))
+packages/oneclient_content/src/modpacks/settings.rs,113,let Ok(meta) = std::fs::symlink_metadata(&source) else {
+packages/oneclient_content/src/modpacks/settings.rs,139,let Ok(entries) = std::fs::read_dir(dir) else {
+packages/oneclient_content/src/modpacks/settings.rs,199,"std::fs::create_dir_all(root.join(""config/sub"")).unwrap();"
+packages/oneclient_content/src/modpacks/settings.rs,200,"std::fs::create_dir_all(root.join(""oneconfig/backup"")).unwrap();"
+packages/oneclient_content/src/modpacks/settings.rs,201,"std::fs::write(root.join(""options.txt""), b""fov:90"").unwrap();"
+packages/oneclient_content/src/modpacks/settings.rs,202,"std::fs::write(root.join(""config/sub/a.json""), b""{}"").unwrap();"
+packages/oneclient_content/src/modpacks/settings.rs,203,"std::fs::write(root.join(""config/session.json""), b""{}"").unwrap();"
+packages/oneclient_content/src/modpacks/settings.rs,204,"std::fs::write(root.join(""oneconfig/backup/b.json""), b""{}"").unwrap();"
+packages/oneclient_content/src/modpacks/settings.rs,205,std::fs::write(
+packages/oneclient_content/src/modpacks/settings.rs,209,.unwrap();
+packages/oneclient_content/src/modpacks/settings.rs,211,let scan = collect_settings(&root).await.unwrap();
+packages/oneclient_content/src/modpacks/settings.rs,215,std::fs::remove_dir_all(&root).ok();
+packages/oneclient_content/src/modpacks/share.rs,1344,let bytes = serde_json::to_vec(&original).unwrap();
+packages/oneclient_content/src/modpacks/share.rs,1345,let parsed: ClusterShare = serde_json::from_slice(&bytes).unwrap();
+packages/oneclient_content/src/modpacks/share.rs,1358,.unwrap();
+packages/oneclient_content/src/modpacks/share.rs,1392,"polyio::write(&jar, b""hello"").await.unwrap();"
+packages/oneclient_content/src/modpacks/share.rs,1419,.unwrap();
+packages/oneclient_content/src/modpacks/share.rs,1425,.unwrap();
+packages/oneclient_content/src/modpacks/share.rs,1427,"let (_, bytes) = entries.iter().find(|(entry, _)| entry == name).unwrap();"
+packages/oneclient_content/src/modpacks/share.rs,1428,serde_json::from_slice(bytes).unwrap()
+packages/oneclient_content/src/modpacks/share.rs,1432,.unwrap()
+packages/oneclient_content/src/modpacks/share.rs,1434,".map(|file| file[""path""].as_str().unwrap().to_string())"
+packages/oneclient_content/src/modpacks/share.rs,1437,let shared: ClusterShare = serde_json::from_value(read(SHARE_ENTRY)).unwrap();
+packages/oneclient_content/src/modpacks/share.rs,1510,let bytes = serde_json::to_vec(&index).unwrap();
+packages/oneclient_content/src/modpacks/share.rs,1511,let manifest = super::super::mrpack::parse(&bytes).unwrap();
+packages/oneclient_content/src/modpacks/unlisted.rs,159,let identity = tokio::task::spawn_blocking(move || FileIdentity {
+packages/oneclient_content/src/modpacks/unlisted.rs,215,"name: path.rsplit('/').next().unwrap().to_string(),"
+packages/oneclient_content/src/modpacks/update.rs,187,"published: Utc.with_ymd_and_hms(2026, 9, day, 0, 0, 0).unwrap(),"
+packages/oneclient_content/src/modpacks/update.rs,217,"let latest = newest(versions, &current(""v1"")).unwrap();"
+packages/oneclient_content/src/modpacks/update.rs,238,"let latest = newest(versions, &current(""v2"")).unwrap();"
+packages/oneclient_content/src/packages/bad_modpacks.rs,74,serde_json::from_slice::<BadModpackFile>(raw).unwrap().into()
+packages/oneclient_content/src/packages/bad_mods.rs,547,let list: BadModList = serde_json::from_slice(FULL).unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,575,"let list: BadModList = serde_json::from_slice(br#""{}""#).unwrap();"
+packages/oneclient_content/src/packages/bad_mods.rs,581,.unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,592,let list: BadModList = serde_json::from_slice(raw).unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,603,let list: BadModList = serde_json::from_slice(raw).unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,614,"serde_json::from_slice(br#""{""bad-mods"":[{""hash"":"" ABCdef ""},{""name"":""X""}]}""#).unwrap();"
+packages/oneclient_content/src/packages/bad_mods.rs,623,let list: BadModList = serde_json::from_slice(FULL).unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,644,let list: BadModList = serde_json::from_slice(NAME_ONLY).unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,662,let list: BadModList = serde_json::from_slice(FULL).unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,671,.unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,681,.unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,698,let list: BadModList = serde_json::from_slice(raw).unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,711,"let list: BadModList = serde_json::from_slice(br#""{""bad-mods"":null}""#).unwrap();"
+packages/oneclient_content/src/packages/bad_mods.rs,726,let list: BadModList = serde_json::from_slice(raw).unwrap();
+packages/oneclient_content/src/packages/bad_mods.rs,779,.unwrap()
+packages/oneclient_content/src/packages/bad_mods.rs,794,.unwrap()
+packages/oneclient_content/src/packages/bad_mods.rs,801,"let list: BadModList = serde_json::from_slice(br#""{""bad-mods"":[{""name"":""X""}]}""#).unwrap();"
+packages/oneclient_content/src/packages/dependencies.rs,642,"published: Utc.with_ymd_and_hms(2025, 1, day, 0, 0, 0).unwrap(),"
+packages/oneclient_content/src/packages/dependencies.rs,704,"assert_eq!(pick.unwrap().version_id, ""new"");"
+packages/oneclient_content/src/packages/dependencies.rs,732,"assert_eq!(pick.unwrap().version_id, ""old"");"
+packages/oneclient_content/src/packages/dependencies.rs,739,"assert_eq!(pick.unwrap().version_id, ""blocked"");"
+packages/oneclient_content/src/packages/dependencies.rs,764,"assert_eq!(pick.unwrap().version_id, ""beta"");"
+packages/oneclient_content/src/packages/dependencies.rs,795,"assert_eq!(pick.unwrap().version_id, ""fits"");"
+packages/oneclient_content/src/packages/dependencies.rs,810,"assert_eq!(pick.unwrap().version_id, ""pack"");"
+packages/oneclient_content/src/packages/local_manifest.rs,790,polyio::create_dir_all(dir.path()).await.unwrap();
+packages/oneclient_content/src/packages/local_manifest.rs,791,let file = tokio::fs::File::create(&jar).await.unwrap();
+packages/oneclient_content/src/packages/local_manifest.rs,802,"writer.write_entry_whole(entry, bytes).await.unwrap();"
+packages/oneclient_content/src/packages/local_manifest.rs,804,writer.close().await.unwrap();
+packages/oneclient_content/src/packages/local_manifest.rs,889,".expect(""valid fabric manifest"");"
+packages/oneclient_content/src/packages/local_manifest.rs,906,".expect(""valid fabric manifest"");"
+packages/oneclient_content/src/packages/local_manifest.rs,914,".expect(""one odd author must not sink the manifest"");"
+packages/oneclient_content/src/packages/local_manifest.rs,935,".expect(""valid quilt manifest"");"
+packages/oneclient_content/src/packages/local_manifest.rs,950,".expect(""metadata is optional in quilt"");"
+packages/oneclient_content/src/packages/local_manifest.rs,981,".expect(""valid forge manifest"");"
+packages/oneclient_content/src/packages/local_manifest.rs,1004,".expect(""valid forge manifest"");"
+packages/oneclient_content/src/packages/local_manifest.rs,1015,".expect(""valid mcmod.info"");"
+packages/oneclient_content/src/packages/local_manifest.rs,1028,".expect(""valid v2 mcmod.info"");"
+packages/oneclient_content/src/packages/local_manifest.rs,1036,"parse_fabric(r#""{""id"":""sodium-extra"",""version"":""0.9.4+mc26.2""}""#).expect(""fabric"");"
+packages/oneclient_content/src/packages/local_manifest.rs,1041,".expect(""forge"");"
+packages/oneclient_content/src/packages/local_manifest.rs,1076,"let cut = clean_description(Some(long)).expect(""non empty"");"
+packages/oneclient_content/src/packages/local_manifest.rs,1102,.unwrap();
+packages/oneclient_content/src/packages/local_manifest.rs,1118,.unwrap();
+packages/oneclient_content/src/packages/local_manifest.rs,1148,.unwrap();
+packages/oneclient_content/src/packages/local_manifest.rs,1159,.unwrap();
+packages/oneclient_content/src/packages/markdown.rs,390,"let heading = out.find(""# Watch Sheet"").unwrap();"
+packages/oneclient_content/src/packages/markdown.rs,391,"let embed = out.find(""youtube-nocookie.com"").unwrap();"
+packages/oneclient_content/src/packages/provider/curseforge.rs,1062,".expect(""curseforge file"")"
+packages/oneclient_content/src/packages/provider/curseforge.rs,1107,".expect(""curseforge file"")"
+packages/oneclient_content/src/packages/provider/curseforge.rs,1138,"let file = serde_json::from_value::<CfFile>(raw).expect(""curseforge file"");"
+packages/oneclient_content/src/packages/provider/modrinth.rs,931,".expect(""modrinth version"")"
+packages/oneclient_content/src/packages/provider/registry.rs,175,let fingerprint = tokio::task::spawn_blocking(move || {
+packages/oneclient_content/src/packages/provider/registry.rs,176,std::fs::read(&path)
+packages/oneclient_content/src/packages/store/gc.rs,214,polyio::create_dir_all(&nested).await.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,217,"polyio::write(&file, b""jar"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/gc.rs,218,polyio::remove_file(&file).await.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,225,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/gc.rs,233,polyio::create_dir_all(&version).await.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,236,"polyio::write(&gone, b""jar"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/gc.rs,239,.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,240,polyio::remove_file(&gone).await.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,246,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/gc.rs,252,polyio::create_dir_all(root.path()).await.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,255,"polyio::write(&file, b""partial"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/gc.rs,259,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/gc.rs,267,.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,270,.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,273,.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,276,.unwrap();
+packages/oneclient_content/src/packages/store/gc.rs,282,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/link.rs,346,polyio::create_dir_all(root.path()).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,349,"polyio::write(&src, b""cached"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,350,"link_or_copy(&src, &dest).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,352,"materialize_file(&src, &dest, true).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,354,"polyio::file_id(&src).await.unwrap(),"
+packages/oneclient_content/src/packages/store/link.rs,355,polyio::file_id(&dest).await.unwrap()
+packages/oneclient_content/src/packages/store/link.rs,357,"polyio::write(&dest, b""edited"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,358,"assert_eq!(polyio::read(&src).await.unwrap(), b""cached"");"
+packages/oneclient_content/src/packages/store/link.rs,364,polyio::create_dir_all(root.path()).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,366,"polyio::write(&dest, b""existing"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,369,.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,375,"assert_eq!(polyio::read_to_string(&dest).await.unwrap(), ""existing"");"
+packages/oneclient_content/src/packages/store/link.rs,428,polyio::create_dir_all(dir).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,433,.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,436,.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,443,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/link.rs,451,polyio::create_dir_all(dir).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,455,"polyio::write(&target, b""jar"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,456,"polyio::symlink_file(&target, &link).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,457,polyio::remove_file(&target).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,465,remove_entry(&link).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,468,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/link.rs,476,polyio::create_dir_all(dir).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,480,"polyio::write(&target, b""jar"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,481,"polyio::symlink_file(&target, &link).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,482,polyio::remove_file(&target).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,486,remove_entry(&link).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,489,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/link.rs,496,polyio::create_dir_all(dir).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,500,"polyio::write(&old, b""old"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,501,"polyio::write(&new, b""new"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,506,"link_or_copy(&old, &dest).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,507,"link_or_copy(&new, &dest).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,509,"assert_eq!(polyio::read_to_string(&dest).await.unwrap(), ""new"");"
+packages/oneclient_content/src/packages/store/link.rs,512,let mut entries = polyio::read_dir(&packs).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,519,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/link.rs,527,polyio::create_dir_all(dir).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,531,"polyio::write(&src, b""real"".as_slice()).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,534,.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,536,"link_or_copy(&src, &dest).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,538,"assert_eq!(polyio::read_to_string(&dest).await.unwrap(), ""real"");"
+packages/oneclient_content/src/packages/store/link.rs,544,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/link.rs,550,polyio::create_dir_all(root.path()).await.unwrap();
+packages/oneclient_content/src/packages/store/link.rs,552,"remove_entry(&root.join(""never_existed.jar"")).await.unwrap();"
+packages/oneclient_content/src/packages/store/link.rs,554,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/manifest.rs,29,pub fn of(meta: &std::fs::Metadata) -> Option<Self> {
+packages/oneclient_content/src/packages/store/manifest.rs,161,polyio::create_dir_all(dir).await.unwrap();
+packages/oneclient_content/src/packages/store/manifest.rs,168,".expect(""manifest should load"");"
+packages/oneclient_content/src/packages/store/manifest.rs,178,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/manifest.rs,185,polyio::create_dir_all(dir).await.unwrap();
+packages/oneclient_content/src/packages/store/manifest.rs,200,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/manifest.rs,207,polyio::create_dir_all(dir).await.unwrap();
+packages/oneclient_content/src/packages/store/manifest.rs,210,.unwrap();
+packages/oneclient_content/src/packages/store/manifest.rs,214,std::fs::remove_dir_all(root.path()).ok();
+packages/oneclient_content/src/packages/store/mod.rs,365,let modified = std::fs::metadata(artifact_absolute_path(&row.path).ok()?)
+packages/oneclient_content/src/packages/store/mod.rs,603,"session.expect(oneclient_events::TaskCategory::Packages, 1, size);"
+packages/oneclient_content/src/packages/store/undo.rs,509,polyio::create_dir_all(&version).await.unwrap();
+packages/oneclient_content/src/packages/store/undo.rs,511,"polyio::write(&jar, b""local"").await.unwrap();"
+packages/oneclient_content/src/packages/store/undo.rs,520,.unwrap()
+packages/oneclient_content/src/packages/store/undo.rs,522,let hash = polyio::normalize_hash(&polyio::sha1_file(&jar).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,526,.unwrap()
+packages/oneclient_content/src/packages/store/undo.rs,551,polyio::create_dir_all(&mods).await.unwrap();
+packages/oneclient_content/src/packages/store/undo.rs,553,"polyio::write(&renamed, b""same package"").await.unwrap();"
+packages/oneclient_content/src/packages/store/undo.rs,555,let hash = polyio::normalize_hash(&polyio::sha1_file(&renamed).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,558,.unwrap();
+packages/oneclient_content/src/packages/store/undo.rs,598,assert!(polyio::try_exists(&renamed).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,605,polyio::create_dir_all(dir.path()).await.unwrap();
+packages/oneclient_content/src/packages/store/undo.rs,608,.unwrap();
+packages/oneclient_content/src/packages/store/undo.rs,621,.unwrap();
+packages/oneclient_content/src/packages/store/undo.rs,623,assert!(!polyio::try_exists(&original).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,625,let staging_name = staged.file_name().unwrap().to_string_lossy();
+packages/oneclient_content/src/packages/store/undo.rs,630,assert!(polyio::try_exists(&original).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,631,assert!(!polyio::try_exists(&staged).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,637,polyio::create_dir_all(dir.path()).await.unwrap();
+packages/oneclient_content/src/packages/store/undo.rs,642,"polyio::write(staging_path(path), b""package"").await.unwrap();"
+packages/oneclient_content/src/packages/store/undo.rs,644,"polyio::write(&taken, b""other"").await.unwrap();"
+packages/oneclient_content/src/packages/store/undo.rs,649,assert!(polyio::try_exists(staging_path(&taken)).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,650,assert!(polyio::try_exists(&kept).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,651,assert!(!polyio::try_exists(&undone).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,652,assert!(!polyio::try_exists(staging_path(&kept)).await.unwrap());
+packages/oneclient_content/src/packages/store/undo.rs,653,assert!(!polyio::try_exists(staging_path(&undone)).await.unwrap());
+packages/oneclient_content/src/packages/updates.rs,556,"parse_published(raw).expect(""test dates are rfc 3339"")"
+packages/oneclient_mc/src/arguments.rs,775,"assert_eq!(j8.first().unwrap(), ""-Xms512M"");"
+packages/oneclient_mc/src/arguments.rs,954,".expect(""24 needs the unlock flag"");"
+packages/oneclient_mc/src/arguments.rs,958,".expect(""24 supports compact headers"");"
+packages/oneclient_mc/src/arguments.rs,1052,std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+packages/oneclient_mc/src/arguments.rs,1053,"std::fs::write(&path, b"""").unwrap();"
+packages/oneclient_mc/src/arguments.rs,1056,"std::fs::write(&client, b"""").unwrap();"
+packages/oneclient_mc/src/arguments.rs,1070,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1082,"let cp = classpaths(&dir, &libraries, &client, ""x86"", false).unwrap();"
+packages/oneclient_mc/src/arguments.rs,1101,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1111,"let cp = classpaths(&dir, &libraries, &client, ""x86"", false).unwrap();"
+packages/oneclient_mc/src/arguments.rs,1124,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1134,"let cp = classpaths(&dir, &libraries, &client, ""x86"", false).unwrap();"
+packages/oneclient_mc/src/arguments.rs,1148,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1152,std::fs::create_dir_all(present.parent().unwrap()).unwrap();
+packages/oneclient_mc/src/arguments.rs,1153,"std::fs::write(&present, b"""").unwrap();"
+packages/oneclient_mc/src/arguments.rs,1155,"std::fs::write(&client, b"""").unwrap();"
+packages/oneclient_mc/src/arguments.rs,1172,".expect(""allow_missing hands back the path it would have used"");"
+packages/oneclient_mc/src/arguments.rs,1189,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1198,std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+packages/oneclient_mc/src/arguments.rs,1199,"std::fs::write(&path, b"""").unwrap();"
+packages/oneclient_mc/src/arguments.rs,1201,"std::fs::write(&client, b"""").unwrap();"
+packages/oneclient_mc/src/arguments.rs,1204,".expect(""a jar that was never downloaded must not fail the launch"");"
+packages/oneclient_mc/src/arguments.rs,1233,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1244,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1258,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1261,"let cp = args.iter().position(|a| a == ""-cp"").expect(""no classpath"");"
+packages/oneclient_mc/src/arguments.rs,1272,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1286,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1297,"serde_json::from_str(r#""[""--fabric""]""#).unwrap();"
+packages/oneclient_mc/src/arguments.rs,1314,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1316,"assert_eq!(args.first().unwrap(), ""--username"");"
+packages/oneclient_mc/src/arguments.rs,1318,"assert_eq!(args.last().unwrap(), ""--fabric"");"
+packages/oneclient_mc/src/arguments.rs,1339,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1353,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1372,.unwrap();
+packages/oneclient_mc/src/arguments.rs,1406,"let parsed = processor_arguments(Path::new(""/libs""), &args, &data).unwrap();"
+packages/oneclient_mc/src/arguments.rs,1419,"let parsed = processor_arguments(Path::new(""/libs""), &args, &data).unwrap();"
+packages/oneclient_mc/src/install.rs,86,let missing = tokio::task::spawn_blocking(move || {
+packages/oneclient_mc/src/install.rs,141,match std::fs::metadata(path) {
+packages/oneclient_mc/src/install.rs,243,"match std::fs::read_to_string(natives_receipt(natives_dir, lib)) {"
+packages/oneclient_mc/src/install.rs,314,tokio::task::spawn_blocking(move || {
+packages/oneclient_mc/src/install.rs,638,// One blocking task for the whole sweep a spawn_blocking per small asset
+packages/oneclient_mc/src/install.rs,640,"let (mut report, stale) = tokio::task::spawn_blocking(move || {"
+packages/oneclient_mc/src/install.rs,674,if let Err(err) = std::fs::remove_file(path) {
+packages/oneclient_mc/src/install.rs,683,let _ = std::fs::remove_file(path);
+packages/oneclient_mc/src/install.rs,762,progress.expect(
+packages/oneclient_mc/src/install.rs,767,progress.expect(
+packages/oneclient_mc/src/install.rs,772,progress.expect(
+packages/oneclient_mc/src/install.rs,1142,tokio::task::spawn_blocking(move || {
+packages/oneclient_mc/src/install.rs,1144,"let _ = std::fs::create_dir_all(dir.join(format!(""{subhash:02x}"")));"
+packages/oneclient_mc/src/install.rs,1380,let modified = std::fs::metadata(path)
+packages/oneclient_mc/src/install.rs,1392,let Ok(text) = std::fs::read_to_string(stamp) else {
+packages/oneclient_mc/src/install.rs,1412,"if let Err(err) = std::fs::write(&tmp, text).and_then(|()| std::fs::rename(&tmp, stamp)) {"
+packages/oneclient_mc/src/install.rs,1413,let _ = std::fs::remove_file(&tmp);
+packages/oneclient_mc/src/install.rs,1424,let parsed = std::fs::File::open(index)
+packages/oneclient_mc/src/install.rs,1992,.unwrap()
+packages/oneclient_mc/src/install.rs,2007,"serde_json::from_value(serde_json::json!({ ""name"": ""com.google:gson:2.8"" })).unwrap();"
+packages/oneclient_mc/src/install.rs,2042,.unwrap()
+packages/oneclient_mc/src/install.rs,2080,.unwrap()
+packages/oneclient_mc/src/install.rs,2099,.unwrap();
+packages/oneclient_mc/src/install.rs,2123,".map(|name| serde_json::from_value(serde_json::json!({ ""name"": name })).unwrap())"
+packages/oneclient_mc/src/install.rs,2178,.unwrap()
+packages/oneclient_mc/src/install.rs,2189,std::fs::create_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2196,std::fs::create_dir_all(&indexes).unwrap();
+packages/oneclient_mc/src/install.rs,2197,std::fs::create_dir_all(&objects).unwrap();
+packages/oneclient_mc/src/install.rs,2200,"std::fs::write(&index, b""{}"").unwrap();"
+packages/oneclient_mc/src/install.rs,2214,.unwrap();
+packages/oneclient_mc/src/install.rs,2221,.unwrap();
+packages/oneclient_mc/src/install.rs,2224,.unwrap();
+packages/oneclient_mc/src/install.rs,2252,.unwrap();
+packages/oneclient_mc/src/install.rs,2256,"assert_eq!(resolved.unwrap().id, ""0.19.5"");"
+packages/oneclient_mc/src/install.rs,2260,"assert_eq!(resolved.unwrap().id, ""0.19.4"");"
+packages/oneclient_mc/src/install.rs,2278,.unwrap();
+packages/oneclient_mc/src/install.rs,2282,"assert_eq!(resolved.unwrap().id, ""0.19.5"");"
+packages/oneclient_mc/src/install.rs,2286,"assert_eq!(resolved.unwrap().id, ""0.19.4"");"
+packages/oneclient_mc/src/install.rs,2304,.unwrap();
+packages/oneclient_mc/src/install.rs,2308,"assert_eq!(resolved.unwrap().id, ""0.19.5"");"
+packages/oneclient_mc/src/install.rs,2318,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2326,std::fs::write(
+packages/oneclient_mc/src/install.rs,2330,.unwrap();
+packages/oneclient_mc/src/install.rs,2335,std::fs::create_dir_all(object.parent().unwrap()).unwrap();
+packages/oneclient_mc/src/install.rs,2336,"std::fs::write(&object, b""abc"").unwrap();"
+packages/oneclient_mc/src/install.rs,2339,"std::fs::write(&object, b""abcd"").unwrap();"
+packages/oneclient_mc/src/install.rs,2344,std::fs::remove_dir_all(object.parent().unwrap()).unwrap();
+packages/oneclient_mc/src/install.rs,2348,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2355,std::fs::create_dir_all(&folder).unwrap();
+packages/oneclient_mc/src/install.rs,2363,"std::fs::write(&stamp, &text).unwrap();"
+packages/oneclient_mc/src/install.rs,2369,"assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 2);"
+packages/oneclient_mc/src/install.rs,2371,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2402,std::fs::remove_dir_all(&objects).unwrap();
+packages/oneclient_mc/src/install.rs,2406,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2413,std::fs::remove_file(&index).unwrap();
+packages/oneclient_mc/src/install.rs,2417,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2426,std::fs::remove_file(&index).unwrap();
+packages/oneclient_mc/src/install.rs,2427,std::fs::create_dir(&index).unwrap();
+packages/oneclient_mc/src/install.rs,2431,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2438,"std::fs::write(&file, b""0123456789"").unwrap();"
+packages/oneclient_mc/src/install.rs,2442,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2449,"std::fs::write(&file, b""0123"").unwrap();"
+packages/oneclient_mc/src/install.rs,2453,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2462,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2473,".expect(""a client"");"
+packages/oneclient_mc/src/install.rs,2483,".expect(""nothing failed, so nothing to confirm"");"
+packages/oneclient_mc/src/install.rs,2517,.unwrap();
+packages/oneclient_mc/src/install.rs,2519,"asking.await.unwrap().expect(""the user opted in"");"
+packages/oneclient_mc/src/install.rs,2537,request.reply.send(None).unwrap();
+packages/oneclient_mc/src/install.rs,2539,"let err = asking.await.unwrap().expect_err(""dismissal must cancel"");"
+packages/oneclient_mc/src/install.rs,2571,"std::fs::write(&file, b""anything"").unwrap();"
+packages/oneclient_mc/src/install.rs,2577,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/install.rs,2585,"std::fs::create_dir_all(store.join(""newsound"").join(""step"")).unwrap();"
+packages/oneclient_mc/src/install.rs,2586,std::fs::write(
+packages/oneclient_mc/src/install.rs,2590,.unwrap();
+packages/oneclient_mc/src/install.rs,2610,".unwrap(),"
+packages/oneclient_mc/src/install.rs,2613,"assert_eq!(std::fs::read(&copied).unwrap(), b""ogg"");"
+packages/oneclient_mc/src/install.rs,2615,!std::fs::symlink_metadata(&copied)
+packages/oneclient_mc/src/install.rs,2616,.unwrap()
+packages/oneclient_mc/src/install.rs,2624,".unwrap(),"
+packages/oneclient_mc/src/install.rs,2629,"std::fs::write(&copied, b""x"").unwrap();"
+packages/oneclient_mc/src/install.rs,2633,".unwrap(),"
+packages/oneclient_mc/src/install.rs,2637,"assert_eq!(std::fs::read(&copied).unwrap(), b""ogg"");"
+packages/oneclient_mc/src/install.rs,2652,".unwrap(),"
+packages/oneclient_mc/src/install.rs,2656,"assert!(std::fs::symlink_metadata(game.join(""resources/newsound/step/gone.ogg"")).is_err());"
+packages/oneclient_mc/src/install.rs,2658,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_mc/src/manifest.rs,426,serde_json::from_str(raw).unwrap()
+packages/oneclient_mc/src/manifest.rs,463,fn the_version_list_drops_the_placeholder_rather_than_going_unbounded() {
+packages/oneclient_mc/src/manifest.rs,484,"assert_eq!(store.forge.unwrap().game_versions.len(), 3);"
+packages/oneclient_mc/src/manifest.rs,485,assert!(store.fabric.unwrap().game_versions.is_empty());
+packages/oneclient_mc/src/profile.rs,597,let client = RequestClient::new(oneclient_net::NetConfig::default()).unwrap();
+packages/oneclient_mc/src/profile.rs,600,".expect(""fresh cache entry should resolve offline"");"
+packages/oneclient_mc/src/profile.rs,626,let path = profile_cache_path(&uuid).unwrap();
+packages/oneclient_mc/src/profile.rs,627,polyio::create_dir_all(path.parent().unwrap())
+packages/oneclient_mc/src/profile.rs,629,.unwrap();
+packages/oneclient_mc/src/profile.rs,630,"polyio::write(&path, &serde_json::to_vec(&view).unwrap())"
+packages/oneclient_mc/src/profile.rs,632,.unwrap();
+packages/oneclient_mc/src/profile.rs,636,".expect(""legacy entry should still parse"");"
+packages/oneclient_java/examples/install_provider.rs,28,".expect(""major version must be a number"");"
+packages/oneclient_java/examples/list_providers.rs,15,"Some(arg.parse().expect(""usage: list_providers [major|all]""))"
+packages/oneclient_java/src/checker.rs,172,".unwrap(),"
+packages/oneclient_java/src/install.rs,76,let _ = polyio::remove_dir_all(&staging).await;
+packages/oneclient_java/src/install.rs,87,tokio::task::spawn_blocking(move || sync_tree(&staging))
+packages/oneclient_java/src/install.rs,93,polyio::remove_dir_all(&extract_root).await?;
+packages/oneclient_java/src/install.rs,103,tokio::task::spawn_blocking(move || {
+packages/oneclient_java/src/install.rs,115,let _ = polyio::remove_dir_all(&staging).await;
+packages/oneclient_java/src/install.rs,117,let _ = polyio::remove_dir_all(&extract_root).await;
+packages/oneclient_java/src/install.rs,196,std::fs::read_dir(dir)
+packages/oneclient_java/src/install.rs,209,let Ok(metadata) = std::fs::metadata(&path) else {
+packages/oneclient_java/src/install.rs,217,"match std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode | 0o111)) {"
+packages/oneclient_java/src/install.rs,235,polyio::remove_dir_all(&install_root).await?;
+packages/oneclient_java/src/install.rs,245,if let Ok(entries) = std::fs::read_dir(extract_root) {
+packages/oneclient_java/src/install.rs,273,&& let Ok(entries) = std::fs::read_dir(&base_path)
+packages/oneclient_java/src/install.rs,298,let Ok(entries) = std::fs::read_dir(dir) else {
+packages/oneclient_java/src/install.rs,306,if let Ok(file) = std::fs::OpenOptions::new().write(true).open(&path) {
+packages/oneclient_java/src/install.rs,345,let dir = paths::java_dir().unwrap();
+packages/oneclient_java/src/install.rs,346,std::fs::create_dir_all(&dir).unwrap();
+packages/oneclient_java/src/install.rs,354,std::fs::create_dir_all(&bin).unwrap();
+packages/oneclient_java/src/install.rs,357,"std::fs::write(&executable, b"""").unwrap();"
+packages/oneclient_java/src/install.rs,367,std::fs::create_dir_all(&existing).unwrap();
+packages/oneclient_java/src/install.rs,368,"std::fs::write(existing.join(""marker""), b"""").unwrap();"
+packages/oneclient_java/src/install.rs,370,"let listener = tokio::net::TcpListener::bind(""127.0.0.1:0"").await.unwrap();"
+packages/oneclient_java/src/install.rs,371,let addr = listener.local_addr().unwrap();
+packages/oneclient_java/src/install.rs,399,let net = RequestClient::new(oneclient_net::NetConfig::default()).unwrap();
+packages/oneclient_java/src/install.rs,400,"let (tx, _rx) = tokio::sync::mpsc::unbounded_channel();"
+packages/oneclient_java/src/install.rs,409,std::fs::remove_dir_all(&existing).unwrap();
+packages/oneclient_java/src/install.rs,417,let resolved = managed_install_root(&executable).unwrap().unwrap();
+packages/oneclient_java/src/install.rs,419,"assert_eq!(resolved, polyio::canonicalize(&install).unwrap());"
+packages/oneclient_java/src/install.rs,427,assert!(remove_installed_package(&executable).await.unwrap());
+packages/oneclient_java/src/install.rs,436,"let elsewhere = java_dir.parent().unwrap().join(""user-picked-jdk"");"
+packages/oneclient_java/src/install.rs,439,"assert_eq!(managed_install_root(&executable).unwrap(), None);"
+packages/oneclient_java/src/install.rs,440,assert!(!remove_installed_package(&executable).await.unwrap());
+packages/oneclient_java/src/install.rs,446,std::fs::remove_dir_all(&elsewhere).unwrap();
+packages/oneclient_java/src/install.rs,452,"let elsewhere = java_dir.parent().unwrap().join(""traversal-jdk"");"
+packages/oneclient_java/src/install.rs,458,.join(executable.strip_prefix(&elsewhere).unwrap());
+packages/oneclient_java/src/install.rs,460,"assert_eq!(managed_install_root(&sneaky).unwrap(), None);"
+packages/oneclient_java/src/install.rs,462,std::fs::remove_dir_all(&elsewhere).unwrap();
+packages/oneclient_java/src/install.rs,469,"let elsewhere = java_dir.parent().unwrap().join(""flagged-jdk"");"
+packages/oneclient_java/src/install.rs,475,std::fs::remove_dir_all(&elsewhere).unwrap();
+packages/oneclient_java/src/install.rs,484,std::fs::create_dir_all(&bin).unwrap();
+packages/oneclient_java/src/install.rs,486,"std::fs::write(&mojang, b"""").unwrap();"
+packages/oneclient_java/src/install.rs,499,std::fs::create_dir_all(&bin).unwrap();
+packages/oneclient_java/src/install.rs,501,"std::fs::write(&graalvm, b"""").unwrap();"
+packages/oneclient_java/src/install.rs,512,"assert_eq!(managed_install_root(&java_dir).unwrap(), None);"
+packages/oneclient_java/src/locate.rs,97,if let Ok(entries) = std::fs::read_dir(base_path) {
+packages/oneclient_java/src/locate.rs,157,if let Ok(children) = std::fs::read_dir(path) {
+packages/oneclient_java/src/locate.rs,194,if let Ok(children) = std::fs::read_dir(path) {
+packages/oneclient_java/src/locate.rs,291,"let (path, _) = best_for_major(&candidates, 8).expect(""a java 8 candidate"");"
+packages/oneclient_java/src/locate.rs,303,"let (path, _) = best_for_major(&candidates, 17).expect(""a java 17 candidate"");"
+packages/oneclient_java/src/platform.rs,177,"type IsWow64Process2 = unsafe extern ""system"" fn(HANDLE, *mut u16, *mut u16) -> BOOL;"
+packages/oneclient_java/src/platform.rs,180,unsafe {
+packages/oneclient_java/src/platform.rs,201,let ret = unsafe {
+packages/oneclient_java/src/platform.rs,486,"let plist = std::fs::read_to_string(""/System/Library/CoreServices/SystemVersion.plist"")"
+packages/oneclient_java/src/platform.rs,525,let patched = strip_win10_manifest(exe.clone()).unwrap();
+packages/oneclient_java/src/resolve.rs,28,if let Ok(entries) = std::fs::read_dir(selection) {
+packages/oneclient_java/src/service.rs,454,|| UNAVAILABLE.lock().unwrap().contains(&major)
+packages/oneclient_java/src/service.rs,474,UNAVAILABLE.lock().unwrap().insert(major);
+packages/oneclient_java/src/service.rs,518,"let session = progress.or(owned.as_ref()).expect(""session present"");"
+packages/oneclient_java/src/service.rs,932,store.upsert(&runtime).await.unwrap();
+packages/oneclient_java/src/service.rs,934,"let (tx, _rx) = tokio::sync::mpsc::unbounded_channel();"
+packages/oneclient_java/src/service.rs,936,let net = RequestClient::new(oneclient_net::NetConfig::default()).unwrap();
+packages/oneclient_java/src/service.rs,939,assert!(service.revalidate(runtime).await.unwrap().is_none());
+packages/oneclient_java/src/service.rs,940,assert!(store.list().await.unwrap().is_empty());
+packages/oneclient_java/src/service.rs,945,let dir = async_tempfile::TempDir::new().await.unwrap();
+packages/oneclient_java/src/service.rs,947,std::fs::create_dir_all(kept.parent().unwrap()).unwrap();
+packages/oneclient_java/src/service.rs,948,"std::fs::write(&kept, b"""").unwrap();"
+packages/oneclient_java/src/service.rs,964,.unwrap();
+packages/oneclient_java/src/service.rs,967,"let (tx, _rx) = tokio::sync::mpsc::unbounded_channel();"
+packages/oneclient_java/src/service.rs,969,let net = RequestClient::new(oneclient_net::NetConfig::default()).unwrap();
+packages/oneclient_java/src/service.rs,976,.unwrap()
+packages/oneclient_java/src/service.rs,984,.unwrap()
+packages/oneclient_java/src/service.rs,996,"let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();"
+packages/oneclient_java/src/service.rs,998,let net = RequestClient::new(oneclient_net::NetConfig::default()).unwrap();
+packages/oneclient_java/src/service.rs,1015,.unwrap();
+packages/oneclient_java/src/service.rs,1017,request.reply.send(None).unwrap();
+packages/oneclient_java/src/service.rs,1022,"assert!(matches!(task.await.unwrap(), Err(JavaError::Cancelled)));"
+packages/oneclient_java/src/service.rs,1026,assert!(store.list().await.unwrap().is_empty());
+packages/oneclient_java/src/service.rs,1034,std::fs::create_dir_all(&folder).unwrap();
+packages/oneclient_java/src/service.rs,1037,"let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();"
+packages/oneclient_java/src/service.rs,1039,let net = RequestClient::new(oneclient_net::NetConfig::default()).unwrap();
+packages/oneclient_java/src/service.rs,1056,.unwrap();
+packages/oneclient_java/src/service.rs,1058,request.reply.send(None).unwrap();
+packages/oneclient_java/src/service.rs,1063,let _ = std::fs::remove_dir_all(&folder);
+packages/oneclient_java/src/service.rs,1064,"assert!(matches!(task.await.unwrap(), Err(JavaError::Cancelled)));"
+packages/oneclient_java/src/service.rs,1071,assert!(store.list().await.unwrap().is_empty());
+packages/oneclient_java/src/service.rs,1096,"assert_eq!(parse_major_version(""1.8.0_412"").unwrap(), 8);"
+packages/oneclient_java/src/service.rs,1097,"assert_eq!(parse_major_version(""1.7.0"").unwrap(), 7);"
+packages/oneclient_java/src/service.rs,1102,"assert_eq!(parse_major_version(""21.0.3"").unwrap(), 21);"
+packages/oneclient_java/src/service.rs,1103,"assert_eq!(parse_major_version(""17"").unwrap(), 17);"
+packages/oneclient_java/src/service.rs,1108,"assert_eq!(parse_major_version(""28-beta"").unwrap(), 28);"
+packages/oneclient_java/src/service.rs,1109,"assert_eq!(parse_major_version(""21-ea"").unwrap(), 21);"
+packages/oneclient_java/src/service.rs,1110,"assert_eq!(parse_major_version(""17.0.1-internal"").unwrap(), 17);"
+packages/oneclient_java/src/service.rs,1122,"major: parse_major_version(version).unwrap(),"
+packages/oneclient_java/src/vendors/adoptium.rs,173,"let url = adoptium_url(21, 21, HostArch::X86_64).expect(""a valid url"");"
+packages/oneclient_java/src/vendors/graalvm.rs,161,"JavaVendor::from_str(""GraalVM"").unwrap(),"
+packages/oneclient_java/src/vendors/graalvm.rs,165,"JavaVendor::from_str(""GraalVM Community"").unwrap(),"
+packages/oneclient_java/src/vendors/liberica.rs,145,"let url = liberica_url(Some(21), HostArch::X86_64).expect(""a valid url"");"
+packages/oneclient_java/src/vendors/microsoft.rs,223,"let url = checksum_url(21, ""x64"").expect(""a valid url"");"
+packages/oneclient_java/src/vendors/microsoft.rs,231,"let checksum = checksum_url(21, ""x64"").expect(""a valid url"");"
+packages/oneclient_java/src/vendors/microsoft.rs,241,"let build = parse_checksum_file(LINE, 21).expect(""a build"");"
+packages/oneclient_java/src/vendors/mod.rs,50,".expect(""the provider list is never empty"")"
+packages/oneclient_java/src/vendors/mod.rs,202,Ok(Self::from_str(&s).unwrap())
+packages/oneclient_java/src/vendors/mojang.rs,149,polyio::remove_dir_all(&root).await?;
+packages/oneclient_java/src/vendors/mojang.rs,154,let _ = polyio::remove_dir_all(&root).await;
+packages/oneclient_java/src/vendors/mojang.rs,160,tokio::task::spawn_blocking(move || {
+packages/oneclient_java/src/vendors/mojang.rs,249,"tokio::fs::set_permissions(&dest, std::fs::Permissions::from_mode(0o755))"
+packages/oneclient_java/src/vendors/zulu.rs,114,"let url = zulu_url(Some(21), HostArch::X86_64).expect(""a valid url"");"
+packages/oneclient_java/tests/vendor_checksums.rs,12,"let net = RequestClient::new(NetConfig::default()).expect(""a client"");"
+packages/oneclient_java/tests/vendor_checksums.rs,45,"let checksum = package.checksum.as_ref().expect(""checked above"");"
+packages/oneclient_java/tests/vendor_checksums.rs,60,".expect(""checked above"")"
+packages/oneclient_java/tests/vendor_checksums.rs,72,"let net = RequestClient::new(NetConfig::default()).expect(""a client"");"
+packages/oneclient_cluster/src/logs/manage.rs,20,let Ok(meta) = std::fs::metadata(&path) else {
+packages/oneclient_cluster/src/logs/manage.rs,46,let Ok(entries) = std::fs::read_dir(dir) else {
+packages/oneclient_cluster/src/logs/mclogs.rs,218,"let trimmed = trim_log(&numbered_log(30_000), LogTrim::KeepStartAndEnd).unwrap();"
+packages/oneclient_cluster/src/logs/mclogs.rs,231,"let trimmed = trim_log(&numbered_log(30_000), LogTrim::KeepStart).unwrap();"
+packages/oneclient_cluster/src/logs/mclogs.rs,246,"let both = trim_log(&log, LogTrim::KeepStartAndEnd).unwrap();"
+packages/oneclient_cluster/src/logs/mclogs.rs,249,"assert!(both.lines().last().unwrap().starts_with(""19a""));"
+packages/oneclient_cluster/src/logs/mclogs.rs,251,"let start = trim_log(&log, LogTrim::KeepStart).unwrap();"
+packages/oneclient_cluster/src/logs/mclogs.rs,260,"let both = trim_log(&log, LogTrim::KeepStartAndEnd).unwrap();"
+packages/oneclient_cluster/src/logs/mclogs.rs,268,"let start = trim_log(&log, LogTrim::KeepStart).unwrap();"
+packages/oneclient_cluster/src/logs/mclogs.rs,277,"let both = trim_log(&log, LogTrim::KeepStartAndEnd).unwrap();"
+packages/oneclient_cluster/src/logs/mod.rs,151,"let dir = polyio::tempdir().await.expect(""temp dir"");"
+packages/oneclient_cluster/src/logs/mod.rs,155,.unwrap();
+packages/oneclient_cluster/src/logs/mod.rs,157,let content = super::manage::read_file_string(&path).await.unwrap();
+packages/oneclient_cluster/src/logs/parse.rs,12,".expect(""secret pattern"")"
+packages/oneclient_cluster/src/manager.rs,200,let _ = polyio::remove_dir_all(&cluster_path).await;
+packages/oneclient_cluster/src/manager.rs,326,"Ok(kind) if kind.is_dir() => polyio::remove_dir_all(&path).await,"
+packages/oneclient_cluster/src/manager.rs,358,"let (bytes, shrunk) = tokio::task::spawn_blocking(move || shrink_cover(raw))"
+packages/oneclient_cluster/src/manager.rs,447,if let Err(err) = polyio::remove_dir_all(&trashed).await {
+packages/oneclient_cluster/src/manager.rs,458,polyio::remove_dir_all(&path).await?;
+packages/oneclient_cluster/src/manager.rs,640,if let Err(err) = polyio::remove_dir_all(&trashed).await {
+packages/oneclient_cluster/src/manager.rs,837,polyio::remove_dir_all(&dest).await.ok();
+packages/oneclient_cluster/src/manager.rs,964,polyio::remove_dir_all(&staging_root).await.ok();
+packages/oneclient_cluster/src/manager.rs,1009,polyio::remove_dir_all(&staging_root).await.ok();
+packages/oneclient_cluster/src/manager.rs,1014,polyio::remove_dir_all(&staging_root).await.ok();
+packages/oneclient_cluster/src/manager.rs,1057,"let shared = polyio::tempdir().await.expect(""shared dir"");"
+packages/oneclient_cluster/src/manager.rs,1058,"let dest = polyio::tempdir().await.expect(""dest dir"");"
+packages/oneclient_cluster/src/manager.rs,1071,polyio::create_dir_all(path.parent().unwrap())
+packages/oneclient_cluster/src/manager.rs,1073,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1074,"polyio::write(path, body.as_bytes().to_vec()).await.unwrap();"
+packages/oneclient_cluster/src/manager.rs,1078,polyio::create_dir_all(path.parent().unwrap())
+packages/oneclient_cluster/src/manager.rs,1080,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1081,"polyio::write(path, body.as_bytes().to_vec()).await.unwrap();"
+packages/oneclient_cluster/src/manager.rs,1085,polyio::create_dir_all(stale.parent().unwrap())
+packages/oneclient_cluster/src/manager.rs,1087,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1088,"polyio::write(&stale, b""half"".to_vec()).await.unwrap();"
+packages/oneclient_cluster/src/manager.rs,1092,"steps.lock().unwrap().push((done, total))"
+packages/oneclient_cluster/src/manager.rs,1095,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1097,let read = |path: &str| std::fs::read_to_string(dest.join(path)).unwrap();
+packages/oneclient_cluster/src/manager.rs,1099,"steps.into_inner().unwrap(),"
+packages/oneclient_cluster/src/manager.rs,1107,"std::fs::read_dir(dest.join(""saves"")).unwrap().count(),"
+packages/oneclient_cluster/src/manager.rs,1122,"let shared = polyio::tempdir().await.expect(""shared dir"");"
+packages/oneclient_cluster/src/manager.rs,1123,"let dest = polyio::tempdir().await.expect(""dest dir"");"
+packages/oneclient_cluster/src/manager.rs,1128,let mut perms = std::fs::metadata(path).unwrap().permissions();
+packages/oneclient_cluster/src/manager.rs,1131,"std::fs::set_permissions(path, perms).unwrap();"
+packages/oneclient_cluster/src/manager.rs,1135,polyio::create_dir_all(path.parent().unwrap())
+packages/oneclient_cluster/src/manager.rs,1137,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1140,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1146,let copied = std::fs::read_to_string(dest.join(pack));
+packages/oneclient_cluster/src/manager.rs,1147,let original = std::fs::read_to_string(shared.join(pack));
+packages/oneclient_cluster/src/manager.rs,1148,let leftovers: Vec<_> = std::fs::read_dir(dest.join(pack).parent().unwrap())
+packages/oneclient_cluster/src/manager.rs,1149,.unwrap()
+packages/oneclient_cluster/src/manager.rs,1150,.map(|entry| entry.unwrap().file_name())
+packages/oneclient_cluster/src/manager.rs,1155,result.unwrap();
+packages/oneclient_cluster/src/manager.rs,1156,"assert_eq!(copied.unwrap(), ""shared"");"
+packages/oneclient_cluster/src/manager.rs,1157,"assert_eq!(original.unwrap(), ""shared"");"
+packages/oneclient_cluster/src/manager.rs,1163,"let shared = polyio::tempdir().await.expect(""shared dir"");"
+packages/oneclient_cluster/src/manager.rs,1164,"let dest = polyio::tempdir().await.expect(""dest dir"");"
+packages/oneclient_cluster/src/manager.rs,1168,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1176,"let shared = polyio::tempdir().await.expect(""shared dir"");"
+packages/oneclient_cluster/src/manager.rs,1177,"let dest = polyio::tempdir().await.expect(""dest dir"");"
+packages/oneclient_cluster/src/manager.rs,1181,polyio::create_dir_all(path.parent().unwrap())
+packages/oneclient_cluster/src/manager.rs,1183,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1184,"polyio::write(path, b""shared"".to_vec()).await.unwrap();"
+packages/oneclient_cluster/src/manager.rs,1189,.unwrap();
+packages/oneclient_cluster/src/manager.rs,1221,".expect(""encode fixture"");"
+packages/oneclient_cluster/src/manager.rs,1234,"let decoded = image::load_from_memory(&bytes).expect(""decode result"");"
+packages/oneclient_cluster/src/profile.rs,201,let restored = GameSettingsProfile::from_row(profile.into_row().unwrap()).unwrap();
+packages/oneclient_cluster/src/profile.rs,221,let mut restored = GameSettingsProfile::from_row(profile.into_row().unwrap()).unwrap();
+packages/oneclient_cluster/src/profile.rs,238,let extra: SettingsOsExtra = serde_json::from_str(stored).unwrap();
+packages/oneclient_cluster/src/profile.rs,239,let written = serde_json::to_value(&extra).unwrap();
+packages/oneclient_cluster/src/profile.rs,240,let original: serde_json::Value = serde_json::from_str(stored).unwrap();
+packages/oneclient_cluster/src/profile.rs,248,"global.os_extra.as_mut().unwrap().gpu = Some(""integrated"".into());"
+packages/oneclient_cluster/src/profile.rs,250,"profile.os_extra.as_mut().unwrap().gpu = Some(""dedicated"".into());"
+packages/oneclient_cluster/src/schematics.rs,39,let Ok(entries) = std::fs::read_dir(&dir) else {
+packages/oneclient_cluster/src/schematics.rs,90,std::fs::create_dir_all(dir)?;
+packages/oneclient_cluster/src/schematics.rs,102,"std::fs::copy(file, &target)?;"
+packages/oneclient_cluster/src/schematics.rs,119,let _ = std::fs::remove_dir_all(&root);
+packages/oneclient_cluster/src/schematics.rs,120,"std::fs::create_dir_all(root.join(""builds/castles"")).unwrap();"
+packages/oneclient_cluster/src/schematics.rs,121,"std::fs::write(root.join(""house.litematic""), b""a"").unwrap();"
+packages/oneclient_cluster/src/schematics.rs,122,"std::fs::write(root.join(""builds/castles/keep.LITEMATIC""), b""ab"").unwrap();"
+packages/oneclient_cluster/src/schematics.rs,123,"std::fs::write(root.join(""builds/old.schematic""), b""abc"").unwrap();"
+packages/oneclient_cluster/src/schematics.rs,124,"std::fs::write(root.join(""notes.txt""), b""x"").unwrap();"
+packages/oneclient_cluster/src/schematics.rs,142,let _ = std::fs::remove_dir_all(&root);
+packages/oneclient_cluster/src/schematics.rs,149,let _ = std::fs::remove_dir_all(&root);
+packages/oneclient_cluster/src/schematics.rs,152,std::fs::create_dir_all(&src).unwrap();
+packages/oneclient_cluster/src/schematics.rs,153,"std::fs::write(src.join(""hut.litematic""), b""new"").unwrap();"
+packages/oneclient_cluster/src/schematics.rs,154,"std::fs::write(src.join(""readme.txt""), b""x"").unwrap();"
+packages/oneclient_cluster/src/schematics.rs,155,std::fs::create_dir_all(&dest).unwrap();
+packages/oneclient_cluster/src/schematics.rs,156,"std::fs::write(dest.join(""hut.litematic""), b""old"").unwrap();"
+packages/oneclient_cluster/src/schematics.rs,159,"copy_schematics_into(&dest, &files).unwrap();"
+packages/oneclient_cluster/src/schematics.rs,160,"copy_schematics_into(&dest, &files).unwrap();"
+packages/oneclient_cluster/src/schematics.rs,162,"assert_eq!(std::fs::read(dest.join(""hut.litematic"")).unwrap(), b""old"");"
+packages/oneclient_cluster/src/schematics.rs,164,"std::fs::read(dest.join(""hut (2).litematic"")).unwrap(),"
+packages/oneclient_cluster/src/schematics.rs,168,"std::fs::read(dest.join(""hut (3).litematic"")).unwrap(),"
+packages/oneclient_cluster/src/schematics.rs,173,let _ = std::fs::remove_dir_all(&root);
+packages/oneclient_cluster/src/screenshots/mod.rs,52,let Ok(entries) = std::fs::read_dir(&dir) else {
+packages/oneclient_cluster/src/screenshots/mod.rs,66,let Ok(meta) = std::fs::metadata(&path) else {
+packages/oneclient_cluster/src/screenshots/mod.rs,101,let raw = std::fs::read(path).map_err(ScreenshotsError::Io)?;
+packages/oneclient_cluster/src/screenshots/mod.rs,127,// TODO maybe async?
+packages/oneclient_cluster/src/screenshots/mod.rs,147,std::fs::create_dir_all(&dir).unwrap();
+packages/oneclient_cluster/src/screenshots/mod.rs,151,image.save(&path).unwrap();
+packages/oneclient_cluster/src/screenshots/mod.rs,160,"let bytes = load_picked_image(&path, None).expect(""a picked file reads"");"
+packages/oneclient_cluster/src/worlds/mod.rs,68,fn modified_or_now(meta: &std::fs::Metadata) -> DateTime<Utc> {
+packages/oneclient_cluster/src/worlds/mod.rs,75,let Ok(entries) = std::fs::read_dir(dir) else {
+packages/oneclient_cluster/src/worlds/mod.rs,98,let Ok(entries) = std::fs::read_dir(&dir) else {
+packages/oneclient_cluster/src/worlds/mod.rs,112,let Ok(level_meta) = std::fs::metadata(path.join(LEVEL_DAT)) else {
+packages/oneclient_cluster/src/worlds/mod.rs,146,let mut found = tokio::task::spawn_blocking(move || scan_datapacks(&dir))
+packages/oneclient_cluster/src/worlds/mod.rs,164,let Ok(entries) = std::fs::read_dir(dir) else {
+packages/oneclient_cluster/src/worlds/mod.rs,173,let Ok(meta) = std::fs::metadata(&path) else {
+packages/oneclient_cluster/src/worlds/mod.rs,193,std::fs::read(path.join(PACK_META))
+packages/oneclient_auth/src/msa.rs,119,"let mut url = Url::parse(AUTHORIZE_URL).expect(""authorize url is valid"");"
+packages/oneclient_auth/src/service.rs,254,".expect(""refresh guard registry poisoned"")"
+packages/oneclient_auth/src/service.rs,425,"let net = RequestClient::new(NetConfig::default()).expect(""net client"");"
+packages/oneclient_auth/src/service.rs,442,".expect(""loopback bind"");"
+packages/oneclient_auth/src/service.rs,491,".expect(""the entry is what a flow starting late reads the cancel from"");"
+packages/oneclient_auth/src/service.rs,509,".expect(""claim"");"
+packages/oneclient_auth/src/service.rs,524,".expect(""claim"");"
+packages/oneclient_auth/src/service.rs,546,"let net = RequestClient::new(NetConfig::default()).expect(""net client"");"
+packages/oneclient_auth/src/service.rs,557,".expect(""a signed-out account must still launch"")"
+packages/oneclient_auth/src/service.rs,558,".expect(""the only account is the default"");"
+packages/oneclient_auth/src/service.rs,568,let refreshed = service.refresh_all_accounts().await.unwrap();
+packages/oneclient_auth/src/service.rs,588,assert!(!service.get_account(live_id).await.unwrap().needs_sign_in());
+packages/oneclient_auth/src/service.rs,593,.unwrap()
+packages/oneclient_auth/src/store.rs,261,let meta = std::fs::metadata(path).ok()?;
+packages/oneclient_auth/tests/offline.rs,25,"Uuid::parse_str(""b50ad385-829d-3141-a216-7e7d7539ba7f"").unwrap()"
+packages/oneclient_auth/tests/offline.rs,48,"let offline = store.add_offline_account(""Steve"".into()).unwrap();"
+packages/oneclient_auth/tests/offline.rs,62,"let offline = store.add_offline_account(""Steve"".into()).unwrap();"
+packages/oneclient_auth/tests/offline.rs,102,".expect(""an expired token must not fail the read path"")"
+packages/oneclient_auth/tests/offline.rs,103,".expect(""the only account should be the default"");"
+packages/oneclient_auth/tests/offline.rs,119,store.mark_signed_out(msa_id).await.unwrap();
+packages/oneclient_auth/tests/offline.rs,121,let reloaded = CredentialsStore::load().await.unwrap();
+packages/oneclient_auth/tests/offline.rs,122,"let account = reloaded.get_account(msa_id).expect(""entry must survive"");"
+packages/oneclient_auth/tests/offline.rs,138,.unwrap();
+packages/oneclient_auth/tests/reload.rs,25,store.save().await.unwrap();
+packages/oneclient_auth/tests/reload.rs,27,let mut launcher = CredentialsStore::load().await.unwrap();
+packages/oneclient_auth/tests/reload.rs,29,let path = oneclient_common::paths::auth_file().unwrap();
+packages/oneclient_auth/tests/reload.rs,30,let saved_at = std::fs::metadata(&path).unwrap().modified().unwrap();
+packages/oneclient_auth/tests/reload.rs,32,serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+packages/oneclient_auth/tests/reload.rs,33,"json[""users""][third_id.to_string()] = serde_json::to_value(&third).unwrap();"
+packages/oneclient_auth/tests/reload.rs,35,"std::fs::write(&path, serde_json::to_vec(&json).unwrap()).unwrap();"
+packages/oneclient_auth/tests/reload.rs,36,std::fs::File::options()
+packages/oneclient_auth/tests/reload.rs,39,.unwrap()
+packages/oneclient_auth/tests/reload.rs,41,.unwrap();
+packages/oneclient_auth/tests/reload.rs,44,let default = launcher.resolve_default_id().await.unwrap();
+packages/oneclient_auth/tests/reload.rs,45,std::fs::remove_dir_all(&dir).unwrap();
+packages/oneclient_db/src/backup.rs,32,std::fs::create_dir_all(&dir)?;
+packages/oneclient_db/src/backup.rs,48,let Ok(entries) = std::fs::read_dir(dir(database_path)) else {
+packages/oneclient_db/src/backup.rs,74,if let Err(err) = std::fs::remove_file(&old) {
+packages/oneclient_db/src/backup.rs,89,std::fs::create_dir_all(&dir)?;
+packages/oneclient_db/src/backup.rs,96,"std::fs::rename(database_path, &target)?;"
+packages/oneclient_db/src/backup.rs,101,let _ = std::fs::remove_file(sidecar);
+packages/oneclient_db/src/backup.rs,117,"std::fs::copy(snapshot, database_path)?;"
+packages/oneclient_db/src/backup.rs,149,".expect(""open sqlite"")"
+packages/oneclient_db/src/backup.rs,154,"let dir = TempDir::new().await.expect(""tempdir"");"
+packages/oneclient_db/src/backup.rs,161,".expect(""create"");"
+packages/oneclient_db/src/backup.rs,163,"let snapshot = snapshot(&pool, &db).await.expect(""snapshot"");"
+packages/oneclient_db/src/backup.rs,171,".expect(""probe"");"
+packages/oneclient_db/src/backup.rs,177,"let dir = TempDir::new().await.expect(""tempdir"");"
+packages/oneclient_db/src/backup.rs,184,".expect(""create"");"
+packages/oneclient_db/src/backup.rs,185,"let snapshot = snapshot(&pool, &db).await.expect(""snapshot"");"
+packages/oneclient_db/src/backup.rs,190,".expect(""create"");"
+packages/oneclient_db/src/backup.rs,193,"let replaced = restore(&db, &snapshot).expect(""restore"").expect(""moved"");"
+packages/oneclient_db/src/backup.rs,200,".expect(""probe"");"
+packages/oneclient_db/src/backup.rs,208,".expect(""probe"");"
+packages/oneclient_db/src/backup.rs,217,"let dir = TempDir::new().await.expect(""tempdir"");"
+packages/oneclient_db/src/backup.rs,224,".expect(""create"");"
+packages/oneclient_db/src/backup.rs,227,"let moved = reset(&db).expect(""reset"").expect(""moved"");"
+packages/oneclient_db/src/backup.rs,235,"let dir = TempDir::new().await.expect(""tempdir"");"
+packages/oneclient_db/src/backup.rs,242,".expect(""create"");"
+packages/oneclient_db/src/backup.rs,243,"let snapshot = snapshot(&pool, &db).await.expect(""snapshot"");"
+packages/oneclient_db/src/backup.rs,246,"reset(&db).expect(""reset"");"
+packages/oneclient_db/src/backup.rs,253,"let dir = TempDir::new().await.expect(""tempdir"");"
+packages/oneclient_db/src/backup.rs,256,"std::fs::create_dir_all(&backups).expect(""mkdir"");"
+packages/oneclient_db/src/backup.rs,259,"std::fs::write(backups.join(format!(""user_data-{stamp}.db"")), b"""").expect(""write"");"
+packages/oneclient_db/src/console.rs,124,.unwrap();
+packages/oneclient_db/src/console.rs,128,.unwrap();
+packages/oneclient_db/src/console.rs,138,.unwrap();
+packages/oneclient_db/src/console.rs,142,.unwrap();
+packages/oneclient_db/src/console.rs,156,.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,960,".expect(""in-memory sqlite"");"
+packages/oneclient_db/src/dao/artifact.rs,961,"sqlx::migrate!().run(&pool).await.expect(""migrations run"");"
+packages/oneclient_db/src/dao/artifact.rs,984,".expect(""insert cluster"")"
+packages/oneclient_db/src/dao/artifact.rs,996,.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1000,.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1001,let original = original.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1004,.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1007,"unlink_cluster_artifact(&pool, cluster_id, hash).await.unwrap();"
+packages/oneclient_db/src/dao/artifact.rs,1010,.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1011,let replacement = replacement.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1015,.await.unwrap().is_none()
+packages/oneclient_db/src/dao/artifact.rs,1019,.await.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1022,.await.unwrap().is_none()
+packages/oneclient_db/src/dao/artifact.rs,1025,.await.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1028,.await.unwrap().is_some()
+packages/oneclient_db/src/dao/artifact.rs,1042,.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1045,).await.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1046,"links.push((hash, stamp.unwrap()));"
+packages/oneclient_db/src/dao/artifact.rs,1051,).await.unwrap().is_none());
+packages/oneclient_db/src/dao/artifact.rs,1054,"assert!(matches_manual_artifact_link(&pool, cluster_id, hash, stamp).await.unwrap());"
+packages/oneclient_db/src/dao/artifact.rs,1058,".await.unwrap().unwrap().len(), 2);"
+packages/oneclient_db/src/dao/artifact.rs,1066,"insert_artifact(&pool, hash, 0, ""mod.jar"", ""mod.jar"", None).await.unwrap();"
+packages/oneclient_db/src/dao/artifact.rs,1067,"link_cluster_artifact(&pool, cluster_id, hash, ""mod.jar"").await.unwrap();"
+packages/oneclient_db/src/dao/artifact.rs,1074,).await.unwrap();
+packages/oneclient_db/src/dao/artifact.rs,1077,"let identities = list_cluster_release_identities(&pool, cluster_id).await.unwrap();"
+packages/oneclient_db/src/dao/artifact.rs,1100,".expect(""insert managed artifact"");"
+packages/oneclient_db/src/dao/artifact.rs,1103,".expect(""insert local artifact"");"
+packages/oneclient_db/src/dao/artifact.rs,1119,".expect(""insert release"");"
+packages/oneclient_db/src/dao/artifact.rs,1124,".expect(""link managed"");"
+packages/oneclient_db/src/dao/artifact.rs,1127,".expect(""link local"");"
+packages/oneclient_db/src/dao/artifact.rs,1130,".expect(""disable local"");"
+packages/oneclient_db/src/dao/artifact.rs,1134,".expect(""detailed listing"");"
+packages/oneclient_db/src/dao/artifact.rs,1141,".expect(""managed row"");"
+packages/oneclient_db/src/dao/artifact.rs,1156,".expect(""local row"");"
+packages/oneclient_db/src/dao/artifact.rs,1163,"let mut conn = pool.acquire().await.expect(""connection"");"
+packages/oneclient_db/src/dao/artifact.rs,1167,".expect(""disable foreign keys"");"
+packages/oneclient_db/src/dao/artifact.rs,1172,".expect(""drop artifact row"");"
+packages/oneclient_db/src/dao/artifact.rs,1178,".expect(""count orphan link"");"
+packages/oneclient_db/src/dao/artifact.rs,1184,".expect(""detailed listing after delete"");"
+packages/oneclient_db/src/dao/artifact.rs,1211,".expect(""insert cluster"")"
+packages/oneclient_db/src/dao/artifact.rs,1216,".expect(""insert pack"");"
+packages/oneclient_db/src/dao/artifact.rs,1219,".expect(""link pack"");"
+packages/oneclient_db/src/dao/artifact.rs,1223,".expect(""hand over"");"
+packages/oneclient_db/src/dao/artifact.rs,1226,".expect(""delete cluster"");"
+packages/oneclient_db/src/dao/artifact.rs,1230,".expect(""list packs"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,179,".expect(""in-memory sqlite"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,180,"sqlx::migrate!().run(&pool).await.expect(""migrations run"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,190,".expect(""cluster row"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,199,".expect(""upsert"")"
+packages/oneclient_db/src/dao/browser_package_update.rs,206,"set_skipped(&pool, 1, ""abc"", true).await.expect(""skip"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,216,"set_skipped(&pool, 1, ""abc"", true).await.expect(""skip"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,230,".expect(""retain"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,232,"let rows = list_for_cluster(&pool, 1).await.expect(""list"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,242,"retain_hashes(&pool, 1, &[]).await.expect(""retain"");"
+packages/oneclient_db/src/dao/browser_package_update.rs,244,"assert!(list_for_cluster(&pool, 1).await.expect(""list"").is_empty());"
+packages/oneclient_db/src/dao/bundle.rs,174,".expect(""in-memory sqlite"");"
+packages/oneclient_db/src/dao/bundle.rs,178,".expect(""migrations run"");"
+packages/oneclient_db/src/dao/bundle.rs,201,".expect(""seed bundle"");"
+packages/oneclient_db/src/dao/bundle.rs,209,"assert_eq!(hide_bundles_not_in(&pool, &[]).await.unwrap(), 0);"
+packages/oneclient_db/src/dao/bundle.rs,213,.unwrap()
+packages/oneclient_db/src/dao/bundle.rs,228,.unwrap();
+packages/oneclient_db/src/dao/bundle.rs,232,.unwrap();
+packages/oneclient_db/src/dao/bundle.rs,238,".unwrap(),"
+packages/oneclient_db/src/dao/cluster.rs,387,".expect(""in-memory sqlite"");"
+packages/oneclient_db/src/dao/cluster.rs,388,"sqlx::migrate!().run(&pool).await.expect(""migrations run"");"
+packages/oneclient_db/src/dao/cluster.rs,411,".expect(""insert cluster"")"
+packages/oneclient_db/src/dao/cluster.rs,422,.unwrap();
+packages/oneclient_db/src/dao/cluster.rs,423,"let modded = get_by_id(&pool, seeded.id).await.unwrap().unwrap();"
+packages/oneclient_db/src/dao/cluster.rs,427,"set_takes_bundles(&pool, seeded.id).await.unwrap();"
+packages/oneclient_db/src/dao/cluster.rs,429,"let improved = get_by_id(&pool, seeded.id).await.unwrap().unwrap();"
+packages/oneclient_db/src/dao/cluster.rs,437,"assert!(!is_provision_dismissed(&pool, ""26.1"", 1).await.unwrap());"
+packages/oneclient_db/src/dao/cluster.rs,439,"dismiss_provision(&pool, ""26.1"", 1).await.unwrap();"
+packages/oneclient_db/src/dao/cluster.rs,440,"dismiss_provision(&pool, ""26.1"", 1).await.unwrap();"
+packages/oneclient_db/src/dao/cluster.rs,442,"assert!(is_provision_dismissed(&pool, ""26.1"", 1).await.unwrap());"
+packages/oneclient_db/src/dao/cluster.rs,443,"assert!(!is_provision_dismissed(&pool, ""26.1"", 2).await.unwrap());"
+packages/oneclient_db/src/dao/cluster.rs,444,"assert!(!is_provision_dismissed(&pool, ""26.2"", 1).await.unwrap());"
+packages/oneclient_db/src/dao/cluster.rs,453,".expect(""record playtime"");"
+packages/oneclient_db/src/dao/cluster.rs,468,".expect(""migrate"")"
+packages/oneclient_db/src/dao/cluster.rs,469,".expect(""row unchanged"");"
+packages/oneclient_db/src/dao/cluster.rs,481,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,487,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,488,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,512,".expect(""migrate"")"
+packages/oneclient_db/src/dao/cluster.rs,513,".expect(""row unchanged"");"
+packages/oneclient_db/src/dao/cluster.rs,524,"set_stage(&pool, cluster.id, 3).await.expect(""mark ready"");"
+packages/oneclient_db/src/dao/cluster.rs,539,".expect(""migrate"")"
+packages/oneclient_db/src/dao/cluster.rs,540,".expect(""row unchanged"");"
+packages/oneclient_db/src/dao/cluster.rs,549,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,555,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,556,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,581,".expect(""migrate"")"
+packages/oneclient_db/src/dao/cluster.rs,582,".expect(""row matched"");"
+packages/oneclient_db/src/dao/cluster.rs,598,".expect(""migrate"");"
+packages/oneclient_db/src/dao/cluster.rs,601,"let row = get_by_id(&pool, cluster.id).await.unwrap().unwrap();"
+packages/oneclient_db/src/dao/cluster.rs,613,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,617,.unwrap();
+packages/oneclient_db/src/dao/cluster.rs,621,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,626,.unwrap();
+packages/oneclient_db/src/dao/cluster.rs,630,.unwrap()
+packages/oneclient_db/src/dao/cluster.rs,635,.unwrap()
+packages/oneclient_db/src/dao/java.rs,132,".expect(""in-memory sqlite"");"
+packages/oneclient_db/src/dao/java.rs,133,"sqlx::migrate!().run(&pool).await.expect(""migrations run"");"
+packages/oneclient_db/src/dao/java.rs,137,".expect(""insert java"");"
+packages/oneclient_db/src/dao/java.rs,141,".expect(""insert profile"");"
+packages/oneclient_db/src/dao/java.rs,145,".expect(""delete despite profile reference"");"
+packages/oneclient_db/src/dao/java.rs,151,".expect(""profile kept"");"
+packages/oneclient_db/src/dao/java.rs,153,"assert!(get_by_path(&pool, ""/jdk/bin/java"").await.unwrap().is_none());"
+packages/oneclient_db/src/migrate.rs,58,"let dir = TempDir::new().await.expect(""tempdir"");"
+packages/oneclient_db/src/migrate.rs,62,".expect(""open sqlite"");"
+packages/oneclient_db/src/migrate.rs,64,"run(&pool, &path).await.expect(""migrations run"");"
+packages/oneclient_db/src/migrate.rs,78,".expect(""probe"");"
+packages/oneclient_db/src/migrate.rs,86,"run(&pool, &path).await.expect(""second run"");"
+packages/oneclient_db/src/migrate.rs,101,".expect(""record a migration from the future"");"
+packages/oneclient_db/src/migrate.rs,105,".expect(""a downgrade must still start"");"
+packages/oneclient_db/src/migrate.rs,127,".expect(""latest version"");"
+packages/oneclient_db/src/migrate.rs,132,".expect(""forget it"");"
+packages/oneclient_db/src/pool.rs,22,std::fs::create_dir_all(parent)?;
+packages/oneclient_polyplus/src/api.rs,998,"tokio::task::spawn_blocking(move || build_swatch(&bytes, glow.as_deref(), cape))"
+packages/oneclient_polyplus/src/api.rs,1094,let player: PlayerCosmetics = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1113,let player: PlayerCosmetics = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1139,let list: OutfitList = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1147,let applied: AppliedOutfit = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1152,let applied: AppliedOutfit = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1190,"cape.write_to(&mut png, image::ImageFormat::Png).unwrap();"
+packages/oneclient_polyplus/src/api.rs,1193,"match build_swatch(&bytes, None, true).unwrap() {"
+packages/oneclient_polyplus/src/api.rs,1195,let decoded = image::load_from_memory(&front).unwrap();
+packages/oneclient_polyplus/src/api.rs,1200,"match build_swatch(&bytes, None, false).unwrap() {"
+packages/oneclient_polyplus/src/api.rs,1210,let item: StoreItem = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1211,let sale = item.sale.as_ref().unwrap();
+packages/oneclient_polyplus/src/api.rs,1220,let item: StoreItem = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1231,let bundle: BundleInfo = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1237,let bundle: BundleInfo = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1250,let item: StoreItem = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1255,let item: StoreItem = serde_json::from_str(json).unwrap();
+packages/oneclient_polyplus/src/api.rs,1268,serde_json::from_str(json).unwrap()
+packages/oneclient_polyplus/src/api.rs,1291,"let slot: BodySlot = serde_json::from_str(""\""pet\"""").unwrap();"
+packages/oneclient_polyplus/src/api.rs,1339,.unwrap();
+packages/oneclient_polyplus/src/colors.rs,171,"(serde_json::from_str(&sent).unwrap(), answered)"
+packages/oneclient_polyplus/src/colors.rs,198,"second_answer.try_recv().unwrap(),"
+packages/oneclient_polyplus/src/colors.rs,205,let reply = first_answer.try_recv().unwrap().unwrap();
+packages/oneclient_polyplus/src/colors.rs,207,"palettes: reply.saved_colors.unwrap(),"
+packages/oneclient_polyplus/src/colors.rs,208,"active: reply.saved_colors_active.unwrap(),"
+packages/oneclient_polyplus/src/models.rs,206,".expect(""status should serialize"");"
+packages/oneclient_polyplus/src/models.rs,210,"serde_json::from_str(r#""{""status"":""online""}""#).expect(""online should parse"");"
+packages/oneclient_polyplus/src/models.rs,212,"serde_json::from_str(r#""{""status"":""away""}""#).expect(""unknown should parse"");"
+packages/oneclient_polyplus/src/models.rs,221,".expect(""a party chat should deserialize"");"
+packages/oneclient_polyplus/src/models.rs,238,".expect(""invites should parse"");"
+packages/oneclient_polyplus/src/models.rs,250,".expect(""an unrecognised kind should still deserialize"");"
+packages/oneclient_polyplus/src/packets.rs,86,".expect(""packet should serialize"");"
+packages/oneclient_polyplus/src/packets.rs,100,".expect(""packet should parse"");"
+packages/oneclient_polyplus/src/packets.rs,122,".expect(""unknown packets should fall back rather than fail"");"
+packages/oneclient_polyplus/src/packets.rs,133,".expect(""packet should parse"");"
+packages/oneclient_polyplus/src/packets.rs,146,".expect(""packet should parse"");"
+packages/oneclient_polyplus/src/party.rs,301,"let PartyPacket::PartyUpdated { party } = serde_json::from_str(text).expect(""parses"")"
+packages/oneclient_polyplus/src/party.rs,307,"let location = &party.members[0].state.as_ref().expect(""state"").location;"
+packages/oneclient_polyplus/src/party.rs,323,".expect(""parses"");"
+packages/oneclient_polyplus/src/party.rs,333,".expect(""parses"");"
+packages/oneclient_polyplus/src/session.rs,576,"let listener = TcpListener::bind(""127.0.0.1:0"").await.expect(""bind"");"
+packages/oneclient_polyplus/src/session.rs,577,"let port = listener.local_addr().expect(""addr"").port();"
+packages/oneclient_polyplus/src/session.rs,583,"let (stream, _) = listener.accept().await.expect(""accept"");"
+packages/oneclient_polyplus/src/session.rs,584,"let mut server = accept_async(stream).await.expect(""handshake"");"
+packages/oneclient_polyplus/src/session.rs,602,".expect(""client"")"
+packages/oneclient_polyplus/src/session.rs,607,".expect(""upgrade"")"
+packages/oneclient_polyplus/src/session.rs,610,".expect(""websocket"")"
+packages/oneclient_polyplus/src/session.rs,638,".expect(""pump should return once the server closes the socket"");"
+packages/oneclient_polyplus/src/session.rs,641,"pumped.expect(""pump should treat a server close as a clean end""),"
+packages/oneclient_polyplus/src/session.rs,653,"let listener = TcpListener::bind(""127.0.0.1:0"").await.expect(""bind"");"
+packages/oneclient_polyplus/src/session.rs,654,"let port = listener.local_addr().expect(""addr"").port();"
+packages/oneclient_polyplus/src/session.rs,658,"let (stream, _) = listener.accept().await.expect(""accept"");"
+packages/oneclient_polyplus/src/session.rs,659,"let mut server = accept_async(stream).await.expect(""handshake"");"
+packages/oneclient_polyplus/src/session.rs,664,"texts.push(serde_json::from_str(text.as_str()).expect(""json packet""));"
+packages/oneclient_polyplus/src/session.rs,679,"serde_json::from_value(packet[""players""].clone()).expect(""players"")"
+packages/oneclient_polyplus/src/session.rs,717,".expect(""server should see three packets"")"
+packages/oneclient_polyplus/src/session.rs,718,".expect(""server result"");"
+packages/oneclient_polyplus/src/session.rs,732,"let listener = TcpListener::bind(""127.0.0.1:0"").await.expect(""bind"");"
+packages/oneclient_polyplus/src/session.rs,733,"let port = listener.local_addr().expect(""addr"").port();"
+packages/oneclient_polyplus/src/session.rs,736,"let (stream, _) = listener.accept().await.expect(""accept"");"
+packages/oneclient_polyplus/src/session.rs,737,"let mut server = accept_async(stream).await.expect(""handshake"");"
+packages/oneclient_polyplus/src/session.rs,743,".expect(""send"");"
+packages/oneclient_polyplus/src/session.rs,770,".expect(""pump should end with the socket"")"
+packages/oneclient_polyplus/src/session.rs,771,".expect(""a clean close"");"
+packages/oneclient_polyplus/src/session.rs,775,"if let party::LiveEvent::Packet(packet) = lobby.recv().await.expect(""lobby event"")"
+packages/oneclient_polyplus/src/session.rs,784,".expect(""the lobby should hear the packet"");"
+packages/oneclient_polyplus/src/session.rs,793,"let listener = TcpListener::bind(""127.0.0.1:0"").await.expect(""bind"");"
+packages/oneclient_polyplus/src/session.rs,794,"let port = listener.local_addr().expect(""addr"").port();"
+packages/oneclient_polyplus/src/session.rs,796,"let (stream, _) = listener.accept().await.expect(""accept"");"
+packages/oneclient_polyplus/src/session.rs,797,"let mut server = accept_async(stream).await.expect(""handshake"");"
+packages/oneclient_polyplus/src/session.rs,803,"let packet: serde_json::Value = serde_json::from_str(text.as_str()).expect(""json"");"
+packages/oneclient_polyplus/src/session.rs,820,".expect(""send"");"
+packages/oneclient_polyplus/src/session.rs,850,"let saved = colors::saved(account).await.expect(""saved colors"");"
+packages/oneclient_polyplus/src/session.rs,858,"let packets = server.await.expect(""server"");"
+packages/oneclient_polyplus/src/session.rs,874,"headers.insert(RETRY_AFTER, ""30"".parse().unwrap());"
+packages/oneclient_polyplus/src/session.rs,877,"headers.insert(RETRY_AFTER, ""86400"".parse().unwrap());"
+packages/oneclient_polyplus/src/session.rs,880,"headers.insert(RETRY_AFTER, ""Wed, 21 Oct 2015 07:28:00 GMT"".parse().unwrap());"
+packages/oneclient_polyplus/src/session.rs,907,".expect(""an event should have been emitted"")"
+packages/oneclient_polyplus/src/session.rs,940,".expect(""an event should have been emitted"")"
+packages/oneclient_discord/src/lib.rs,64,".expect(""failed to spawn the Discord RPC thread"");"

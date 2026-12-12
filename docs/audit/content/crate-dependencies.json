@@ -1,0 +1,174 @@
+{
+  "oneclient_content": {
+    "dependencies": [
+      "oneclient_cluster",
+      "oneclient_common",
+      "oneclient_db",
+      "oneclient_events",
+      "oneclient_net",
+      "polyio",
+      "async-trait",
+      "async_zip",
+      "futures-lite",
+      "futures-util",
+      "tokio",
+      "htmd",
+      "pulldown-cmark",
+      "chrono",
+      "reqwest",
+      "serde",
+      "serde_json",
+      "sqlx",
+      "thiserror",
+      "toml",
+      "tracing",
+      "url",
+      "uuid"
+    ],
+    "target_dependencies": {}
+  },
+  "oneclient_mc": {
+    "dependencies": [
+      "oneclient_common",
+      "oneclient_events",
+      "oneclient_net",
+      "polyio",
+      "interfrost",
+      "futures-util",
+      "tokio",
+      "base64",
+      "chrono",
+      "reqwest",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tracing",
+      "url",
+      "uuid"
+    ],
+    "target_dependencies": {}
+  },
+  "oneclient_java": {
+    "dependencies": [
+      "oneclient_common",
+      "oneclient_events",
+      "oneclient_net",
+      "polyio",
+      "async-trait",
+      "async-tempfile",
+      "async_zip",
+      "astral-tokio-tar",
+      "futures-lite",
+      "futures-util",
+      "tokio",
+      "reqwest",
+      "url",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tracing"
+    ],
+    "target_dependencies": {
+      "cfg(windows)": [
+        "windows-sys"
+      ],
+      "cfg(target_os = \"macos\")": [
+        "libc"
+      ]
+    }
+  },
+  "oneclient_cluster": {
+    "dependencies": [
+      "oneclient_common",
+      "oneclient_db",
+      "oneclient_net",
+      "polyio",
+      "tokio",
+      "bytes",
+      "chrono",
+      "image",
+      "reqwest",
+      "regex",
+      "serde",
+      "serde_repr",
+      "strum",
+      "serde_json",
+      "sqlx",
+      "thiserror",
+      "tracing",
+      "trash"
+    ],
+    "target_dependencies": {}
+  },
+  "oneclient_auth": {
+    "dependencies": [
+      "oneclient_common",
+      "oneclient_events",
+      "oneclient_net",
+      "polyio",
+      "reqwest",
+      "tokio",
+      "tokio-util",
+      "base64",
+      "chrono",
+      "md-5",
+      "rand",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror",
+      "tracing",
+      "url",
+      "uuid"
+    ],
+    "target_dependencies": {}
+  },
+  "oneclient_db": {
+    "dependencies": [
+      "sqlx",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "chrono",
+      "tracing",
+      "dunce"
+    ],
+    "target_dependencies": {}
+  },
+  "oneclient_polyplus": {
+    "dependencies": [
+      "oneclient_auth",
+      "oneclient_common",
+      "oneclient_events",
+      "oneclient_net",
+      "polyio",
+      "reqwest",
+      "reqwest-websocket",
+      "tokio",
+      "futures-util",
+      "tokio-util",
+      "bytes",
+      "chrono",
+      "image",
+      "rand",
+      "serde",
+      "serde_json",
+      "sha1",
+      "thiserror",
+      "tracing",
+      "url",
+      "uuid"
+    ],
+    "target_dependencies": {}
+  },
+  "oneclient_discord": {
+    "dependencies": [
+      "oneclient_common",
+      "chrono",
+      "discord-rich-presence",
+      "tokio",
+      "tracing"
+    ],
+    "target_dependencies": {}
+  }
+}

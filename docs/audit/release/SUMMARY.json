@@ -1,0 +1,16 @@
+{
+  "baseline": "497f744d4a16347b491cc1d8041967ebcda10acc",
+  "scope_files": 122,
+  "source_lines": 34479,
+  "surface_declarations": 571,
+  "symbols": 831,
+  "enum_variants": 399,
+  "classification": {
+    "first-party-source-or-configuration": 119,
+    "binary-asset": 1,
+    "generated-dependency-lockfile": 2
+  },
+  "full_manual_review_complete": false,
+  "runtime_validation_complete": false,
+  "no_product_source_modified": true
+}

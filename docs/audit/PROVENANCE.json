@@ -1,0 +1,29 @@
+{
+  "plan_date_local": "2026-12-13",
+  "timezone": "Asia/Dubai",
+  "evidence_index_generated_utc": "2026-12-12T20:26:36.857253+00:00",
+  "repository": "https://github.com/Polyfrost/OneLauncher",
+  "commit": "497f744d4a16347b491cc1d8041967ebcda10acc",
+  "upstream_working_tree_status": "",
+  "tracked_files": 1097,
+  "workspace_packages": 17,
+  "files_with_initial_targeted_evidence": 60,
+  "exhaustive_audit_complete": false,
+  "stable_bundle_manifests": 30,
+  "bundle_manifest_errors": 0,
+  "all_bundle_archive_sha1_values_match_catalog": true,
+  "bundle_java_overrides": [
+    25
+  ],
+  "sources": [
+    "https://data-v2.polyfrost.org/oneclient/versions/metadata.json",
+    "https://data-v2.polyfrost.org/oneclient/bundles/stable/metadata.json"
+  ],
+  "snapshot_sha256": {
+    "bundle-manifests.json": "0fb94ce9a9427b63e0d4d7a6d386d64df5f464a160c51e0e4004e13744b3f878",
+    "bundles-stable.json": "4690e2c6e9e4a22a9d67f9310128959f8dde8563061c0ee372fbaec8c78673df",
+    "versions.json": "dc6f672940bd1fa9ecc1fe8de408c1182bf780277cf685cbae859e0caa31d60b",
+    "workspace-metadata.json": "c578059a5122a560bbfc2382b23d24fe941aa5f8a26a9d31f894dc8f5be1dce5"
+  },
+  "execution_checks": "No build, tests, installers, games, advisory scan or benchmarks run."
+}

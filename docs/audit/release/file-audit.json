@@ -1,0 +1,4964 @@
+[
+  {
+    "path": ".cargo/config.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 279,
+    "lines": 7,
+    "sha256": "6d26795e58534dd499a86425f4aabe83c617e25f3c14cd01a7ab314efb2b2e02",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".editorconfig",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 281,
+    "lines": 20,
+    "sha256": "5fb7554f1c8b6b74ef4e748e5c9b8c211d25446124ed46e9a4fa4c7ad28e6726",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".gitattributes",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 55,
+    "lines": 2,
+    "sha256": "a457e46d1866cf319c47e8b1349288fb3217b170338740188507f6328deb07e0",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/CODEOWNERS",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 0,
+    "lines": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1759,
+    "lines": 59,
+    "sha256": "09d440099512f07c39ba58679737aff3dc11235ca5a4341c3c0cf02ba8a33751",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        2,
+        21,
+        22
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/config.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 488,
+    "lines": 11,
+    "sha256": "d8a5e8060773fdd19163808e516744a3482c1afdb5fcf2d62bcc1d8db9c5a31f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        5,
+        8,
+        11
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        6,
+        7,
+        9,
+        10
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/enhancement.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1717,
+    "lines": 48,
+    "sha256": "87e8439d237fa4e2c972b16219e93b87cc433d078681f17aa97fe61c5b873502",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        7
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        23,
+        24
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/PULL_REQUEST_TEMPLATE.md",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 741,
+    "lines": 24,
+    "sha256": "0cddef18c2180bcac59de661d7fc52f822a7979856931ff4fa3e45a6dbd57e57",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        19,
+        20
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        19
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/actions/install-cargo-tool/action.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1819,
+    "lines": 47,
+    "sha256": "2d3bae18155374986f71e7b728d216b82a594a302715044742fe7e8eed7dc54f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        19,
+        23,
+        38,
+        42
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/actions/setup-rust/action.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1746,
+    "lines": 45,
+    "sha256": "1e849b7cd764e9639cad969559539a08c84572acd2f73342c004ab2caa10658b",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/crowdin/build_distribution.py",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 4529,
+    "lines": 123,
+    "sha256": "6d5ae458380342f588cdf8e73bb7082f5edd7eca0afd056744b83f3645079d11",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        110
+      ],
+      "network": [
+        13,
+        14,
+        27
+      ],
+      "background": [
+        38
+      ],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        19,
+        22,
+        23,
+        31,
+        33,
+        39,
+        42,
+        95
+      ],
+      "upstream_identity": [
+        13
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/media/RepoBanner.png",
+    "kind": "binary-asset",
+    "bytes": 21325,
+    "lines": 0,
+    "sha256": "9655c8d1fce3e352d2baedf1332a895358fdbe08e6b3e6c4836deabdf1d9bc8a",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/scripts/install-sentry-cli.sh",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1293,
+    "lines": 24,
+    "sha256": "7057a1f57b356587b2de208d9c95a6d20077bbe1d987c1207182c41d0f766eb6",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        16,
+        17
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/scripts/upload-release-assets.sh",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3050,
+    "lines": 78,
+    "sha256": "e4607aebaf25d0b714c25fb9f6b407a6bb75bd0dfbfd2153b6625a71f980dddc",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        64
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        25,
+        30,
+        35,
+        44
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/aur_publish.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3510,
+    "lines": 97,
+    "sha256": "a256083d2fc4a5ec63ac6f0a079c364907e2e30e559435230a932e70a7c36e85",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        20,
+        39,
+        48,
+        74,
+        83
+      ],
+      "deletion": [],
+      "network": [
+        40,
+        41,
+        75,
+        76
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        59,
+        60,
+        61,
+        94,
+        95,
+        96
+      ],
+      "upstream_identity": [
+        75
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/changelog_publish.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1702,
+    "lines": 48,
+    "sha256": "cf7f8c68ee3ce384de8bab88848f903b85198ec4be3a2c9f8d60ca5a6a86095e",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        24,
+        41
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        18
+      ],
+      "upstream_identity": [
+        30
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/changeset_check.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 757,
+    "lines": 23,
+    "sha256": "250d205f0c8004e6ad3af4797f2823cb8714f7b067147b7b4da1090000150df5",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        19
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/copr_publish.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1778,
+    "lines": 60,
+    "sha256": "3ea64c05ad71653c59d4a07eaf972c02a9bc0e1d2b9c9a2d02b69b44b66f755a",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        20,
+        35,
+        42,
+        48,
+        56
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        55
+      ],
+      "upstream_identity": [
+        60
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/crowdin.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3069,
+    "lines": 97,
+    "sha256": "86d4600e54fe16bb871ee5644332a09b206cf4169a02481d59536330958abb9f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        80,
+        87,
+        94
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [
+        12,
+        13
+      ],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        49,
+        50,
+        69,
+        70,
+        85,
+        86
+      ],
+      "upstream_identity": [
+        37,
+        62
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/flatpak_publish.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 2337,
+    "lines": 69,
+    "sha256": "5f91cf456139ed75c7fff876f87332a13a9d3d0bd9d28779268ac141cfb335e6",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        20,
+        42,
+        43,
+        69
+      ],
+      "deletion": [],
+      "network": [
+        44,
+        45
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        67
+      ],
+      "upstream_identity": [
+        37,
+        44,
+        46,
+        53,
+        69
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/nix-updater.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 2142,
+    "lines": 60,
+    "sha256": "7baa976c38f6baba1944ac9fe6154645d822ae63f05fae285d13f03e3dbeeebe",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        26,
+        51,
+        55
+      ],
+      "deletion": [],
+      "network": [
+        27,
+        28,
+        38,
+        39
+      ],
+      "background": [
+        4,
+        5
+      ],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        25,
+        27
+      ],
+      "upstream_identity": [
+        28,
+        38
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/oneclient_nightly.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 17826,
+    "lines": 448,
+    "sha256": "7a1efe8e05f22733d98663d3afc9f59c13c023bad4bd857439245aa814d8fb13",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        70,
+        71,
+        86,
+        103,
+        104,
+        114,
+        115,
+        128,
+        129,
+        141,
+        142,
+        158,
+        159,
+        163,
+        164,
+        185,
+        186,
+        194,
+        197,
+        206,
+        207,
+        223,
+        224,
+        233,
+        234,
+        240,
+        265,
+        271,
+        290,
+        291,
+        394,
+        395,
+        407,
+        408,
+        414,
+        415,
+        443
+      ],
+      "deletion": [
+        153,
+        237
+      ],
+      "network": [
+        190
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        262,
+        267,
+        273,
+        274,
+        441
+      ],
+      "upstream_identity": [
+        1,
+        146,
+        148,
+        153
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".github/workflows/oneclient_release.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 35356,
+    "lines": 843,
+    "sha256": "d8462ffadae96ab745c8f267c9ce466a8f25e726b51612dc70627704d7cfad4f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        48,
+        49,
+        172,
+        173,
+        184,
+        202,
+        203,
+        213,
+        214,
+        227,
+        228,
+        259,
+        260,
+        268,
+        274,
+        278,
+        279,
+        295,
+        296,
+        308,
+        314,
+        333,
+        341,
+        378,
+        381,
+        400,
+        401,
+        413,
+        414,
+        424,
+        425,
+        428,
+        429,
+        452,
+        457,
+        461,
+        462,
+        465,
+        466,
+        472,
+        512,
+        516,
+        527,
+        535,
+        570,
+        583,
+        614,
+        615,
+        630,
+        638,
+        641,
+        649,
+        699,
+        700,
+        711,
+        712,
+        718,
+        719,
+        753,
+        754,
+        764,
+        772,
+        800,
+        804,
+        822,
+        843
+      ],
+      "deletion": [
+        469,
+        626,
+        781
+      ],
+      "network": [
+        264
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        7,
+        47,
+        272,
+        273,
+        306,
+        310,
+        316,
+        317,
+        335,
+        380,
+        389,
+        390,
+        454,
+        455,
+        501,
+        502,
+        514,
+        515,
+        522,
+        523,
+        529,
+        580,
+        581,
+        582,
+        585,
+        587,
+        589,
+        590,
+        632,
+        633,
+        634,
+        636,
+        637,
+        643,
+        741,
+        742,
+        766,
+        767,
+        768,
+        769,
+        770,
+        771,
+        775,
+        777,
+        779,
+        780,
+        791,
+        802,
+        841
+      ],
+      "upstream_identity": [
+        1,
+        71,
+        78,
+        88,
+        118,
+        619,
+        621,
+        626
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".gitignore",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 83,
+    "lines": 6,
+    "sha256": "610fe0c3693a9a8ef524704a5c2680a963107602cd9ea94e011ec89ad04b4c14",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        4
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".signpath/oneclient-binary.artifact-configuration.xml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 252,
+    "lines": 8,
+    "sha256": "0c102a38de0357b6ed8100ce9d27b50072b5646de1d6d7b4d69f3bc6234a95b4",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        2
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": ".signpath/oneclient.artifact-configuration.xml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 964,
+    "lines": 21,
+    "sha256": "d30836a6839bbe41abe7676b8956cdd3c38c89e57a0cebdbe47f6a0bf46eb9f9",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        6,
+        14
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        3,
+        8
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "ATTRIBUTION.md",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 5458,
+    "lines": 108,
+    "sha256": "e51324275ab9ecf1b4ccfe7f3e5be5f6123b1f72db35e946278996f7c0105221",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        16,
+        30,
+        35,
+        48,
+        107,
+        108
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        5,
+        8,
+        9,
+        19,
+        22,
+        23,
+        33,
+        35,
+        38,
+        48
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "CODE_OF_CONDUCT.md",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 5748,
+    "lines": 136,
+    "sha256": "624e52efc1a0e72afa63f13176f10804bc517efb672ffd3d3ced067154cd309f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        66,
+        123,
+        129,
+        130,
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 6851,
+    "lines": 131,
+    "sha256": "5e956a6838351950d02589a3b5eec91f3841a49b9250ce30defdb81f40e07470",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        40,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        1,
+        24,
+        40,
+        41,
+        42,
+        52,
+        67,
+        94,
+        114,
+        124,
+        125
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "Cargo.lock",
+    "kind": "generated-dependency-lockfile",
+    "bytes": 224112,
+    "lines": 9318,
+    "sha256": "430c77a32ce4d952eda4f6ca60398c7c95addce774fe7c4b1b4de58c2d2617a0",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        8,
+        18,
+        24,
+        33,
+        47,
+        57,
+        71,
+        85,
+        103,
+        117,
+        132,
+        149,
+        179,
+        193,
+        203,
+        219,
+        229,
+        239,
+        278,
+        287,
+        293,
+        299,
+        312,
+        321,
+        330,
+        339,
+        345,
+        354,
+        360,
+        379,
+        388,
+        394,
+        403,
+        418,
+        424,
+        433,
+        442,
+        453,
+        459,
+        465,
+        486,
+        495,
+        506,
+        512,
+        518,
+        524,
+        530,
+        539,
+        548,
+        559,
+        576,
+        588,
+        600,
+        613,
+        627,
+        645,
+        656,
+        674,
+        685,
+        703,
+        714,
+        725,
+        731,
+        741,
+        752,
+        768,
+        785,
+        803,
+        812,
+        818,
+        828,
+        844,
+        855,
+        861,
+        881,
+        895,
+        904,
+        914,
+        927,
+        942,
+        948,
+        954,
+        960,
+        979,
+        990,
+        1003,
+        1009,
+        1015,
+        1024,
+        1033,
+        1039,
+        1048,
+        1057,
+        1066,
+        1075,
+        1088,
+        1099,
+        1109,
+        1119,
+        1125,
+        1131,
+        1140,
+        1151,
+        1157,
+        1163,
+        1173,
+        1179,
+        1188,
+        1202,
+        1215,
+        1227,
+        1239,
+        1252,
+        1266,
+        1275,
+        1287,
+        1296,
+        1302,
+        1308,
+        1317,
+        1328,
+        1343,
+        1354,
+        1364,
+        1377,
+        1389,
+        1395,
+        1404,
+        1413,
+        1419,
+        1435,
+        1449,
+        1455,
+        1461,
+        1471,
+        1484,
+        1490,
+        1499,
+        1511,
+        1517,
+        1526,
+        1540,
+        1550,
+        1560,
+        1566,
+        1579,
+        1590,
+        1596,
+        1605,
+        1614,
+        1623,
+        1629,
+        1638,
+        1647,
+        1657,
+        1666,
+        1675,
+        1681,
+        1687,
+        1697,
+        1706,
+        1716,
+        1725,
+        1734,
+        1740,
+        1746,
+        1752,
+        1762,
+        1768,
+        1774,
+        1783,
+        1797,
+        1807,
+        1819,
+        1828,
+        1837,
+        1849,
+        1861,
+        1876,
+        1882,
+        1894,
+        1905,
+        1914,
+        1920,
+        1926,
+        1932,
+        1946,
+        1956,
+        1962,
+        1972,
+        1978,
+        1984,
+        1993,
+        2002,
+        2011,
+        2017,
+        2031,
+        2037,
+        2047,
+        2058,
+        2067,
+        2078,
+        2084,
+        2094,
+        2100,
+        2110,
+        2119,
+        2129,
+        2139,
+        2156,
+        2162,
+        2168,
+        2177,
+        2187,
+        2193,
+        2205,
+        2211,
+        2222,
+        2233,
+        2239,
+        2245,
+        2251,
+        2261,
+        2272,
+        2278,
+        2287,
+        2312,
+        2326,
+        2336,
+        2348,
+        2360,
+        2377,
+        2386,
+        2419,
+        2434,
+        2443,
+        2455,
+        2467,
+        2477,
+        2486,
+        2499,
+        2511,
+        2521,
+        2538,
+        2551,
+        2562,
+        2578,
+        2623,
+        2629,
+        2638,
+        2644,
+        2654,
+        2660,
+        2671,
+        2682,
+        2688,
+        2701,
+        2712,
+        2718,
+        2724,
+        2741,
+        2751,
+        2761,
+        2771,
+        2780,
+        2793,
+        2805,
+        2819,
+        2829,
+        2835,
+        2844,
+        2855,
+        2861,
+        2874,
+        2899,
+        2911,
+        2921,
+        2931,
+        2940,
+        2959,
+        2970,
+        2979,
+        2990,
+        2999,
+        3008,
+        3014,
+        3020,
+        3026,
+        3035,
+        3044,
+        3055,
+        3064,
+        3070,
+        3081,
+        3091,
+        3102,
+        3112,
+        3122,
+        3135,
+        3141,
+        3147,
+        3156,
+        3177,
+        3194,
+        3220,
+        3235,
+        3244,
+        3258,
+        3271,
+        3285,
+        3291,
+        3306,
+        3312,
+        3327,
+        3338,
+        3348,
+        3372,
+        3382,
+        3388,
+        3394,
+        3404,
+        3417,
+        3427,
+        3437,
+        3451,
+        3462,
+        3471,
+        3483,
+        3494,
+        3503,
+        3512,
+        3518,
+        3527,
+        3537,
+        3543,
+        3552,
+        3558,
+        3575,
+        3588,
+        3597,
+        3606,
+        3616,
+        3626,
+        3637,
+        3647,
+        3657,
+        3663,
+        3673,
+        3683,
+        3703,
+        3709,
+        3715,
+        3721,
+        3727,
+        3740,
+        3751,
+        3761,
+        3771,
+        3777,
+        3786,
+        3798,
+        3809,
+        3815,
+        3821,
+        3827,
+        3833,
+        3839,
+        3848,
+        3854,
+        3863,
+        3869,
+        3878,
+        3889,
+        3901,
+        3910,
+        3920,
+        3930,
+        3936,
+        3945,
+        3954,
+        3963,
+        3969,
+        3979,
+        3985,
+        3991,
+        4001,
+        4011,
+        4023,
+        4033,
+        4051,
+        4057,
+        4082,
+        4097,
+        4103,
+        4112,
+        4118,
+        4130,
+        4139,
+        4149,
+        4158,
+        4164,
+        4182,
+        4191,
+        4200,
+        4209,
+        4219,
+        4229,
+        4235,
+        4246,
+        4255,
+        4266,
+        4276,
+        4286,
+        4298,
+        4307,
+        4313,
+        4323,
+        4332,
+        4348,
+        4369,
+        4382,
+        4393,
+        4404,
+        4416,
+        4427,
+        4440,
+        4453,
+        4465,
+        4475,
+        4487,
+        4497,
+        4509,
+        4522,
+        4528,
+        4541,
+        4554,
+        4564,
+        4575,
+        4587,
+        4599,
+        4613,
+        4624,
+        4637,
+        4654,
+        4664,
+        4685,
+        4706,
+        4717,
+        4730,
+        4740,
+        4749,
+        4755,
+        4827,
+        4886,
+        4928,
+        4981,
+        4982,
+        5059,
+        5090,
+        5112,
+        5137,
+        5138,
+        5170,
+        5181,
+        5187,
+        5193,
+        5203,
+        5213,
+        5229,
+        5239,
+        5248,
+        5254,
+        5260,
+        5270,
+        5283,
+        5289,
+        5295,
+        5301,
+        5307,
+        5313,
+        5324,
+        5333,
+        5344,
+        5355,
+        5365,
+        5375,
+        5385,
+        5398,
+        5411,
+        5420,
+        5429,
+        5438,
+        5447,
+        5458,
+        5464,
+        5475,
+        5481,
+        5487,
+        5500,
+        5513,
+        5527,
+        5559,
+        5565,
+        5574,
+        5580,
+        5589,
+        5595,
+        5605,
+        5614,
+        5624,
+        5636,
+        5645,
+        5654,
+        5664,
+        5677,
+        5683,
+        5700,
+        5706,
+        5712,
+        5718,
+        5727,
+        5733,
+        5742,
+        5762,
+        5785,
+        5799,
+        5808,
+        5814,
+        5820,
+        5833,
+        5843,
+        5854,
+        5864,
+        5873,
+        5879,
+        5888,
+        5923,
+        5938,
+        5947,
+        5953,
+        5965,
+        5975,
+        5985,
+        5991,
+        6000,
+        6009,
+        6018,
+        6029,
+        6039,
+        6051,
+        6062,
+        6068,
+        6072,
+        6074,
+        6116,
+        6118,
+        6162,
+        6164,
+        6170,
+        6182,
+        6209,
+        6215,
+        6229,
+        6235,
+        6245,
+        6257,
+        6271,
+        6283,
+        6289,
+        6295,
+        6304,
+        6317,
+        6330,
+        6346,
+        6358,
+        6368,
+        6389,
+        6395,
+        6407,
+        6413,
+        6419,
+        6428,
+        6437,
+        6446,
+        6452,
+        6458,
+        6471,
+        6484,
+        6494,
+        6500,
+        6505,
+        6521,
+        6534,
+        6545,
+        6559,
+        6572,
+        6582,
+        6592,
+        6605,
+        6622,
+        6632,
+        6641,
+        6652,
+        6666,
+        6677,
+        6686,
+        6698,
+        6709,
+        6720,
+        6731,
+        6742,
+        6751,
+        6757,
+        6767,
+        6773,
+        6783,
+        6792,
+        6798,
+        6804,
+        6810,
+        6819,
+        6844,
+        6871,
+        6882,
+        6891,
+        6901,
+        6933,
+        6942,
+        6955,
+        6993,
+        7006,
+        7032,
+        7060,
+        7097,
+        7123,
+        7129,
+        7135,
+        7141,
+        7147,
+        7160,
+        7172,
+        7183,
+        7189,
+        7198,
+        7210,
+        7216,
+        7227,
+        7238,
+        7247,
+        7258,
+        7267,
+        7282,
+        7293,
+        7303,
+        7314,
+        7323,
+        7336,
+        7345,
+        7355,
+        7364,
+        7373,
+        7384,
+        7395,
+        7404,
+        7418,
+        7432,
+        7438,
+        7448,
+        7458,
+        7468,
+        7474,
+        7488,
+        7499,
+        7512,
+        7522,
+        7528,
+        7545,
+        7556,
+        7567,
+        7577,
+        7589,
+        7607,
+        7622,
+        7631,
+        7643,
+        7652,
+        7658,
+        7673,
+        7688,
+        7711,
+        7717,
+        7723,
+        7735,
+        7746,
+        7756,
+        7766,
+        7777,
+        7787,
+        7809,
+        7827,
+        7847,
+        7858,
+        7864,
+        7870,
+        7887,
+        7903,
+        7909,
+        7920,
+        7929,
+        7935,
+        7941,
+        7947,
+        7956,
+        7962,
+        7968,
+        7974,
+        7980,
+        7986,
+        7992,
+        8008,
+        8020,
+        8033,
+        8039,
+        8045,
+        8051,
+        8057,
+        8063,
+        8072,
+        8084,
+        8095,
+        8101,
+        8107,
+        8113,
+        8123,
+        8132,
+        8138,
+        8147,
+        8160,
+        8171,
+        8181,
+        8194,
+        8203,
+        8216,
+        8229,
+        8243,
+        8255,
+        8266,
+        8277,
+        8289,
+        8302,
+        8315,
+        8328,
+        8341,
+        8352,
+        8364,
+        8374,
+        8384,
+        8396,
+        8405,
+        8414,
+        8420,
+        8426,
+        8436,
+        8442,
+        8451,
+        8457,
+        8469,
+        8478,
+        8491,
+        8502,
+        8513,
+        8524,
+        8530,
+        8540,
+        8551,
+        8560,
+        8569,
+        8578,
+        8587,
+        8596,
+        8605,
+        8614,
+        8629,
+        8645,
+        8662,
+        8671,
+        8677,
+        8683,
+        8689,
+        8695,
+        8701,
+        8707,
+        8713,
+        8719,
+        8725,
+        8731,
+        8737,
+        8743,
+        8749,
+        8755,
+        8761,
+        8767,
+        8773,
+        8779,
+        8785,
+        8791,
+        8797,
+        8803,
+        8809,
+        8861,
+        8870,
+        8880,
+        8886,
+        8904,
+        8910,
+        8920,
+        8931,
+        8946,
+        8952,
+        8962,
+        8968,
+        8981,
+        8987,
+        8993,
+        9003,
+        9009,
+        9020,
+        9032,
+        9067,
+        9077,
+        9091,
+        9106,
+        9117,
+        9129,
+        9138,
+        9147,
+        9158,
+        9167,
+        9179,
+        9185,
+        9196,
+        9207,
+        9218,
+        9224,
+        9230,
+        9239,
+        9248,
+        9258,
+        9264,
+        9273,
+        9282,
+        9297,
+        9310
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        5487
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "Cargo.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 6596,
+    "lines": 211,
+    "sha256": "140578920a861f446e47f207872d5a57d209bde4c97357b4db2bd5620924df57",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        12,
+        14,
+        17,
+        51,
+        81,
+        95,
+        160
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        9,
+        10,
+        12,
+        17,
+        160
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "LICENSE",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 35099,
+    "lines": 673,
+    "sha256": "f345c11a3e5ca537d15d4d1c43746e7408998ef1304312f9ddbe44bffbdbfb2e",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        4,
+        647,
+        666,
+        673
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        340
+      ],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "README.md",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 4250,
+    "lines": 108,
+    "sha256": "51b1023c454b76396ed918ba3c56500f1c490074be5f06985e63d31870e9d441",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        14,
+        15,
+        22,
+        23,
+        65,
+        81,
+        100,
+        108
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        5,
+        6,
+        8,
+        14,
+        15,
+        22,
+        39,
+        49,
+        102
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "crowdin.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 379,
+    "lines": 13,
+    "sha256": "85560730f9014bb9e3bef820e60ae20428a05f9ce90c8a505e8ea3185bbea0c2",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        2
+      ],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "distribution/aur/oneclient-bin/PKGBUILD",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 800,
+    "lines": 35,
+    "sha256": "74dc4287861f5c49111560b68e4cc57c79a76d4d1b2a92a5a0cffdb1dd413fb6",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        32
+      ],
+      "network": [
+        8
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        1,
+        3,
+        8
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "distribution/aur/oneclient/PKGBUILD",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 2243,
+    "lines": 73,
+    "sha256": "1a4cb62103323f3801dc927dd8f4994828acf067b139a6008311243ee57e27ec",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        7
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        1,
+        7,
+        37,
+        65,
+        66,
+        69,
+        70,
+        71,
+        72
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "distribution/copr/oneclient-bin.spec",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1205,
+    "lines": 43,
+    "sha256": "4cf9c2c9958c081688b9729e959fa74650853ece98f9e989f3c5d58f973070a7",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        12
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        3,
+        12,
+        22,
+        42
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "distribution/flatpak/org.polyfrost.OneClient.metainfo.xml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 913,
+    "lines": 22,
+    "sha256": "8510739a989313fff19b3c521ea0b6cd9bbfe69be520edb34e5bb961979d682d",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        15,
+        16,
+        17
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        3,
+        4,
+        6,
+        7,
+        12,
+        14,
+        16,
+        17
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "distribution/flatpak/org.polyfrost.OneClient.yml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1808,
+    "lines": 50,
+    "sha256": "88110fc141ced03a03202178c07f9893e454dccf5f1d7a37204ea5e456ee920d",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        22,
+        33
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        1,
+        33,
+        37
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "distribution/windows/bundle-crt.py",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3712,
+    "lines": 119,
+    "sha256": "4d2f1a7451446af165cec6c05e45e564e901ef42921df953007d36b247631115",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        45
+      ],
+      "deletion": [
+        66
+      ],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "flake.lock",
+    "kind": "generated-dependency-lockfile",
+    "bytes": 567,
+    "lines": 27,
+    "sha256": "6132d7d2a73915423a4ef510d4148788af38bd0725a44f36b6090b9d6eb59b67",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "flake.nix",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 697,
+    "lines": 31,
+    "sha256": "b2dd456120b11dd96eef2f4ab47eaf2e1bf09aa8e49a4d0f4fb9785666f1469f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        2
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "knope.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 470,
+    "lines": 28,
+    "sha256": "5ca0d97da1b581eaf2666c9359b2659ae88e86d50a219808fc617556b0d8b43a",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        10
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        15,
+        16
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "nix/package.nix",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1637,
+    "lines": 70,
+    "sha256": "2b51464cb36762ee8889c813b1e0bcba0dbb44aaf779cc21d60b3196443541ef",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        13,
+        65
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        13,
+        21,
+        22,
+        64,
+        65
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_cli/Cargo.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1419,
+    "lines": 54,
+    "sha256": "75f61bfdc3cbf5f317b25ee66238a6f90a466b11c3494cb65b0b59856d0c859a",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        3
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_cli/src/bin/oneclient/events.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 12905,
+    "lines": 327,
+    "sha256": "6dcaf9ae9ad8e450c88bb0b5692c49ada6bf920772641892a91504ffa7c90ac3",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        28
+      ],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "indicatif",
+      "oneclient_events",
+      "std",
+      "uuid"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/bin/oneclient/headless.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3849,
+    "lines": 130,
+    "sha256": "0bd65cd3cd7516ef77fdcc1a2c0568c2e56ffe351a21fa921c5e9fa55140e65e",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        25,
+        47,
+        103,
+        121
+      ],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        73,
+        79,
+        117
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "crate",
+      "oneclient_cli",
+      "oneclient_common",
+      "oneclient_core",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/bin/oneclient/main.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 6331,
+    "lines": 183,
+    "sha256": "bf522ea2f52b6fcd3ba7e9f19633ecf311c2e916e6c871a9ed49aedeadae271e",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        80
+      ],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        52,
+        147,
+        157,
+        164
+      ]
+    },
+    "dependencies": [
+      "oneclient_cli",
+      "std",
+      "tracing_subscriber"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/bin/oneclient/term.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3868,
+    "lines": 127,
+    "sha256": "8e12c172c387649c49af730352bc2872e7aab1c399bded237fe342198c069e0b",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        88
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        122
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "oneclient_cli",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/cli.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 16616,
+    "lines": 457,
+    "sha256": "a9cb032cb633ee9f9ef9cc56d38b0580d9cc100a8e677793ad3ceb52abde0530",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        390,
+        419,
+        426,
+        450
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        20,
+        42,
+        66,
+        74,
+        76,
+        78
+      ]
+    },
+    "dependencies": [
+      "clap",
+      "crate",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/ipc.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 28406,
+    "lines": 850,
+    "sha256": "bd09dde0ea8439712e843ca24ce0447fdbcc46ac77b68c8ddef89a1afc957501",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        563,
+        593
+      ],
+      "network": [],
+      "background": [
+        102,
+        183,
+        210,
+        441,
+        504,
+        629,
+        680,
+        752,
+        804
+      ],
+      "unsafe": [
+        386,
+        387,
+        389,
+        392,
+        393,
+        394,
+        451,
+        454,
+        459,
+        460,
+        462,
+        473,
+        477,
+        479,
+        488
+      ],
+      "test": [
+        645,
+        653,
+        662,
+        694,
+        702,
+        713,
+        724,
+        734,
+        739,
+        767,
+        788,
+        818,
+        830,
+        837,
+        844
+      ],
+      "suppression": [],
+      "credential": [
+        363,
+        367,
+        386,
+        387,
+        458,
+        460,
+        463,
+        464,
+        471,
+        472,
+        473,
+        477,
+        480,
+        481,
+        482,
+        488,
+        604
+      ],
+      "upstream_identity": [
+        18,
+        19,
+        250,
+        330,
+        371,
+        373
+      ]
+    },
+    "dependencies": [
+      "crate",
+      "serde",
+      "std",
+      "tokio",
+      "tokio_util"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/lib.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 23414,
+    "lines": 700,
+    "sha256": "e27d1d297d21b2732b5f7228cd7c5289e8997346c5377fd13f8bf4f0179130e0",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        338
+      ],
+      "deletion": [],
+      "network": [
+        604
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        512,
+        526,
+        531,
+        545,
+        553,
+        563,
+        573,
+        582,
+        602,
+        607,
+        616,
+        646,
+        665
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        41,
+        42,
+        53,
+        166,
+        182,
+        212,
+        219,
+        221,
+        223
+      ]
+    },
+    "dependencies": [
+      "clap",
+      "oneclient_cluster",
+      "oneclient_common",
+      "oneclient_content",
+      "serde",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/markdown.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 5491,
+    "lines": 146,
+    "sha256": "1dfab91c0b247243ba30079f293e9951c35cd7f5dfdb49311f0ae5c412320aed",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        140
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        138
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "crate",
+      "pulldown_cmark"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/output.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3845,
+    "lines": 141,
+    "sha256": "ff64ea1777475decb6406bddde34f72f85bdfa8c0ff8ae1c10afc0489a91e5d4",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "console",
+      "serde",
+      "tokio"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/about.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 7026,
+    "lines": 226,
+    "sha256": "abaab2db8d29f235a1adc109f3ae119ce903b27eafa830bf104635601e6b0bf6",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        185
+      ],
+      "unsafe": [],
+      "test": [
+        211
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        21,
+        80,
+        109,
+        160,
+        181,
+        189,
+        195,
+        200
+      ]
+    },
+    "dependencies": [
+      "clap",
+      "crate",
+      "oneclient_common",
+      "oneclient_core",
+      "serde",
+      "std",
+      "super",
+      "sysinfo"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/account.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 6015,
+    "lines": 155,
+    "sha256": "e80a01dc366a78d0951a6e0221281de7f0d5f90c732a77e50a0a86269151af32",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        114
+      ],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        75,
+        107,
+        116
+      ],
+      "upstream_identity": [
+        92,
+        95
+      ]
+    },
+    "dependencies": [
+      "clap",
+      "crate",
+      "oneclient_core",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/bisect.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 13662,
+    "lines": 392,
+    "sha256": "dda385c7216f8ec4491c2d8dd70ecff1fb630b3c4a3b4c0794b6045dd4e65c9c",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        378
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_core",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/bundle.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 20558,
+    "lines": 587,
+    "sha256": "5b9af1e633f1e78cae123f5b48be63fa6a00b5f1c978bb243b4c4e787edb3de6",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_common",
+      "oneclient_content",
+      "oneclient_core",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/cluster.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 47345,
+    "lines": 1384,
+    "sha256": "6fb5254e0b731770512b6dcbdd1349aa29d61f7ca236a698b0acec84588f8344",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        218,
+        1275
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [
+        679,
+        682
+      ],
+      "unsafe": [],
+      "test": [
+        1373
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        180,
+        224,
+        248,
+        292,
+        326,
+        336,
+        1035,
+        1115,
+        1121,
+        1122,
+        1125,
+        1171
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_common",
+      "oneclient_content",
+      "oneclient_core",
+      "oneclient_protocol",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/game.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 22426,
+    "lines": 692,
+    "sha256": "a000afeb0840980abfe33598f1b9361468f553a77893e23e8dc589c7bbd4146b",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        232,
+        236,
+        246,
+        328,
+        684,
+        687
+      ],
+      "unsafe": [],
+      "test": [
+        619,
+        626,
+        636,
+        647,
+        660,
+        670,
+        679
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        80,
+        81,
+        113,
+        129,
+        133,
+        136,
+        143,
+        147,
+        152
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_core",
+      "oneclient_events",
+      "serde",
+      "std",
+      "super",
+      "tokio"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/logs.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 10766,
+    "lines": 332,
+    "sha256": "b632fc90d2838464d3248a7d5f45d8bd8df360fecca49e9263961190bb9db690",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        285
+      ],
+      "unsafe": [],
+      "test": [
+        304,
+        322
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_cluster",
+      "oneclient_core",
+      "serde",
+      "std",
+      "super",
+      "tokio"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/mod.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 9425,
+    "lines": 277,
+    "sha256": "2dba26035d9c08ceb0a3bb0212c306d180a264332177186cd92ec861fa5c416a",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        209,
+        245,
+        250,
+        255,
+        261,
+        270
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        75,
+        83,
+        223
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "crate",
+      "oneclient_core",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/modpack.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 29782,
+    "lines": 907,
+    "sha256": "e5cb136de98262dd89f1c35f44acae285f187be47b6e46da350dac6deadf546b",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_common",
+      "oneclient_content",
+      "oneclient_core",
+      "oneclient_events",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/package.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 74774,
+    "lines": 2095,
+    "sha256": "9bffb1e34adf21a2fdb7617e4c25dc04b4da13699dad2a09ef4b38570627b484",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        1083,
+        1086,
+        2017,
+        2021,
+        2025
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        1997,
+        2049,
+        2077
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_common",
+      "oneclient_content",
+      "oneclient_core",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/settings.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 26394,
+    "lines": 731,
+    "sha256": "c1c1ad03ca6522e447d183f974a893ee25fe4cb4092c05c9c1605c7c9474844e",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        668,
+        683,
+        690,
+        702,
+        713
+      ],
+      "suppression": [],
+      "credential": [
+        16,
+        350
+      ],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_cluster",
+      "oneclient_common",
+      "oneclient_core",
+      "serde",
+      "serde_json",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/setup.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 24997,
+    "lines": 711,
+    "sha256": "7707ecba48b5fccc96badb003e4fb69cd83cd190d1fb7fcc18769ef711ecd5df",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        71,
+        91,
+        107,
+        111,
+        151,
+        185,
+        203,
+        448,
+        457,
+        493
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_common",
+      "oneclient_core",
+      "oneclient_events",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/share.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 34933,
+    "lines": 987,
+    "sha256": "9fb6c7aab6789a43e01786783aa33bd0e8a4482d3c002116a3799ec8681a1f93",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        461
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_core",
+      "oneclient_events",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/stats.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 5032,
+    "lines": 149,
+    "sha256": "97e4c8caac86ddc5617ba32955c7d13226b3d9de301b3e0a581395d614f75bc3",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "crate",
+      "oneclient_core",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/storage.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 10104,
+    "lines": 285,
+    "sha256": "9f5e936634bbd68070640da778cb475e93aa48121c185ac3a271bcc9bfcf81ed",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        18,
+        153,
+        273
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_common",
+      "oneclient_core",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/system.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 9160,
+    "lines": 261,
+    "sha256": "a8cc0538ad63b1546111bb0e103bed932157cdff89136153d9ab19dd6ab3bdf2",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        32
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_core",
+      "oneclient_java",
+      "serde",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/run/world.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 11797,
+    "lines": 354,
+    "sha256": "b257d56b53d4bbabb402e16fce7e1e31f92995371597e689298e50348f75d96e",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        164,
+        190
+      ],
+      "unsafe": [],
+      "test": [
+        337
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crate",
+      "oneclient_core",
+      "serde",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/src/update.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 2952,
+    "lines": 83,
+    "sha256": "f80acfe2dbb3f69fbec4ac23a9ddaabd7df13ad239811c35fd21d5b546b1f7ea",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        6,
+        7
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        73
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        6,
+        7
+      ]
+    },
+    "dependencies": [
+      "cargo_packager_updater",
+      "oneclient_java"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/tests/cli_forwarding.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 7149,
+    "lines": 206,
+    "sha256": "f613830bf56684bf8436dcef3e7f81076bfc61721bdeb1221a076aad218dd9ee",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        37,
+        128
+      ],
+      "deletion": [
+        156,
+        192
+      ],
+      "network": [],
+      "background": [
+        80,
+        98,
+        108,
+        125
+      ],
+      "unsafe": [
+        28
+      ],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        23,
+        102,
+        105
+      ]
+    },
+    "dependencies": [
+      "oneclient_cli",
+      "std",
+      "tokio"
+    ]
+  },
+  {
+    "path": "packages/oneclient_cli/tests/ipc_handover.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 4541,
+    "lines": 132,
+    "sha256": "b79e805781e22caa8d3885e693e109a33772c95376326077d4afc686091618bd",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        119,
+        131
+      ],
+      "network": [],
+      "background": [
+        120
+      ],
+      "unsafe": [],
+      "test": [
+        47,
+        72,
+        91,
+        115
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "oneclient_cli",
+      "std",
+      "tokio"
+    ]
+  },
+  {
+    "path": "packages/oneclient_common/Cargo.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 628,
+    "lines": 26,
+    "sha256": "a20bc0d5ebdddd65bc5f32c481c205e46fb3e48f1857b6dd5defc9bf281bb3bc",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        3
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_common/src/consent.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3595,
+    "lines": 127,
+    "sha256": "0a1fd48f3c9f43948ac54f3071f82659d46a753fbc10e3a413544b3bb3c3008d",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        116,
+        118
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        58,
+        71,
+        88,
+        102,
+        114,
+        121
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_common/src/constants.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 2346,
+    "lines": 62,
+    "sha256": "38c81450b040d27f4ac4b4ad15b9a7c3a4ce47ab7b782f829906384ae4d6dc6c",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        8,
+        9,
+        10,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        23,
+        28
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        21,
+        33
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_common/src/cpu.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 304,
+    "lines": 8,
+    "sha256": "fd4f5e352edc85ef6d0ce237affe4d6f76de111b30eccc123a01b953281b0e2f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_common/src/domain.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 10366,
+    "lines": 362,
+    "sha256": "2e4df48af2f89b6b8f7827217f420c98c7e3261b8d923f578f064060e4aae49e",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        128,
+        129
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        350
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "serde",
+      "std",
+      "strum"
+    ]
+  },
+  {
+    "path": "packages/oneclient_common/src/error.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 293,
+    "lines": 8,
+    "sha256": "6096195639a0c9800351cd01900c3ea0aaa4ecde337f1d0cd155c0229ae3ba79",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_common/src/lib.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 865,
+    "lines": 29,
+    "sha256": "2221c6aea0b432d045a20d98b53425a37d755d2734143193c6e6f8ba418dee22",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_common/src/markup.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1210,
+    "lines": 48,
+    "sha256": "84cbd30c0ff2253f833ed93df06ec6774cfcc40973ba79002d1d24db7e608035",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        28,
+        41
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_common/src/memory.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1749,
+    "lines": 55,
+    "sha256": "4411fc344e6d7cf0ceb2005cf312020f668a2d871535b2185fd47a8dc7579302",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        37,
+        51
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "sysinfo"
+    ]
+  },
+  {
+    "path": "packages/oneclient_common/src/os_ext.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1396,
+    "lines": 53,
+    "sha256": "3c446e468b7bf20df8c2e51722b3fae2d39800fcb1d2e252b2fa51b51a7dac60",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "interfrost"
+    ]
+  },
+  {
+    "path": "packages/oneclient_common/src/patch.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1386,
+    "lines": 55,
+    "sha256": "16df544bd08d71a1259ab4129d817bc641f8e1943d3af03ae9a6f413c9143c24",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "serde"
+    ]
+  },
+  {
+    "path": "packages/oneclient_common/src/paths.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 9851,
+    "lines": 361,
+    "sha256": "e68715337439c6a07171321a5e88195235ac0b6e18a792a45bb8ac06c8892eda",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        313,
+        322,
+        338,
+        350
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        9,
+        12,
+        15,
+        333,
+        355,
+        357
+      ]
+    },
+    "dependencies": [
+      "crate",
+      "directories",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_common/src/process.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1365,
+    "lines": 54,
+    "sha256": "627c238b03c67fe1ad678256fb09ba1aabc11a3e3bf705cf356419b3a9a29183",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_common/src/search.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 10925,
+    "lines": 352,
+    "sha256": "422d6d8105cc549856f09d97e6130e160467f37fcadb15af20390218de5297fc",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        262,
+        276,
+        285,
+        292,
+        297,
+        302,
+        325,
+        333,
+        340,
+        345
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_common/src/version.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3413,
+    "lines": 132,
+    "sha256": "374c178205e6321fee9b9f1431da143fa0014cf0142c2d95e5f5073001b9c4ee",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        74,
+        87,
+        95,
+        103,
+        108,
+        115,
+        126
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_events/Cargo.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 477,
+    "lines": 20,
+    "sha256": "e6178072bbbeab47600dbba7950e007b1cfbc191dc5cd3c625c7248e180bcb9a",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        3
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_events/src/bus.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 10313,
+    "lines": 345,
+    "sha256": "cbd12c57532daba4a42de3452bc01a1336c570640500e52b60800cbf351db7c8",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        243,
+        263,
+        285,
+        298,
+        314
+      ],
+      "unsafe": [],
+      "test": [
+        239,
+        260,
+        282,
+        295,
+        311,
+        320,
+        333
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "crate",
+      "std",
+      "tokio",
+      "uuid"
+    ]
+  },
+  {
+    "path": "packages/oneclient_events/src/error.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 376,
+    "lines": 12,
+    "sha256": "89bbdd7ee07c0d8fd505c547b491404fbdf3c284f041c21a8fa7672ce8e17634",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_events/src/event.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 6540,
+    "lines": 300,
+    "sha256": "968a177d2414e508835ad6fce2c70a7123663776d3a832c232d7ff7b42610132",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "crate",
+      "uuid"
+    ]
+  },
+  {
+    "path": "packages/oneclient_events/src/lib.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 879,
+    "lines": 25,
+    "sha256": "66f10c6caf57e39821aadcc90723257319f1399d21bd4de46883f73ed91ac820",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_events/src/progress.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 15405,
+    "lines": 546,
+    "sha256": "8769dae4d4ed036f28a85e3aa43a4a6401dd0871f83cedd3657172c7cffab532",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        422,
+        452,
+        473,
+        534
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "crate",
+      "std",
+      "uuid"
+    ]
+  },
+  {
+    "path": "packages/oneclient_events/src/prompt.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 5088,
+    "lines": 190,
+    "sha256": "b390aca16fc899c4e2d557ba9a79c5ba6564caadfa9554318d3f25340f7c7393",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "std",
+      "tokio"
+    ]
+  },
+  {
+    "path": "packages/oneclient_macro/.gitignore",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 7,
+    "lines": 1,
+    "sha256": "937456f730114c410243b25f3587e29a6c608b3a79356adafeefb6b960e004b2",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_macro/Cargo.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 541,
+    "lines": 25,
+    "sha256": "6c4a9f95c8c5788b1f904dea6e8817dabab2d256bb623af22417befaa0946d48",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        3
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_macro/src/freya.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1712,
+    "lines": 64,
+    "sha256": "eea20ae0d63bab1cd89ecab25d7f72d2722f12cbdfc11252f4d69153e71db057",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        1,
+        5
+      ],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "proc_macro2",
+      "quote",
+      "syn"
+    ]
+  },
+  {
+    "path": "packages/oneclient_macro/src/lib.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 359,
+    "lines": 12,
+    "sha256": "017c8e871fc732c7025d04f05513cfae70e49820c298a2058ee51dc396c446e8",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [
+        6
+      ],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_protocol/Cargo.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 870,
+    "lines": 31,
+    "sha256": "9de9d5366756f0b27dd9acff3f4616cede7cb97019f0d9772499a08e9e4bee54",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        3
+      ]
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/oneclient_protocol/src/file_content.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 7756,
+    "lines": 244,
+    "sha256": "e7e69483dfb9a4730e1ea6588dc42f24ffaeb0eb3071f98e7bb448de947c7343",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        108
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        139,
+        152,
+        163,
+        174,
+        185,
+        190,
+        195,
+        206,
+        213,
+        220,
+        226,
+        232
+      ],
+      "suppression": [
+        1
+      ],
+      "credential": [],
+      "upstream_identity": [
+        48,
+        63,
+        113,
+        208,
+        209,
+        235,
+        236,
+        240,
+        241
+      ]
+    },
+    "dependencies": [
+      "oneclient_common",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/lib.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3297,
+    "lines": 119,
+    "sha256": "aa527d35b7a36a818a3f8a4671c51c83c27f733890458bca714113467222e257",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        92
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        58,
+        63,
+        74,
+        82,
+        90,
+        97,
+        102,
+        113
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "percent_encoding"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/open.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 4165,
+    "lines": 143,
+    "sha256": "8720cf42375bcdbc475a48536adbaac85c857e2780d143ca417a38b060133456",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [
+        125,
+        136,
+        137,
+        138
+      ],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        122
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/register/linux.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1386,
+    "lines": 54,
+    "sha256": "1d51649332a6da7d2295afa75c8bfc26647d21a0636a82b475efd84eb5f503ef",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        40,
+        43
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "crate",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/register/macos.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 147,
+    "lines": 11,
+    "sha256": "a7de41e501b779ff1ff0141089c80dbe83a69510eafa38cbbd84662eeddae1c8",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/register/mod.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 471,
+    "lines": 26,
+    "sha256": "612550986af5768679da662e8321842ddae391cf7113c150dd917defb1ba1eb5",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "linux",
+      "macos",
+      "std",
+      "windows"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/register/registry.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 2887,
+    "lines": 107,
+    "sha256": "b1cf25fd69ac957095ef3296c629cd658cc745d0ee4d751cccab84c298dacb45",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [
+        17,
+        28,
+        44,
+        47,
+        55,
+        72,
+        79
+      ],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "windows"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/register/windows.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 978,
+    "lines": 36,
+    "sha256": "415d427914b91da4f6c9ed8ebdad39f835d446faf57332e4c4cf4bbcc4622074",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "crate",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/shortcut/linux.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1086,
+    "lines": 37,
+    "sha256": "33cc911ac8ff2cdcca274c959f073be7b34b30da5e509d45ab284f7c42e3c40f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [
+        32
+      ],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "crate",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/shortcut/macos.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 3129,
+    "lines": 110,
+    "sha256": "3062482ba47d06bd8b6f4e8ceec6200d038263def2fc5c1526ed26121bf728f6",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        16
+      ],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        90,
+        99
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        92,
+        95
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "crate",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/shortcut/mod.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 7429,
+    "lines": 251,
+    "sha256": "33520e577595f2897a52a6ac7771940718896786f8ec9cf00c465d9f447c8288",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        229,
+        235,
+        241,
+        249
+      ],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [
+        184,
+        189,
+        195,
+        202,
+        209,
+        215,
+        221,
+        226,
+        238
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": [
+        20,
+        69
+      ]
+    },
+    "dependencies": [
+      "anyhow",
+      "linux",
+      "macos",
+      "std",
+      "windows"
+    ]
+  },
+  {
+    "path": "packages/oneclient_protocol/src/shortcut/windows.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 887,
+    "lines": 34,
+    "sha256": "d7f416813c75d662604efd0895d55dc1d1e2d3bd988b11ac3fa9e61d8ec8149f",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "anyhow",
+      "crate",
+      "std",
+      "super"
+    ]
+  },
+  {
+    "path": "packages/polyio/.gitignore",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 7,
+    "lines": 1,
+    "sha256": "937456f730114c410243b25f3587e29a6c608b3a79356adafeefb6b960e004b2",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/polyio/Cargo.toml",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1066,
+    "lines": 49,
+    "sha256": "82837301868e04af9e03d0fbef1defeea40d8154bc01ba7d9af50105c860bfc2",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/polyio/src/archive.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 22510,
+    "lines": 703,
+    "sha256": "80f389042de76c50f22e825e745bf66ee25ef1f188707dc127edaa12758ed5ac",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        615,
+        665,
+        701
+      ],
+      "network": [],
+      "background": [
+        105
+      ],
+      "unsafe": [],
+      "test": [
+        580,
+        623,
+        668
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "async_zip",
+      "crate",
+      "futures_lite",
+      "std",
+      "tokio_util"
+    ]
+  },
+  {
+    "path": "packages/polyio/src/error.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1081,
+    "lines": 42,
+    "sha256": "698d8617b824d997f55fb5472db583ff2aa9bb8e5b4731dfdfaec75d1ce15790",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "std"
+    ]
+  },
+  {
+    "path": "packages/polyio/src/file.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 38792,
+    "lines": 1314,
+    "sha256": "d30fd5fc3280b917af4cd9068c23ed26883bc4f66a07b902162be02ff8929af1",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        83,
+        86,
+        274,
+        279,
+        405,
+        481,
+        486,
+        620,
+        625,
+        639,
+        738,
+        740,
+        936,
+        1018,
+        1032,
+        1054,
+        1078,
+        1102,
+        1149,
+        1155,
+        1201,
+        1225,
+        1240,
+        1254,
+        1270,
+        1286,
+        1312
+      ],
+      "network": [],
+      "background": [
+        813,
+        881
+      ],
+      "unsafe": [
+        817,
+        818,
+        819,
+        828
+      ],
+      "test": [
+        981,
+        990,
+        997,
+        1022,
+        1046,
+        1057,
+        1090,
+        1105,
+        1119,
+        1152,
+        1173,
+        1204,
+        1228,
+        1243,
+        1257,
+        1273,
+        1289
+      ],
+      "suppression": [],
+      "credential": [
+        326,
+        470,
+        1261,
+        1267
+      ],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "async_tempfile",
+      "crate",
+      "serde",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/polyio/src/hash.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 8327,
+    "lines": 294,
+    "sha256": "f4b4725c2ea4f6b3ee8e1f22191dffc1d0423e242c8af35de8d5930ea38c074a",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [
+        40,
+        51,
+        58
+      ],
+      "unsafe": [],
+      "test": [
+        224,
+        233,
+        241,
+        252,
+        257,
+        273,
+        281
+      ],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "crate",
+      "digest",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/polyio/src/lib.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 236,
+    "lines": 15,
+    "sha256": "1f60e129dcf72b16369ffd256132818a1b579e7daef03b75ec184c7cea5ccc93",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": []
+  },
+  {
+    "path": "packages/polyio/src/system.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 520,
+    "lines": 17,
+    "sha256": "a49ba114d74b72bb2245d45194286ccceebbdeaabba66bce67d1f930fdecb395",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "crate",
+      "std"
+    ]
+  },
+  {
+    "path": "packages/polyio/src/testing.rs",
+    "kind": "first-party-source-or-configuration",
+    "bytes": 1133,
+    "lines": 44,
+    "sha256": "328f6893b4d7fe866af4512330fbb74991457a6421eb73707220e5b027cc1c5b",
+    "scan": "all bytes read; declaration/risk-pattern inventory",
+    "manual_review": "targeted source inspection only; not exhaustive",
+    "runtime_validation": "not run",
+    "findings": {
+      "process_or_shell": [],
+      "deletion": [
+        42
+      ],
+      "network": [],
+      "background": [],
+      "unsafe": [],
+      "test": [],
+      "suppression": [],
+      "credential": [],
+      "upstream_identity": []
+    },
+    "dependencies": [
+      "std"
+    ]
+  }
+]

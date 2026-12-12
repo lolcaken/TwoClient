@@ -1,0 +1,152 @@
+{
+    "versions": {
+        "1.21.1": {
+            "fabric": [
+                {
+                    "path": "/oneclient/bundles/stable/hud-1.21.1-fabric.mrpack",
+                    "sha1": "0416388e71c38e973a720081ca283a7b31e43801"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/performance-1.21.1-fabric.mrpack",
+                    "sha1": "5aca378747de339b2d61306d69ae2b2225215c6e"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/qol-1.21.1-fabric.mrpack",
+                    "sha1": "b8c4e1a6cb77d2c61d9af06636aa91ae4831a36d"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/utility-1.21.1-fabric.mrpack",
+                    "sha1": "8550bcbcffe128532d573523f2cf4ef7290af0c6"
+                }
+            ]
+        },
+        "1.21.11": {
+            "fabric": [
+                {
+                    "path": "/oneclient/bundles/stable/hud-1.21.11-fabric.mrpack",
+                    "sha1": "1859084d8ddf7891c9f28259df8de03e1d5794d0"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/performance-1.21.11-fabric.mrpack",
+                    "sha1": "3c50361a617f5f223126255280daed45112bbfd4"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/qol-1.21.11-fabric.mrpack",
+                    "sha1": "ac39d8fe0179dc7518bc176f6ffb7e454fdaddfa"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/utility-1.21.11-fabric.mrpack",
+                    "sha1": "58a8e1212090d01d4601a420f9d1c28a4477f618"
+                }
+            ]
+        },
+        "1.8.9": {
+            "ornithe": [
+                {
+                    "path": "/oneclient/bundles/stable/hud-1.8.9-ornithe.mrpack",
+                    "sha1": "a91176e34a6fa1925027faa2c94643af000cb9b3"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/performance-1.8.9-ornithe.mrpack",
+                    "sha1": "fae3294e21d3197dd100a89162afe71bf9186b2b"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/qol-1.8.9-ornithe.mrpack",
+                    "sha1": "4ce5552105d866c4ec4ea4fdaccef1009d639e2d"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/utility-1.8.9-ornithe.mrpack",
+                    "sha1": "009a5eb460546b845ec8ee4790eed6ce5a62a060"
+                }
+            ]
+        },
+        "26.1.2": {
+            "fabric": [
+                {
+                    "path": "/oneclient/bundles/stable/hud-26.1.2-fabric.mrpack",
+                    "sha1": "a1d0824bc9a379cf0bed1d2c7bfe475a41367775"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/performance-26.1.2-fabric.mrpack",
+                    "sha1": "f01519a4373ee24b89283f28ee5082cea2feb797"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/qol-26.1.2-fabric.mrpack",
+                    "sha1": "17bb8160ae82ebf236b8706aba0d5a8ae309f70f"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/utility-26.1.2-fabric.mrpack",
+                    "sha1": "bd82ed3dc017d41751bbaabe0cad94b294562e96"
+                }
+            ]
+        },
+        "26.2": {
+            "fabric": [
+                {
+                    "path": "/oneclient/bundles/stable/hud-26.2-fabric.mrpack",
+                    "sha1": "29b697b8b2f2f893843d26121345a54e271b4a43"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/performance-26.2-fabric.mrpack",
+                    "sha1": "d7763a46d447a5538f0986a5c3e91477274e1394"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/qol-26.2-fabric.mrpack",
+                    "sha1": "80299b872d02df6abf466b6c717c2f5cebea0eca"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/skyblock-26.2-fabric.mrpack",
+                    "sha1": "150c7a6ce62505219507cdacf6aafb4ca8f92436"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/utility-26.2-fabric.mrpack",
+                    "sha1": "9525885616e5313561fb1b5b128fe461ab91b8a3"
+                }
+            ]
+        },
+        "26.3": {
+            "fabric": [
+                {
+                    "path": "/oneclient/bundles/stable/hud-26.3-fabric.mrpack",
+                    "sha1": "7bafcb129b7413c4d588abcf19c36e34f87a3ef0"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/performance-26.3-fabric.mrpack",
+                    "sha1": "3554913da2b22b6661ba419f8f6e4ae1e41f621f"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/qol-26.3-fabric.mrpack",
+                    "sha1": "9c08cedfec360987a835ebedf5394a0a0143b0f9"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/skyblock-26.3-fabric.mrpack",
+                    "sha1": "bb8e11d72b074ce385c2f8de203b3523f6671d8e"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/utility-26.3-fabric.mrpack",
+                    "sha1": "4339c629854c293990de5e0bdedf997d5bd38794"
+                }
+            ]
+        },
+        "26.4": {
+            "fabric": [
+                {
+                    "path": "/oneclient/bundles/stable/hud-26.4-fabric.mrpack",
+                    "sha1": "d22f7235e16ebe77da8c3b1ea3ef58a048a554f4"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/performance-26.4-fabric.mrpack",
+                    "sha1": "9a807a7c6d5e90378b53bf15ffd5c87649745f69"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/qol-26.4-fabric.mrpack",
+                    "sha1": "0273eb044a5a3e664b7e62d2ddf8bac57aa88efa"
+                },
+                {
+                    "path": "/oneclient/bundles/stable/utility-26.4-fabric.mrpack",
+                    "sha1": "ffdc88bbfdd48a1f71d123c261462481b621bd67"
+                }
+            ]
+        }
+    }
+}
