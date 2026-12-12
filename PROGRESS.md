@@ -29,9 +29,12 @@ Shipped so far (commits on `codex/twoclient`):
   updater isolation) + legacy-compat corrections.
 - `7d28ca49` read-only CI, publisher workflows removed, F14 CRT guard.
 
-Next: docs commit (this file), workspace test pass, thin-LTO exe smoke +
-benchmark harness run (dev-host labeled), final review, then private
-GitHub publication (`lolcaken/TwoClient`) per directive §10.
+Published 2026-12-13 to private repo `lolcaken/TwoClient`
+(https://github.com/lolcaken/TwoClient), branches `main` (default) and
+`codex/twoclient` synced at the publish commit. Workspace lib tests:
+1,543 passed. Dev-host launcher smoke: window-ready 893 ms, idle
+~98 MB private / 0% CPU (see `benchmarks/results/`). Target-laptop
+measurements remain unverified.
 
 Open leads carried over: dependency resolver depth-4 traversal; settings
 sidebar system-fact rediscovery; F04/F05/F13 release gates (CI now runs
