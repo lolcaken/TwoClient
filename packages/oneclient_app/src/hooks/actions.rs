@@ -484,6 +484,163 @@ impl Actions {
         });
     }
 
+    /// Apply a new global performance profile to one instance: journaled
+    /// options.txt write first, then the profile save. Undo reverses both.
+    pub fn apply_performance_preset(
+        &self,
+        cluster_id: i64,
+        new_performance: oneclient_cluster::performance::PerformanceProfile,
+    ) {
+        let actions = self.clone();
+        spawn_global(async move {
+            let notify_failed = |err: &str| {
+                actions
+                    .notify(t("oneclient.settings.performance.apply.failed"))
+                    .body(err.to_string())
+                    .error()
+                    .toast_only()
+                    .send();
+            };
+            let Ok(state) = launcher::state() else { return };
+            let cluster = match state.clusters.get(cluster_id).await {
+                Ok(cluster) => cluster,
+                Err(err) => return notify_failed(&err.to_string()),
+            };
+            let game_dir = match cluster.game_dir() {
+                Ok(dir) => dir,
+                Err(err) => return notify_failed(&err.to_string()),
+            };
+            let text = match tokio::fs::read_to_string(game_dir.join("options.txt")).await {
+                Ok(text) => text,
+                Err(_) => {
+                    return notify_failed(t("oneclient.settings.performance.preview.missing"));
+                }
+            };
+            let global = state.settings.read().global_game_settings.clone();
+            let raw_instance = match oneclient_cluster::profiles::get_profile_or_default(
+                &state.services.db,
+                &global,
+                cluster.setting_profile_name.as_deref(),
+            )
+            .await
+            {
+                Ok(profile) => profile.performance,
+                Err(err) => return notify_failed(&err.to_string()),
+            };
+            let resolved = oneclient_cluster::performance::resolve(
+                Some(&new_performance),
+                raw_instance.as_ref(),
+            );
+            let errors = oneclient_cluster::performance::validate(
+                &resolved.values,
+                global.launch_args.as_deref().unwrap_or_default(),
+            );
+            if !errors.is_empty() {
+                return notify_failed(&errors.join("; "));
+            }
+            let preview =
+                oneclient_core::game::build_preview(&text, &resolved, global.mem_max);
+            let (changed, skipped) = (preview.changes.len(), preview.skipped.len());
+            if let Err(err) = oneclient_core::game::apply_performance(
+                &state,
+                &game_dir,
+                None,
+                &preview,
+                global.mem_max,
+                global.performance.clone(),
+            )
+            .await
+            {
+                return notify_failed(&err.to_string());
+            }
+            let heap = new_performance.values.mem_max_mb.or_else(|| {
+                new_performance
+                    .preset
+                    .and_then(|preset| preset.values().mem_max_mb)
+            });
+            let mut updated_global = global;
+            ProfileUpdate {
+                performance: oneclient_common::Patch::Set(new_performance),
+                mem_max: heap
+                    .map(oneclient_common::Patch::Set)
+                    .unwrap_or(oneclient_common::Patch::Unchanged),
+                ..Default::default()
+            }
+            .apply(&mut updated_global);
+            if let Err(err) = save_global_profile(&state.settings, updated_global).await {
+                return notify_failed(&err.to_string());
+            }
+            actions.mutate_settings(|_| {});
+            super::invalidate_profile_queries().await;
+            let changed_s = changed.to_string();
+            let skipped_s = skipped.to_string();
+            actions
+                .notify(t("oneclient.settings.performance.apply.done.title"))
+                .body(tf(
+                    "oneclient.settings.performance.apply.done.body",
+                    &[&changed_s, &skipped_s],
+                ))
+                .info()
+                .toast_only()
+                .send();
+        });
+    }
+
+    pub fn undo_performance_apply(&self, cluster_id: i64) {
+        let actions = self.clone();
+        spawn_global(async move {
+            let Ok(state) = launcher::state() else { return };
+            let failed = |err: &str| {
+                actions
+                    .notify(t("oneclient.settings.performance.apply.failed"))
+                    .body(err.to_string())
+                    .error()
+                    .toast_only()
+                    .send();
+            };
+            let cluster = match state.clusters.get(cluster_id).await {
+                Ok(cluster) => cluster,
+                Err(err) => return failed(&err.to_string()),
+            };
+            let game_dir = match cluster.game_dir() {
+                Ok(dir) => dir,
+                Err(err) => return failed(&err.to_string()),
+            };
+            let report = match oneclient_core::game::undo_performance(&state, &game_dir, None).await
+            {
+                Ok(report) => report,
+                Err(err) => return failed(&err.to_string()),
+            };
+            if !report.had_journal {
+                actions
+                    .notify(t("oneclient.settings.performance.undo.none.title"))
+                    .body(t("oneclient.settings.performance.undo.none.body"))
+                    .info()
+                    .toast_only()
+                    .send();
+                return;
+            }
+            actions.update_global_profile(ProfileUpdate {
+                performance: match report.performance_before {
+                    Some(perf) => oneclient_common::Patch::Set(perf),
+                    None => oneclient_common::Patch::Clear,
+                },
+                mem_max: match report.mem_max_before {
+                    Some(heap) => oneclient_common::Patch::Set(heap),
+                    None => oneclient_common::Patch::Clear,
+                },
+                ..Default::default()
+            });
+            let kept = report.conflicts.join(", ");
+            actions
+                .notify(t("oneclient.settings.performance.undo.done.title"))
+                .body(tf("oneclient.settings.performance.undo.body", &[&kept]))
+                .info()
+                .toast_only()
+                .send();
+        });
+    }
+
     pub fn set_graphics_backend(&self, game_dir: PathBuf, backend: GraphicsBackend) {
         spawn_global(async move {
             let Ok(state) = launcher::state() else { return };

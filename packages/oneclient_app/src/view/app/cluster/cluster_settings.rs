@@ -5,6 +5,9 @@ use std::sync::Arc;
 use freya::prelude::*;
 use freya::query::MutationStateData;
 use freya::router::RouterContext;
+use oneclient_cluster::performance::{
+    PerformancePreset, PerformanceProfile, PerformanceValues,
+};
 use oneclient_common::Patch;
 use oneclient_common::domain::{GameLoader, GraphicsBackend};
 use oneclient_core::settings::{GameSettingsProfile, PackageUpdateMode, ProfileUpdate, Resolution};
@@ -152,6 +155,22 @@ impl Component for ClusterSettings {
             ],
             Err(_) => Vec::new(),
         };
+
+        let performance_row: Vec<Element> = vec![
+            PerformanceRow {
+                cluster_id,
+                preset: profile
+                    .performance
+                    .as_ref()
+                    .and_then(|perf| perf.preset),
+                values: profile
+                    .performance
+                    .as_ref()
+                    .map(|perf| perf.values.clone())
+                    .unwrap_or_default(),
+            }
+            .into_element(),
+        ];
 
         let migrate_row: Vec<Element> = if mod_loader {
             vec![MigrateFromRow { cluster_id }.into_element()]
@@ -329,6 +348,7 @@ impl Component for ClusterSettings {
                     ))
                     .append_children(graphics_backend_row)
                     .append_children(game_options_row)
+                    .append_children(performance_row)
                     .append_children(loader_section)
                     .child(section_header(t("oneclient.cluster.settings.section.java")))
                     .child(profile_row(
@@ -1936,6 +1956,65 @@ impl Component for CloudSyncRow {
                 .into_element()
             }))
             .into_element()
+    }
+}
+
+#[derive(PartialEq)]
+struct PerformanceRow {
+    cluster_id: i64,
+    preset: Option<PerformancePreset>,
+    values: PerformanceValues,
+}
+
+impl Component for PerformanceRow {
+    fn render(&self) -> impl IntoElement {
+        let dispatch = use_dispatch();
+        let cluster_id = self.cluster_id;
+        let values = self.values.clone();
+        let custom = !values.is_empty();
+        let inherit = t("oneclient.cluster.settings.performance.inherit").to_string();
+        let current = match self.preset {
+            None => inherit.clone(),
+            Some(preset) if custom => format!(
+                "{} ({})",
+                preset.label(),
+                t("oneclient.cluster.settings.performance.custom")
+            ),
+            Some(preset) => preset.label().to_string(),
+        };
+        let options: Vec<String> = std::iter::once(inherit)
+            .chain(
+                PerformancePreset::ALL
+                    .iter()
+                    .map(|preset| preset.label().to_string()),
+            )
+            .collect();
+
+        settings_row(
+            IconType::LineChartUp01,
+            t("oneclient.cluster.settings.performance.title"),
+            t("oneclient.cluster.settings.performance.description"),
+            Dropdown::new(current, options)
+                .width(Size::px(220.))
+                .height(Size::px(34.))
+                .on_select(move |idx: usize| {
+                    let performance = match PerformancePreset::ALL.get(idx.wrapping_sub(1)) {
+                        Some(preset) if idx > 0 => Patch::Set(PerformanceProfile {
+                            preset: Some(*preset),
+                            values: values.clone(),
+                        }),
+                        _ => Patch::Clear,
+                    };
+                    dispatch.update_cluster_profile(
+                        cluster_id,
+                        ProfileUpdate {
+                            performance,
+                            ..Default::default()
+                        },
+                    );
+                }),
+        )
+        .into_element()
     }
 }
 

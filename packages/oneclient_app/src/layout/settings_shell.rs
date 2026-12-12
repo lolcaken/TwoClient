@@ -73,6 +73,7 @@ fn search_index() -> Vec<SearchItem> {
 #[derive(PartialEq, Clone, Copy)]
 pub enum SettingsTab {
     MinecraftSettings,
+    Performance,
     Accounts,
     LauncherSettings,
     Java,
@@ -88,6 +89,7 @@ impl SettingsTab {
     fn label(self) -> &'static str {
         match self {
             Self::MinecraftSettings => t("oneclient.layout.settings.tab.minecraft"),
+            Self::Performance => t("oneclient.layout.settings.tab.performance"),
             Self::Accounts => t("oneclient.layout.settings.tab.accounts"),
             Self::LauncherSettings => t("oneclient.layout.settings.tab.launcher"),
             Self::Java => "Java",
@@ -103,6 +105,7 @@ impl SettingsTab {
     fn icon(self) -> IconType {
         match self {
             Self::MinecraftSettings => IconType::Sliders04,
+            Self::Performance => IconType::LineChartUp01,
             Self::Accounts => IconType::Users01,
             Self::LauncherSettings => IconType::Rocket02,
             Self::Java => IconType::CodeSnippet02,
@@ -118,6 +121,7 @@ impl SettingsTab {
     fn route(self) -> Option<Route> {
         match self {
             Self::MinecraftSettings => Some(Route::SettingsMinecraft {}),
+            Self::Performance => Some(Route::SettingsPerformance {}),
             Self::Accounts => Some(Route::SettingsAccounts {}),
             Self::LauncherSettings => Some(Route::SettingsLauncher {}),
             Self::Java => Some(Route::SettingsJava {}),
@@ -151,7 +155,11 @@ fn groups() -> [SettingsGroup; 3] {
         },
         SettingsGroup {
             label: t("oneclient.layout.settings.group.game"),
-            tabs: &[SettingsTab::MinecraftSettings, SettingsTab::Accounts],
+            tabs: &[
+                SettingsTab::MinecraftSettings,
+                SettingsTab::Performance,
+                SettingsTab::Accounts,
+            ],
         },
         SettingsGroup {
             label: t("oneclient.layout.settings.group.about"),
@@ -166,6 +174,7 @@ pub struct SettingsShell;
 fn route_tab(route: &Route) -> SettingsTab {
     match route {
         Route::SettingsMinecraft {} => SettingsTab::MinecraftSettings,
+        Route::SettingsPerformance {} => SettingsTab::Performance,
         Route::SettingsAccounts {} => SettingsTab::Accounts,
         Route::SettingsLauncher {} => SettingsTab::LauncherSettings,
         Route::SettingsJava {} => SettingsTab::Java,
