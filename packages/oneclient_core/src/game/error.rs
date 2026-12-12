@@ -78,6 +78,11 @@ pub enum GameError {
     #[error("start the game once on this version before changing this setting")]
     OptionsOutdated,
 
+    #[error(
+        "options.txt changed since the preview was built; nothing was written — review the changes again"
+    )]
+    OptionsChanged,
+
     #[error("the game isn't running")]
     NotRunning,
 

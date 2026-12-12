@@ -1,6 +1,7 @@
 mod analytics;
 mod error;
 pub mod fabric;
+pub mod performance_options;
 mod folder_packs;
 mod game_options;
 pub mod gpu;
@@ -39,6 +40,10 @@ pub use folder_packs::{
 pub use game_options::{
     changed_options, export_options, is_boolean_option, read_graphics_backend, read_options,
     write_graphics_backend, write_options,
+};
+pub use performance_options::{
+    FieldChange, PerformancePreview, SkippedField, UndoReport, apply_performance,
+    build_preview, undo_performance,
 };
 pub use heal::clear_zeroed_files;
 pub use launch::{

@@ -107,7 +107,7 @@ fn parse_options(options: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-fn apply_options(options: &str, edits: &HashMap<String, String>) -> String {
+pub(super) fn apply_options(options: &str, edits: &HashMap<String, String>) -> String {
     options
         .split_inclusive('\n')
         .map(|chunk| {
