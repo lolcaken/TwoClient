@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=OneClient
-Comment=Next-generation open source Minecraft launcher
+Name=TwoClient
+Comment=Lightweight Minecraft launcher for low-end laptops
 Exec={{exec}}
 Icon={{icon}}
 Type=Application

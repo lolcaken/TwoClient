@@ -290,7 +290,7 @@ pub enum ListFilter {
 #[derive(Debug, Clone, Copy, ValueEnum, Serialize, Deserialize)]
 pub enum Kind {
     /// TwoClient's curated setup with bundles
-    Oneclient,
+    Twoclient,
     Vanilla,
     Modded,
 }
@@ -1112,7 +1112,7 @@ async fn create(state: &Arc<LauncherState>, args: CreateArgs, out: &Output) -> a
     }
 
     let kind = match args.kind {
-        Some(Kind::Oneclient) => ClusterKind::TwoClient,
+        Some(Kind::Twoclient) => ClusterKind::TwoClient,
         Some(Kind::Vanilla) => ClusterKind::Vanilla,
         Some(Kind::Modded) => ClusterKind::Modded,
         None if loader.is_modded() => ClusterKind::Modded,

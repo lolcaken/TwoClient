@@ -8,7 +8,9 @@ pub const SHARE_LINK_HOSTS: &[&str] =
     &["polyfrost.org", "www.polyfrost.org", "share.polyfrost.org"];
 pub const APP_LINK_HOST: &str = "share";
 
-const APP_SCHEMES: &[&str] = &["twoclient", "twoclient-dev"];
+// Legacy OneClient schemes stay accepted so share codes/links produced by
+// OneClient still parse; new links are generated with `twoclient://`.
+const APP_SCHEMES: &[&str] = &["twoclient", "twoclient-dev", "oneclient", "oneclient-dev"];
 const ALPHABET: &[u8; 32] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
