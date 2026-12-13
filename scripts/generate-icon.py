@@ -32,10 +32,10 @@ FONT = {
     "w": ["00000", "00000", "10001", "10001", "10001", "10101", "01010"],
     "o": ["00000", "00000", "01110", "10001", "10001", "10001", "01110"],
     "C": ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
-    "l": ["00100", "00100", "00100", "00100", "00100", "00100", "01110"],
+    "l": ["01100", "01100", "01100", "01100", "01100", "01100", "01110"],
     "i": ["00100", "00100", "01110", "00100", "00100", "00100", "01110"],
     "e": ["00000", "00000", "01110", "10001", "11111", "10000", "01110"],
-    "n": ["00000", "00000", "11001", "10101", "10001", "10001", "10001"],
+    "n": ["00000", "00000", "10001", "11001", "10101", "10001", "10001"],
     "t": ["00100", "00100", "01110", "00100", "00100", "00101", "00010"],
 }
 
@@ -87,10 +87,29 @@ def save_sizes(base: Image.Image) -> None:
     )
 
 
+def icon_logo() -> None:
+    """Monochrome pixel-2 mark used for IconLogo in navbars/dialogs."""
+    path = ROOT / "packages" / "twoclient_app" / "assets" / "icons" / "icon-logo.svg"
+    cw, ch = 24 / 5, 24 / 7
+    rects = []
+    for row, line in enumerate(TWO):
+        for col, bit in enumerate(line):
+            if bit == "1":
+                rects.append(
+                    f'<rect x="{col * cw:.2f}" y="{row * ch:.2f}" '
+                    f'width="{cw - 0.7:.2f}" height="{ch - 0.7:.2f}" rx="0.8"/>'
+                )
+    svg = (
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" '
+        'xmlns="http://www.w3.org/2000/svg">' + "".join(rects) + "</svg>\n"
+    )
+    path.write_text(svg, encoding="utf-8")
+
+
 def wordmark() -> None:
     text = "TwoClient"
-    cell = 4
-    gap = 4
+    cell = 5
+    gap = 5
     char_w = 5 * cell
     width = len(text) * (char_w + gap) - gap
     height = 7 * cell
@@ -118,6 +137,7 @@ def main() -> None:
     ICONS.mkdir(parents=True, exist_ok=True)
     save_sizes(master())
     wordmark()
+    icon_logo()
     print("icons and wordmark written")
 
 

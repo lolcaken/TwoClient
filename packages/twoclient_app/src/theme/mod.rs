@@ -478,15 +478,8 @@ pub fn pixel_icon_size(size: f32, cells: f32) -> f32 {
 }
 
 pub fn wordmark(width: f32, height: f32, color: Color) -> Element {
-    if colors::active_theme().pixel_icons {
-        return label()
-            .text("TWOCLIENT")
-            .font_family(font())
-            .font_weight(FontWeight::BOLD)
-            .font_size(text_size(height * 0.83))
-            .color(color)
-            .into_element();
-    }
+    // Both themes render the SVG wordmark: the pixel font at navbar sizes
+    // renders as sparse dots and no longer reads as "TwoClient".
     SvgViewer::new((
         "logo.svg",
         AppAssets::get_bytes("logo.svg").unwrap_or_default(),
