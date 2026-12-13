@@ -98,12 +98,16 @@ fn navbar_left(show_logo: bool, over_art: bool) -> impl IntoElement {
         .maybe(!show_logo, |el| {
             el.padding(Gaps::new(0., NAV_LINK_SPACING_PX, 0., 0.))
         })
-        .child(
-            Icon::new(IconType::IconLogo)
-                .size(COMPACT_LOGO_PX)
-                .color(primary_color(over_art))
-                .into_element(),
-        )
+        // With the full wordmark shown, its own dove mark is the logo;
+        // the standalone icon only renders in compact (no-wordmark) mode.
+        .maybe(!show_logo, |rect| {
+            rect.child(
+                Icon::new(IconType::IconLogo)
+                    .size(COMPACT_LOGO_PX)
+                    .color(primary_color(over_art))
+                    .into_element(),
+            )
+        })
         .maybe(show_logo, |rect| {
             rect.child(NavbarLogo { over_art }.into_element())
         })
