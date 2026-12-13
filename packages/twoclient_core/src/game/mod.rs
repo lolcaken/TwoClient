@@ -1,4 +1,5 @@
 mod analytics;
+pub(crate) mod brand_patch;
 mod error;
 pub mod fabric;
 pub mod performance_options;

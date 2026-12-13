@@ -391,6 +391,24 @@ pub async fn materialize_content(
 
     sync_fabric_dep_overrides(cluster, game_dir).await?;
 
+    // Rebrand downloaded mod jars in the instance copies only (the package
+    // cache stays pristine for hash verification): window titles, loading
+    // splash and setup wizards shipped inside upstream mods still say
+    // OneClient. Best-effort; never blocks a launch.
+    {
+        let mut dirs = vec![game_dir.join(ContentType::Mod.folder_name())];
+        if mods_in_cluster {
+            dirs.push(cluster_dir.join(ContentType::Mod.folder_name()));
+            dirs.push(cluster_dir.clone());
+        }
+        for dir in dirs {
+            let patched = crate::game::brand_patch::patch_mod_jars(&dir).await;
+            if patched > 0 {
+                tracing::info!(cluster_id = cluster.id, dir = %dir.display(), patched, "rebranded mod jar(s) in instance");
+            }
+        }
+    }
+
     Ok(())
 }
 

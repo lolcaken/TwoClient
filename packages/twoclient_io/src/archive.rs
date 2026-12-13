@@ -377,6 +377,80 @@ pub async fn read_zip_bytes_entries(
     Ok(out)
 }
 
+#[derive(Debug, Clone)]
+pub struct ZipEntryData {
+    pub name: String,
+    pub data: Vec<u8>,
+    pub compression: async_zip::Compression,
+}
+
+async fn collect_all_entries<R: AsyncBufRead + AsyncSeek + Unpin>(
+    mut reader: ZipFileReader<R>,
+) -> PolyIOResult<Vec<ZipEntryData>> {
+    let mut metas: Vec<(String, usize, async_zip::Compression)> = Vec::new();
+    for (index, entry) in reader.file().entries().iter().enumerate() {
+        if entry.uncompressed_size() > MAX_ZIP_ENTRY_BYTES {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "zip entry exceeds the patcher size cap",
+            )
+            .into());
+        }
+        let Ok(name) = entry.filename().as_str() else {
+            continue;
+        };
+        metas.push((name.to_string(), index, entry.compression()));
+    }
+    let mut out = Vec::with_capacity(metas.len());
+    for (name, index, compression) in metas {
+        let mut entry_reader = reader.reader_without_entry(index).await?;
+        let mut data = Vec::new();
+        futures_lite::AsyncReadExt::read_to_end(&mut entry_reader, &mut data).await?;
+        out.push(ZipEntryData {
+            name,
+            data,
+            compression,
+        });
+    }
+    Ok(out)
+}
+
+/// Every entry (dirs included), refusing archives with oversized entries.
+pub async fn read_all_zip_entries(
+    zip_path: impl AsRef<Path>,
+) -> PolyIOResult<Vec<ZipEntryData>> {
+    collect_all_entries(open_zip_file(zip_path.as_ref()).await?).await
+}
+
+pub async fn read_all_zip_entries_bytes(data: Vec<u8>) -> PolyIOResult<Vec<ZipEntryData>> {
+    collect_all_entries(open_zip(futures_lite::io::Cursor::new(data)).await?).await
+}
+
+pub async fn write_all_zip_entries(
+    zip_path: impl AsRef<Path>,
+    entries: &[ZipEntryData],
+) -> PolyIOResult<()> {
+    let file = tokio::fs::File::create(zip_path.as_ref()).await?;
+    let mut writer = async_zip::tokio::write::ZipFileWriter::with_tokio(file);
+    for entry in entries {
+        let builder = async_zip::ZipEntryBuilder::new(entry.name.clone().into(), entry.compression);
+        writer.write_entry_whole(builder, &entry.data).await?;
+    }
+    writer.close().await?;
+    Ok(())
+}
+
+pub async fn write_zip_entries_bytes(entries: &[ZipEntryData]) -> PolyIOResult<Vec<u8>> {
+    let mut writer =
+        async_zip::base::write::ZipFileWriter::new(futures_lite::io::Cursor::new(Vec::new()));
+    for entry in entries {
+        let builder = async_zip::ZipEntryBuilder::new(entry.name.clone().into(), entry.compression);
+        writer.write_entry_whole(builder, &entry.data).await?;
+    }
+    let cursor = writer.close().await?;
+    Ok(cursor.into_inner())
+}
+
 pub const MAX_STREAMED_ENTRY_BYTES: u64 = 1024 * 1024 * 1024;
 
 pub const MAX_METADATA_ENTRY_BYTES: u64 = 64 * 1024 * 1024;
