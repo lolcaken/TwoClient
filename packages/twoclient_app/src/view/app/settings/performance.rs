@@ -10,7 +10,8 @@ use super::{section_header, settings_page, settings_row};
 use crate::Route;
 use crate::components::{Button, Dropdown, IconType, TextInput, toggle, validate_number};
 use crate::hooks::{
-    settled_or_loading, use_clusters, use_dispatch, use_game_profile, use_settings_snapshot,
+    settled_or_loading, use_clusters, use_dispatch, use_game_profile, use_named_profiles,
+    use_settings_snapshot,
 };
 use crate::i18n::{t, tf};
 use crate::layout::SearchItem;
@@ -71,6 +72,8 @@ impl Component for SettingsPerformance {
                 .and_then(|c| c.setting_profile_name.clone()),
         ))
         .and_then(|profile| profile.performance);
+        let profiles_query = use_named_profiles();
+        let named_profiles = settled_or_loading(&profiles_query).unwrap_or_default();
 
         let mut preset_sel = use_state(|| initial_preset);
         let mut render_dist = use_state(|| {
@@ -93,6 +96,8 @@ impl Component for SettingsPerformance {
                 .map(|v| v.to_string())
                 .unwrap_or_default()
         });
+        // VSync defaults ON; the toggle is the explicit override.
+        let mut vsync_on = use_state(|| global_perf.values.vsync.unwrap_or(true));
         let mut pref_sel = use_state(|| AutoTunePreference::Balanced);
         let ultra = use_state(|| settings.launch_behaviour == LaunchBehaviour::HideWhilePlaying);
         let mut ultra_first = use_state(|| true);
@@ -148,6 +153,7 @@ impl Component for SettingsPerformance {
                     .map(|v| v.to_string())
                     .unwrap_or_default(),
             );
+            vsync_on.set(global_perf.values.vsync.unwrap_or(true));
         }
 
         // options.txt of the selected instance, reloaded when it changes.
@@ -182,6 +188,7 @@ impl Component for SettingsPerformance {
                 render_distance: parse_u8(&render_dist),
                 simulation_distance: parse_u8(&sim_dist),
                 max_fps: parse_u32(&fps_cap),
+                vsync: Some(*vsync_on.read()),
                 ..Default::default()
             },
         };
@@ -247,6 +254,57 @@ impl Component for SettingsPerformance {
             ),
         );
 
+        // Seeded preset profiles: assignable to the selected instance,
+        // resettable to shipped defaults. User-created profiles are not
+        // listed here and are never touched.
+        let profile_rows: Vec<Element> = PerformancePreset::ALL
+            .iter()
+            .filter_map(|preset| {
+                let profile = named_profiles.iter().find(|p| p.name == preset.label())?;
+                let heap_s = profile.mem_max.map(|m| m.to_string()).unwrap_or_default();
+                let use_dispatch = dispatch.clone();
+                let reset_dispatch = dispatch.clone();
+                let use_name = preset.label().to_string();
+                let reset_name = preset.label().to_string();
+                Some(
+                    settings_row(
+                        IconType::Rocket02,
+                        preset.label(),
+                        tf(
+                            "twoclient.settings.performance.profiles.heap",
+                            &[&heap_s],
+                        ),
+                        rect()
+                            .horizontal()
+                            .spacing(4.)
+                            .child(
+                                Button::new()
+                                    .small()
+                                    .secondary()
+                                    .enabled(effective_id.is_some())
+                                    .on_press(move |_| {
+                                        if let Some(id) = effective_id {
+                                            use_dispatch
+                                                .assign_named_profile(id, use_name.clone());
+                                        }
+                                    })
+                                    .text(t("twoclient.settings.performance.profiles.use")),
+                            )
+                            .child(
+                                Button::new()
+                                    .small()
+                                    .ghost()
+                                    .on_press(move |_| {
+                                        reset_dispatch.reset_named_profile(reset_name.clone())
+                                    })
+                                    .text(t("twoclient.settings.performance.profiles.reset")),
+                            ),
+                    )
+                    .into_element(),
+                )
+            })
+            .collect();
+
         let apply_dispatch = dispatch.clone();
         let undo_dispatch = dispatch.clone();
         let restore_dispatch = dispatch.clone();
@@ -308,6 +366,7 @@ impl Component for SettingsPerformance {
                                 Some(fps) if fps <= u32::from(u8::MAX) => fps.to_string(),
                                 _ => String::new(),
                             });
+                            vsync_on.set(values.vsync.unwrap_or(true));
                         }
                     }),
             ))
@@ -339,6 +398,12 @@ impl Component for SettingsPerformance {
                     .width(Size::px(100.)),
             ))
             .child(settings_row(
+                IconType::RefreshCw01,
+                t("twoclient.settings.performance.vsync.title"),
+                t("twoclient.settings.performance.vsync.description"),
+                toggle(vsync_on),
+            ))
+            .child(settings_row(
                 IconType::Folder,
                 t("twoclient.settings.performance.instance.title"),
                 t("twoclient.settings.performance.instance.description"),
@@ -351,6 +416,26 @@ impl Component for SettingsPerformance {
                         }
                     }),
             ))
+            .child(section_header(t(
+                "twoclient.settings.performance.profiles.title",
+            )))
+            .child(
+                rect()
+                    .padding(Gaps::new_symmetric(4., 16.))
+                    .child(
+                        label()
+                            .text(t("twoclient.settings.performance.profiles.desc"))
+                            .font_size(text_size(13.))
+                            .color(colors::fg_secondary()),
+                    ),
+            )
+            .child(
+                rect()
+                    .vertical()
+                    .width(Size::fill())
+                    .spacing(4.)
+                    .children(profile_rows),
+            )
             .child(section_header(t(
                 "twoclient.settings.performance.section.preview",
             )))

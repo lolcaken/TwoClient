@@ -82,7 +82,12 @@ pub fn java_arguments(
         parsed.push("--add-modules=jdk.incubator.vector".to_string());
     }
 
-    parsed.push(format!("-Xmx{mem_max}M"));
+    // Exactly one effective max-heap argument: a heap flag the user put in
+    // their own JVM arguments wins over the profile heap instead of
+    // duplicating it.
+    if !heap_chosen(&custom) {
+        parsed.push(format!("-Xmx{mem_max}M"));
+    }
     parsed.extend(custom);
 
     Ok(parsed)
@@ -92,14 +97,29 @@ const ZGC_MIN_JAVA: u32 = 21;
 
 const COMPACT_HEADERS_MIN_JAVA: u32 = 24;
 
-const ZGC_MIN_HEAP_MB: u32 = 8192;
+const ZGC_MIN_HEAP_MB: u32 = 2048;
 
-const ZGC_RAM_PER_HEAP: u32 = 3;
+const ZGC_RAM_PER_HEAP: u32 = 2;
 
-/// Matches the limit in Poly+'s JvmAdvisor
-const ZGC_MIN_CORES: u32 = 12;
+/// Generational ZGC needs a few cores to stay ahead; 4 covers the 8 GB
+/// low-end target (i5-8265U: 4 physical cores).
+const ZGC_MIN_CORES: u32 = 4;
 
-const INITIAL_HEAP_MB: u32 = 512;
+const INITIAL_HEAP_CAP_MB: u32 = 1024;
+
+/// Modest initial heap scaling with the max: a quarter of it, clamped so
+/// small heaps stay light and large ones do not commit RAM up front.
+fn initial_heap_mb(mem_max: u32) -> u32 {
+    (mem_max / 4).clamp(256, INITIAL_HEAP_CAP_MB)
+}
+
+fn heap_chosen(custom_args: &[String]) -> bool {
+    custom_args.iter().any(|arg| {
+        arg.starts_with("-Xmx")
+            || arg.starts_with("-XX:MaxHeapSize=")
+            || arg.starts_with("-XX:SoftMaxHeapSize=")
+    })
+}
 
 #[must_use]
 pub fn performance_flags(
@@ -110,7 +130,7 @@ pub fn performance_flags(
     cpu_cores: u32,
     custom_args: &[String],
 ) -> Vec<String> {
-    let mut flags = vec![format!("-Xms{}M", mem_max.min(INITIAL_HEAP_MB))];
+    let mut flags = vec![format!("-Xms{}M", initial_heap_mb(mem_max))];
 
     let collector_chosen = custom_args.iter().any(|arg| is_collector_flag(arg));
 
@@ -132,12 +152,7 @@ pub fn performance_flags(
         if java_major <= 22 {
             flags.push("-XX:+ZGenerational".to_string());
         }
-        let heap_chosen = custom_args.iter().any(|arg| {
-            arg.starts_with("-Xmx")
-                || arg.starts_with("-XX:MaxHeapSize=")
-                || arg.starts_with("-XX:SoftMaxHeapSize=")
-        });
-        if !heap_chosen {
+        if !heap_chosen(custom_args) {
             flags.push(format!("-XX:SoftMaxHeapSize={}M", mem_max / 2));
         }
     } else if use_g1 {
@@ -145,6 +160,16 @@ pub fn performance_flags(
         flags.push("-XX:+ParallelRefProcEnabled".to_string());
         flags.push("-XX:MaxGCPauseMillis=50".to_string());
         flags.push("-XX:+ExplicitGCInvokesConcurrent".to_string());
+    }
+
+    // String deduplication pays off under both collectors we may select;
+    // an explicit user choice either way is respected.
+    if (use_zgc || use_g1)
+        && !custom_args
+            .iter()
+            .any(|arg| arg.contains("UseStringDeduplication"))
+    {
+        flags.push("-XX:+UseStringDeduplication".to_string());
     }
 
     if compact_headers {
@@ -703,7 +728,8 @@ mod tests {
     use super::{
         HashMap, Library, Path, SidedDataEntry, ZGC_MIN_CORES, ZGC_MIN_HEAP_MB,
         append_profile_game_arguments, classpaths, drop_repeated_arguments, flag_supported,
-        get_library, is_collector_flag, java_arguments, minecraft_arguments, performance_flags,
+        get_library, heap_chosen, is_collector_flag, java_arguments, minecraft_arguments,
+        performance_flags,
         processor_arguments, split_custom_args, uses_legacy_launch,
     };
     use twoclient_common::Resolution;
@@ -772,8 +798,9 @@ mod tests {
     #[test]
     fn a_java_8_runtime_gets_g1() {
         let j8 = flags(8, "amd64", 4096);
-        assert_eq!(j8.first().unwrap(), "-Xms512M");
+        assert_eq!(j8.first().unwrap(), "-Xms1024M");
         assert!(j8.contains(&"-XX:+UseG1GC".to_string()));
+        assert!(j8.contains(&"-XX:+UseStringDeduplication".to_string()));
     }
 
     #[test]
@@ -809,14 +836,25 @@ mod tests {
 
     #[test]
     fn a_small_heap_gets_g1_rather_than_zgc() {
-        for mem in [2048, 4096, ZGC_MIN_HEAP_MB - 1] {
-            let flags = flags(21, "amd64", mem);
-            assert!(
-                !flags.iter().any(|f| f.contains("UseZGC")),
-                "{mem}M is not enough heap for ZGC to stay ahead of a modded client"
-            );
-            assert!(flags.contains(&"-XX:+UseG1GC".to_string()));
-        }
+        // Below the minimum heap ZGC stays off; at 2048M on an 8 GB-class
+        // machine (the low-end target) generational ZGC takes over.
+        let flags = flags(21, "amd64", ZGC_MIN_HEAP_MB - 1);
+        assert!(!flags.iter().any(|f| f.contains("UseZGC")));
+        assert!(flags.contains(&"-XX:+UseG1GC".to_string()));
+
+        let flags = performance_flags(25, "amd64", 2048, 7900, 8, &[]);
+        assert!(flags.contains(&"-XX:+UseZGC".to_string()), "{flags:?}");
+        assert!(flags.contains(&"-XX:+UseStringDeduplication".to_string()));
+        assert!(
+            !flags.contains(&"-XX:+UseG1GC".to_string()),
+            "only one collector may be selected"
+        );
+
+        let flags = performance_flags(25, "amd64", 3072, 7900, 4, &[]);
+        assert!(
+            flags.contains(&"-XX:+UseZGC".to_string()),
+            "3072M on the 4-core 8 GB target should still get ZGC: {flags:?}"
+        );
     }
 
     #[test]
@@ -834,7 +872,7 @@ mod tests {
 
     #[test]
     fn a_large_heap_without_spare_ram_gets_g1() {
-        for (mem, total) in [(8192, 16384), (8806, 17408), (12288, 32000)] {
+        for (mem, total) in [(8192, 8192), (12288, 16384), (16384, 24576)] {
             let flags = performance_flags(25, "amd64", mem, total, 16, &[]);
             assert!(
                 !flags.iter().any(|f| f.contains("UseZGC")),
@@ -856,20 +894,36 @@ mod tests {
 
     #[test]
     fn the_collector_is_selected_but_not_sized() {
-        for mem in [2048, 4096, 8192, 16384] {
+        for (mem, xms) in [
+            (2048, "-Xms512M"),
+            (4096, "-Xms1024M"),
+            (8192, "-Xms1024M"),
+            (16384, "-Xms1024M"),
+        ] {
             let flags = flags(17, "amd64", mem);
             assert_eq!(
                 flags,
                 vec![
-                    "-Xms512M".to_string(),
+                    xms.to_string(),
                     "-XX:+UseG1GC".to_string(),
                     "-XX:+ParallelRefProcEnabled".to_string(),
                     "-XX:MaxGCPauseMillis=50".to_string(),
                     "-XX:+ExplicitGCInvokesConcurrent".to_string(),
+                    "-XX:+UseStringDeduplication".to_string(),
                 ],
-                "{mem}M should get no hand-picked sizing"
+                "{mem}M should get no hand-picked region/heap sizing beyond -Xms"
             );
         }
+    }
+
+    #[test]
+    fn a_user_heap_flag_is_detected_so_ours_is_not_duplicated() {
+        assert!(heap_chosen(&custom("-Xmx4G")));
+        assert!(heap_chosen(&custom("-XX:MaxHeapSize=4G")));
+        assert!(heap_chosen(&custom("-XX:SoftMaxHeapSize=2G")));
+        assert!(!heap_chosen(&custom("-XX:+UseG1GC")));
+        assert!(!heap_chosen(&custom("-Xms2G")));
+        assert!(!heap_chosen(&[]));
     }
 
     #[test]
@@ -892,7 +946,7 @@ mod tests {
             );
             assert_eq!(
                 flags,
-                vec!["-Xms512M"],
+                vec!["-Xms1024M"],
                 "{arg} should leave only the collector-independent flags"
             );
         }
@@ -926,7 +980,7 @@ mod tests {
     #[test]
     fn unrelated_custom_arguments_leave_the_collector_alone() {
         let flags = performance_flags(21, "amd64", 4096, 65536, 16, &custom("-Dfoo=bar -Xss1M"));
-        assert!(flags.contains(&"-XX:+UseG1GC".to_string()));
+        assert!(flags.contains(&"-XX:+UseZGC".to_string()));
     }
 
     #[test]
@@ -1003,13 +1057,35 @@ mod tests {
     }
 
     #[test]
-    fn string_deduplication_is_never_added() {
-        for major in [7, 8, 17, 21, 24, 25] {
+    fn string_deduplication_follows_the_collector_we_select() {
+        // Added only alongside a collector we selected ourselves; Java 7
+        // gets no collector and no deduplication.
+        assert!(
+            !flags(7, "amd64", 4096).contains(&"-XX:+UseStringDeduplication".to_string()),
+            "java 7 should not be told to deduplicate strings"
+        );
+        for major in [8, 17, 21, 24, 25] {
             assert!(
-                !flags(major, "amd64", 4096).contains(&"-XX:+UseStringDeduplication".to_string()),
-                "java {major} should not be told to deduplicate strings"
+                flags(major, "amd64", 4096).contains(&"-XX:+UseStringDeduplication".to_string()),
+                "java {major} should deduplicate strings under its selected collector"
             );
         }
+        // An explicit user choice either way is never duplicated.
+        let off = performance_flags(
+            25,
+            "amd64",
+            4096,
+            65536,
+            16,
+            &custom("-XX:-UseStringDeduplication"),
+        );
+        assert_eq!(
+            off.iter()
+                .filter(|f| f.contains("UseStringDeduplication"))
+                .count(),
+            0,
+            "{off:?}"
+        );
     }
 
     #[test]
@@ -1017,9 +1093,10 @@ mod tests {
         assert_eq!(
             flags(25, "aarch64", 16384),
             vec![
-                "-Xms512M",
+                "-Xms1024M",
                 "-XX:+UseZGC",
                 "-XX:SoftMaxHeapSize=8192M",
+                "-XX:+UseStringDeduplication",
                 "-XX:+UseCompactObjectHeaders"
             ]
         );
@@ -1035,6 +1112,7 @@ mod tests {
                 "-XX:+ParallelRefProcEnabled",
                 "-XX:MaxGCPauseMillis=50",
                 "-XX:+ExplicitGCInvokesConcurrent",
+                "-XX:+UseStringDeduplication",
             ],
             "a start size above the maximum is refused by the JVM outright"
         );
@@ -1042,7 +1120,7 @@ mod tests {
 
     #[test]
     fn a_java_7_runtime_is_left_untouched() {
-        assert_eq!(flags(7, "amd64", 4096), vec!["-Xms512M"]);
+        assert_eq!(flags(7, "amd64", 4096), vec!["-Xms1024M"]);
     }
 
     fn install_jars(tag: &str, jars: &[&str]) -> (std::path::PathBuf, std::path::PathBuf) {

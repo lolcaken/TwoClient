@@ -663,6 +663,71 @@ impl Actions {
         });
     }
 
+    /// Assign an existing named settings profile (e.g. a seeded preset) to
+    /// a cluster without creating a new profile row.
+    pub fn assign_named_profile(&self, cluster_id: i64, name: String) {
+        let actions = self.clone();
+        spawn_global(async move {
+            let Ok(state) = launcher::state() else { return };
+            match state
+                .clusters
+                .update(
+                    cluster_id,
+                    twoclient_cluster::ClusterUpdate::default().setting_profile(name),
+                )
+                .await
+            {
+                Ok(_) => super::invalidate_profile_queries().await,
+                Err(err) => {
+                    actions
+                        .notify(t("twoclient.settings.performance.apply.failed"))
+                        .body(err.to_string())
+                        .error()
+                        .toast_only()
+                        .send();
+                }
+            }
+        });
+    }
+
+    /// Restore a seeded preset profile to its shipped defaults. Only the
+    /// six seeded names are resettable; anything else is left alone.
+    pub fn reset_named_profile(&self, name: String) {
+        let actions = self.clone();
+        spawn_global(async move {
+            let Some(preset) = twoclient_cluster::performance::PerformancePreset::ALL
+                .iter()
+                .find(|preset| preset.label() == name)
+                .copied()
+            else {
+                return;
+            };
+            let Ok(state) = launcher::state() else { return };
+            let profile = twoclient_cluster::profiles::seeded_profile(preset);
+            match twoclient_cluster::profiles::upsert_named_profile(&state.services.db, &profile)
+                .await
+            {
+                Ok(_) => {
+                    super::invalidate_profile_queries().await;
+                    actions
+                        .notify(t("twoclient.settings.performance.profiles.reset.done"))
+                        .body(name)
+                        .info()
+                        .toast_only()
+                        .send();
+                }
+                Err(err) => {
+                    actions
+                        .notify(t("twoclient.settings.performance.apply.failed"))
+                        .body(err.to_string())
+                        .error()
+                        .toast_only()
+                        .send();
+                }
+            }
+        });
+    }
+
     pub fn set_graphics_backend(&self, game_dir: PathBuf, backend: GraphicsBackend) {
         spawn_global(async move {
             let Ok(state) = launcher::state() else { return };

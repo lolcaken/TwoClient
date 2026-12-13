@@ -385,6 +385,16 @@ async fn start(
                 if let Some(heap) = resolved_perf.values.mem_max_mb {
                     profile.mem_max = Some(heap);
                 }
+                // Fill missing keys in known mod configs (never overwrites
+                // user-edited values). Best-effort, like the options apply.
+                if let Err(err) = crate::game::apply_mod_config_defaults(
+                    &game_dir,
+                    resolved_perf.preset == Some(twoclient_cluster::performance::PerformancePreset::Extreme),
+                )
+                .await
+                {
+                    tracing::warn!(cluster_id, error = %err, "could not apply mod config defaults; launching with the mods' current configs");
+                }
                 if let Ok(text) =
                     tokio::fs::read_to_string(game_dir.join("options.txt")).await
                 {

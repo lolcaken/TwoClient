@@ -92,6 +92,47 @@ conflict today.
 1.21.10 appears in the version catalog with no stable bundle in the capture;
 no optimization claim is made for it.
 
+## Mod config defaults (launch-time, absent-key merge)
+
+At launch the launcher fills *missing* keys in known config files with
+tuned defaults — existing values and unknown keys are never overwritten,
+and unparseable user files are left alone:
+
+| File | Defaults filled when absent |
+| --- | --- |
+| `sodium-options.json` | chunk-builder defer/culling/quad settings at Sodium defaults; Extreme only: `advanced.cpu_render_ahead_limit: 1` |
+| `immediatelyfast.json` | enhanced/font batching, fast text lookup, framebuffer-switch avoidance (its defaults) |
+| `entityculling.json` | `sleepDelay: 10`, `hitboxLimit: 50`, `tracingDistance: 128`, `safeMode: true` |
+
+These mirror the mods' own defaults, so behavior changes only on partial
+or hand-trimmed files (plus the Extreme render-ahead tweak). C2ME already
+scales its executor to detected cores (`"default"` expressions); ModernFix
+perf mixins default on. `chunkBuilderMode` lives in Sodium's config, not
+`options.txt`, and stays at Sodium's automatic choice — no fake switch.
+
+## Missing-candidate evaluation (2026-12-13)
+
+Candidates not in the pinned bundles were re-evaluated against the stack
+already shipped (Sodium/Sodium Extra, Lithium, FerriteCore, EntityCulling,
+ImmediatelyFast, ModernFix, C2ME, VMP, Gnetum, Ixeris, ScalableLux):
+
+| Candidate | Decision | Rationale |
+| --- | --- | --- |
+| BadOptimizations | Not added | Overlaps ModernFix/Lithium fixes; additional mixin surface on a pinned, hash-verified set with no benchmark need shown yet. |
+| MoreCulling | Not added | Overlaps Sodium face/leaf culling + EntityCulling; previously excluded for redundancy/maintainer-history reasons, unchanged here. |
+| Noisium | Not added | Worldgen overlap with Lithium + VMP + `zfastnoise`-family mods already pinned. |
+| Krypton | Not added | Networking rewrite overlaps pinned Gnetum/Ixeris-era stack; multiplayer behavior risk without target-hardware evidence. |
+| Alternate Current | Not added | Redstone-current optimization overlaps Lithium's redstone work; behavior-changing in multiplayer-relevant ways. |
+| ThreadTweak | Not added | Thread-pool sizing conflicts with C2ME's own executor scaling; duplicate knobs, no measured win. |
+| Dynamic FPS | Not added (modern) | Background throttler: improves idle/battery numbers, not foreground FPS; must never be credited as a gameplay gain. Already ships on 1.8.9. |
+
+No candidate met the bar this round: exact pinned build for every
+supported MC version (incl. 26.x), verified SHA-1/SHA-512 in a
+TwoClient-owned manifest, license/redistribution check, conflict check
+against the stack above, and one-change-at-a-time benchmarked gain on the
+target laptop. Adding any of them is a separate, benchmark-gated change —
+not a preset-time install.
+
 ## Rules for any future addition
 
 1. Pin exact mod version + archive hash in a TwoClient-owned manifest; verify

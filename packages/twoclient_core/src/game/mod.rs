@@ -43,8 +43,8 @@ pub use game_options::{
     write_graphics_backend, write_options,
 };
 pub use performance_options::{
-    FieldChange, PerformancePreview, SkippedField, UndoReport, apply_performance,
-    build_preview, undo_performance,
+    FieldChange, PerformancePreview, SkippedField, UndoReport, apply_mod_config_defaults,
+    apply_performance, build_preview, undo_performance,
 };
 pub use heal::clear_zeroed_files;
 pub use launch::{

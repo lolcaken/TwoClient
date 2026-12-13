@@ -57,12 +57,26 @@ impl PerformancePreset {
         Self::ALL.into_iter().find(|preset| preset.id() == id)
     }
 
+    /// The standalone profile a seeded named profile carries: the preset
+    /// expanded to concrete values so it stands on its own when assigned.
+    #[must_use]
+    pub fn profile(self) -> PerformanceProfile {
+        PerformanceProfile {
+            preset: Some(self),
+            values: self.values(),
+        }
+    }
+
     /// Initial benchmark candidates from the product spec. Fields left unset
     /// are not proposed changes: the game's current value is kept.
     #[must_use]
     pub fn values(self) -> PerformanceValues {
+        // VSync defaults ON in every preset (product decision): pacing is
+        // handled by VSync + the FPS cap. An explicit user `Some(false)`
+        // in a profile still wins in the resolver.
         let base = PerformanceValues {
             mem_max_mb: Some(2_048),
+            vsync: Some(true),
             ..Default::default()
         };
         match self {
@@ -74,6 +88,8 @@ impl PerformancePreset {
                 clouds: Some("off".into()),
                 graphics_mode: Some(0),
                 entity_shadows: Some(false),
+                smooth_lighting: Some(0),
+                prioritize_chunk_updates: Some(0),
                 ..base
             },
             Self::LowEnd => PerformanceValues {
@@ -83,6 +99,7 @@ impl PerformancePreset {
                 particles: Some(1),
                 clouds: Some("off".into()),
                 graphics_mode: Some(0),
+                smooth_lighting: Some(0),
                 ..base
             },
             Self::Competitive => PerformanceValues {
@@ -94,7 +111,9 @@ impl PerformancePreset {
                 clouds: Some("fast".into()),
                 graphics_mode: Some(0),
                 entity_shadows: Some(false),
-                vsync: Some(false),
+                smooth_lighting: Some(0),
+                prioritize_chunk_updates: Some(0),
+                vsync: Some(true),
                 mem_max_mb: Some(2_560),
                 ..Default::default()
             },
@@ -105,6 +124,8 @@ impl PerformancePreset {
                 particles: Some(1),
                 clouds: Some("fast".into()),
                 graphics_mode: Some(1),
+                smooth_lighting: Some(2),
+                vsync: Some(true),
                 mem_max_mb: Some(3_072),
                 ..Default::default()
             },
@@ -116,7 +137,9 @@ impl PerformancePreset {
                 clouds: Some("off".into()),
                 graphics_mode: Some(0),
                 entity_shadows: Some(false),
-                vsync: Some(false),
+                smooth_lighting: Some(0),
+                prioritize_chunk_updates: Some(0),
+                vsync: Some(true),
                 ..base
             },
             Self::Extreme => PerformanceValues {
@@ -127,7 +150,9 @@ impl PerformancePreset {
                 clouds: Some("off".into()),
                 graphics_mode: Some(0),
                 entity_shadows: Some(false),
-                vsync: Some(false),
+                smooth_lighting: Some(0),
+                prioritize_chunk_updates: Some(1),
+                vsync: Some(true),
                 biome_blend: Some(0),
                 mipmap_levels: Some(1),
                 entity_distance_scale_x100: Some(50),
@@ -146,8 +171,8 @@ pub struct PerformanceValues {
     pub render_distance: Option<u8>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub simulation_distance: Option<u8>,
-    /// `0` is the unlimited sentinel; the options adapter skips it because
-    /// uncapped spelling differs between game versions.
+    /// `0` is the unlimited sentinel; the options adapter writes the modern
+    /// unlimited spelling (260) for it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_fps: Option<u32>,
     /// Minecraft particles: 0 all, 1 decreased, 2 minimal.
@@ -173,6 +198,13 @@ pub struct PerformanceValues {
     pub entity_distance_scale_x100: Option<u16>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mem_max_mb: Option<u32>,
+    /// Smooth lighting (`ao`): 0 off, 1 on, 2 smooth. The adapter maps to
+    /// the spelling (numeric or boolean) the installed version already uses.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smooth_lighting: Option<u8>,
+    /// `prioritizeChunkUpdates`: 0 player-aware, 1 none, 2 by-near.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prioritize_chunk_updates: Option<u8>,
 }
 
 impl PerformanceValues {
@@ -199,6 +231,10 @@ impl PerformanceValues {
                 .entity_distance_scale_x100
                 .or(base.entity_distance_scale_x100),
             mem_max_mb: self.mem_max_mb.or(base.mem_max_mb),
+            smooth_lighting: self.smooth_lighting.or(base.smooth_lighting),
+            prioritize_chunk_updates: self
+                .prioritize_chunk_updates
+                .or(base.prioritize_chunk_updates),
         }
     }
 }
@@ -270,12 +306,18 @@ pub fn resolve(
     let instance_preset_values = instance.preset.map(PerformancePreset::values);
     // The global preset is the lowest layer, always present as fallback.
     let global_preset_values = global.preset.map(PerformancePreset::values);
-    let (values, sources) = fields(
+    let (mut values, mut sources) = fields(
         instance,
         global,
         &instance_preset_values,
         &global_preset_values,
     );
+    // VSync ALWAYS defaults ON when no layer specified it. An explicit
+    // `Some(false)` from any layer above already won in `fields`.
+    if values.vsync.is_none() {
+        values.vsync = Some(true);
+        sources.insert("vsync".to_string(), ValueSource::Preset);
+    }
     ResolvedPerformance {
         preset,
         values,
@@ -334,6 +376,13 @@ fn fields(
             |v: &PerformanceValues| v.entity_distance_scale_x100
         ),
         mem_max_mb: pick_field!("mem_max_mb", |v: &PerformanceValues| v.mem_max_mb),
+        smooth_lighting: pick_field!("smooth_lighting", |v: &PerformanceValues| {
+            v.smooth_lighting
+        }),
+        prioritize_chunk_updates: pick_field!(
+            "prioritize_chunk_updates",
+            |v: &PerformanceValues| v.prioritize_chunk_updates
+        ),
     };
     (values, sources)
 }
@@ -414,6 +463,18 @@ pub fn validate(values: &PerformanceValues, launch_args: &str) -> Vec<String> {
         200,
     );
     check_range("mem_max_mb", values.mem_max_mb, 512, 16_384);
+    check_range(
+        "smooth_lighting",
+        values.smooth_lighting.map(u32::from),
+        0,
+        2,
+    );
+    check_range(
+        "prioritize_chunk_updates",
+        values.prioritize_chunk_updates.map(u32::from),
+        0,
+        2,
+    );
     if let Some(clouds) = values.clouds.as_deref()
         && !matches!(clouds, "off" | "fast" | "fancy")
     {
@@ -515,16 +576,47 @@ mod tests {
 
     #[test]
     fn global_preset_fills_fields_the_instance_preset_leaves_unset() {
-        // Layering: defaults < global < instance. Potato leaves vsync unset;
-        // the global Extreme preset (vsync off) is the lowest layer, not absent.
+        // Layering: defaults < global < instance. Potato leaves
+        // mipmap_levels unset; the global Extreme preset (1) fills it.
         let global = profile(Some(PerformancePreset::Extreme), PerformanceValues::default());
         let instance = profile(Some(PerformancePreset::Potato), PerformanceValues::default());
         let resolved = resolve(Some(&global), Some(&instance));
         assert_eq!(resolved.values.render_distance, Some(4)); // instance preset wins
-        assert_eq!(resolved.values.vsync, Some(false)); // filled from global preset
+        assert_eq!(resolved.values.mipmap_levels, Some(1)); // filled from global preset
+        assert_eq!(
+            resolved.sources.get("mipmap_levels"),
+            Some(&ValueSource::Preset)
+        );
+    }
+
+    #[test]
+    fn vsync_defaults_on_when_unset_everywhere() {
+        let resolved = resolve(None, None);
+        assert_eq!(resolved.values.vsync, Some(true));
         assert_eq!(
             resolved.sources.get("vsync"),
             Some(&ValueSource::Preset)
+        );
+        // Every preset defaults it on too.
+        for preset in PerformancePreset::ALL {
+            assert_eq!(preset.values().vsync, Some(true), "{preset:?}");
+        }
+    }
+
+    #[test]
+    fn explicit_vsync_off_override_is_honored() {
+        let instance = profile(
+            Some(PerformancePreset::Extreme),
+            PerformanceValues {
+                vsync: Some(false),
+                ..Default::default()
+            },
+        );
+        let resolved = resolve(None, Some(&instance));
+        assert_eq!(resolved.values.vsync, Some(false));
+        assert_eq!(
+            resolved.sources.get("vsync"),
+            Some(&ValueSource::Instance)
         );
     }
 
@@ -555,9 +647,16 @@ mod tests {
         assert_eq!(extreme.max_fps, Some(0)); // unlimited sentinel
         assert_eq!(extreme.particles, Some(2));
         assert_eq!(extreme.biome_blend, Some(0));
-        assert_eq!(extreme.vsync, Some(false));
+        assert_eq!(extreme.vsync, Some(true));
         assert_eq!(extreme.entity_shadows, Some(false));
         assert_eq!(extreme.entity_distance_scale_x100, Some(50));
+        assert_eq!(extreme.smooth_lighting, Some(0));
+        assert_eq!(extreme.prioritize_chunk_updates, Some(1));
+        assert_eq!(PerformancePreset::Potato.values().smooth_lighting, Some(0));
+        assert_eq!(
+            PerformancePreset::Balanced.values().smooth_lighting,
+            Some(2)
+        );
     }
 
     #[test]

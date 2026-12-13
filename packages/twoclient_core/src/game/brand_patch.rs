@@ -99,6 +99,8 @@ async fn patch_entries(
 }
 
 /// Patch one jar's bytes; `None` when nothing needed changing.
+/// Test-only entry point: production patching goes through `patch_mod_jars`.
+#[cfg(test)]
 pub async fn patch_zip_bytes(data: Vec<u8>) -> Option<Vec<u8>> {
     let entries = twoclient_io::read_all_zip_entries_bytes(data).await.ok()?;
     let (patched, changed) = patch_entries(entries, 0).await;

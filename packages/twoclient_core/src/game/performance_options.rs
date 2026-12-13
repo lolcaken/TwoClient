@@ -118,7 +118,7 @@ pub fn build_preview(
     };
 
     // (field, key, proposed) for plain numeric options.
-    let numeric: [(&str, &str, Option<String>); 8] = [
+    let numeric: [(&str, &str, Option<String>); 9] = [
         (
             "render_distance",
             "renderDistance",
@@ -155,6 +155,11 @@ pub fn build_preview(
             "mipmapLevels",
             values.mipmap_levels.map(|v| v.to_string()),
         ),
+        (
+            "prioritize_chunk_updates",
+            "prioritizeChunkUpdates",
+            values.prioritize_chunk_updates.map(|v| v.to_string()),
+        ),
     ];
     for (field, key, proposed) in numeric {
         let Some(proposed) = proposed else { continue };
@@ -182,21 +187,49 @@ pub fn build_preview(
     }
 
     if let Some(fps) = values.max_fps {
-        if fps == 0 {
-            skipped.push(SkippedField {
-                key: "maxFps".to_string(),
-                reason: "unlimited FPS has no portable options.txt value; the game's own setting is kept".to_string(),
-            });
-        } else {
-            propose(
-                "maxFps",
+        // `0` is our unlimited sentinel; modern versions spell unlimited as
+        // 260 (the game clamps it on older versions that cap lower).
+        let proposed = if fps == 0 { "260".to_string() } else { fps.to_string() };
+        propose(
+            "maxFps",
+            &current,
+            proposed,
+            source("max_fps"),
+            &mut changes,
+            &mut skipped,
+            &mut edits,
+        );
+    }
+
+    if let Some(ao) = values.smooth_lighting {
+        // `ao` spelling differs by version: numeric 0/1/2 or boolean.
+        match current.get("ao").map(String::as_str) {
+            Some(cur) if matches!(cur, "0" | "1" | "2") => propose(
+                "ao",
                 &current,
-                fps.to_string(),
-                source("max_fps"),
+                ao.to_string(),
+                source("smooth_lighting"),
                 &mut changes,
                 &mut skipped,
                 &mut edits,
-            );
+            ),
+            Some(cur) if matches!(cur, "true" | "false") => propose(
+                "ao",
+                &current,
+                if ao == 0 { "false" } else { "true" }.to_string(),
+                source("smooth_lighting"),
+                &mut changes,
+                &mut skipped,
+                &mut edits,
+            ),
+            Some(cur) => skipped.push(SkippedField {
+                key: "ao".to_string(),
+                reason: format!("current value {cur:?} is not a recognized smooth-lighting spelling"),
+            }),
+            None => skipped.push(SkippedField {
+                key: "ao".to_string(),
+                reason: "option not present in this game's options.txt".to_string(),
+            }),
         }
     }
 
@@ -466,6 +499,122 @@ pub async fn undo_performance(
     undo_with_journal(game_dir).await
 }
 
+/// Fill *missing* keys in known mod config files with tuned defaults.
+/// Existing values (user-edited or mod-generated) are never overwritten,
+/// unknown keys are preserved, and a missing file is created with the
+/// defaults. Defaults mirror the mods' own shipped defaults (safe on
+/// partial files) plus, for Extreme, Sodium's render-ahead limit of 1.
+pub async fn apply_mod_config_defaults(
+    game_dir: &Path,
+    extreme: bool,
+) -> LauncherResult<()> {
+    let config_dir = game_dir.join("config");
+    let mut sodium_advanced = serde_json::json!({ "use_advanced_staging_buffers": true });
+    if extreme {
+        sodium_advanced["cpu_render_ahead_limit"] = serde_json::json!(1);
+    }
+    let files: [(&str, serde_json::Value); 3] = [
+        (
+            "sodium-options.json",
+            serde_json::json!({
+                "quality": {
+                    "hidden_fluid_culling": true,
+                    "pixel_filtering_mode": "NEAREST"
+                },
+                "performance": {
+                    "chunk_builder_threads": 0,
+                    "chunk_build_defer_mode": "ALWAYS",
+                    "animate_only_visible_textures": true,
+                    "use_entity_culling": true,
+                    "use_fog_occlusion": true,
+                    "use_block_face_culling": true,
+                    "use_no_error_g_l_context": true,
+                    "quad_splitting_mode": "SAFE"
+                },
+                "advanced": sodium_advanced,
+            }),
+        ),
+        (
+            "immediatelyfast.json",
+            serde_json::json!({
+                "enhanced_batching": true,
+                "font_atlas_resizing": true,
+                "font_atlas_size": 1024,
+                "map_atlas_generation": true,
+                "map_atlas_size": 2048,
+                "skip_text_translucency_sorting": true,
+                "fast_text_lookup": true,
+                "avoid_redundant_framebuffer_switching": true
+            }),
+        ),
+        (
+            "entityculling.json",
+            serde_json::json!({
+                "sleepDelay": 10,
+                "hitboxLimit": 50,
+                "tracingDistance": 128,
+                "safeMode": true
+            }),
+        ),
+    ];
+    for (name, defaults) in files {
+        let path = config_dir.join(name);
+        match merge_missing_json(&path, &defaults).await {
+            Ok(()) => {}
+            Err(err) => {
+                tracing::warn!(file = name, error = %err, "could not apply mod config defaults; leaving the file as-is");
+            }
+        }
+    }
+    Ok(())
+}
+
+async fn merge_missing_json(path: &Path, defaults: &serde_json::Value) -> LauncherResult<()> {
+    if !path.exists() {
+        if let Some(parent) = path.parent() {
+            twoclient_io::create_dir_all(parent).await?;
+        }
+        let body = serde_json::to_vec_pretty(defaults)?;
+        twoclient_io::write_atomic(path, body).await?;
+        return Ok(());
+    }
+    let raw = tokio::fs::read_to_string(path).await?;
+    let mut existing: serde_json::Value = match serde_json::from_str(&raw) {
+        Ok(value) => value,
+        Err(_) => return Ok(()), // Unparseable user file: hands off.
+    };
+    if merge_missing(&mut existing, defaults) {
+        let body = serde_json::to_vec_pretty(&existing)?;
+        twoclient_io::write_atomic(path, body).await?;
+    }
+    Ok(())
+}
+
+/// Recursively insert keys present in `defaults` but absent in `target`.
+/// Returns true when anything was added.
+fn merge_missing(
+    target: &mut serde_json::Value,
+    defaults: &serde_json::Value,
+) -> bool {
+    let (Some(target_obj), Some(defaults_obj)) = (target.as_object_mut(), defaults.as_object())
+    else {
+        return false;
+    };
+    let mut changed = false;
+    for (key, default_value) in defaults_obj {
+        match target_obj.get_mut(key) {
+            Some(existing) => {
+                changed |= merge_missing(existing, default_value);
+            }
+            None => {
+                target_obj.insert(key.clone(), default_value.clone());
+                changed = true;
+            }
+        }
+    }
+    changed
+}
+
 #[cfg(test)]
 mod tests {
     use std::collections::HashMap;
@@ -526,21 +675,32 @@ mod tests {
     }
 
     #[test]
-    fn preview_skips_unlimited_fps_and_unrecognized_clouds_spelling() {
+    fn preview_writes_unlimited_fps_as_260_and_skips_unrecognized_clouds() {
         let r = resolved(PerformancePreset::Extreme);
         let preview = build_preview("maxFps:120\nrenderClouds:2\n", &r, None);
-        assert!(
-            preview
-                .skipped
-                .iter()
-                .any(|s| s.key == "maxFps" && s.reason.contains("unlimited")),
-            "{preview:?}"
-        );
+        let fps = preview
+            .changes
+            .iter()
+            .find(|c| c.key == "maxFps")
+            .expect("unlimited sentinel must propose the modern spelling");
+        assert_eq!(fps.proposed, "260");
+        assert_eq!(preview.edits.get("maxFps").map(String::as_str), Some("260"));
         assert!(
             preview.skipped.iter().any(|s| s.key == "renderClouds"),
             "{preview:?}"
         );
-        assert!(!preview.edits.contains_key("maxFps"));
+    }
+
+    #[test]
+    fn preview_maps_smooth_lighting_to_the_installed_spelling() {
+        let r = resolved(PerformancePreset::Extreme);
+        let numeric = build_preview("ao:2\n", &r, None);
+        assert_eq!(numeric.edits.get("ao").map(String::as_str), Some("0"));
+        let boolean = build_preview("ao:true\n", &r, None);
+        assert_eq!(boolean.edits.get("ao").map(String::as_str), Some("false"));
+        let unknown = build_preview("ao:smooth\n", &r, None);
+        assert!(unknown.skipped.iter().any(|s| s.key == "ao"), "{unknown:?}");
+        assert!(!unknown.edits.contains_key("ao"));
     }
 
     #[test]
@@ -757,5 +917,55 @@ mod tests {
         let (text, conflicts) = undo_merge(SAMPLE, &edits, SAMPLE);
         assert_eq!(text, SAMPLE);
         assert!(conflicts.is_empty());
+    }
+
+    #[tokio::test]
+    async fn mod_config_defaults_fill_only_missing_keys() {
+        let dir = TempDir::new().await.unwrap();
+        let game_dir = dir.dir_path().to_path_buf();
+        let config = game_dir.join("config");
+        tokio::fs::create_dir_all(&config).await.unwrap();
+        // User-customized Sodium file: custom thread count + unknown key.
+        tokio::fs::write(
+            config.join("sodium-options.json"),
+            r#"{"performance":{"chunk_builder_threads":3},"mine":true}"#,
+        )
+        .await
+        .unwrap();
+
+        apply_mod_config_defaults(&game_dir, false).await.unwrap();
+
+        let merged: serde_json::Value = serde_json::from_str(
+            &tokio::fs::read_to_string(config.join("sodium-options.json"))
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(merged["performance"]["chunk_builder_threads"], 3, "user value kept");
+        assert_eq!(merged["mine"], true, "unknown key preserved");
+        assert_eq!(merged["performance"]["use_entity_culling"], true, "missing key filled");
+        assert!(
+            merged["advanced"].get("cpu_render_ahead_limit").is_none(),
+            "render-ahead tweak is Extreme-only"
+        );
+
+        // Absent files are created with defaults; ImmediatelyFast included.
+        let created: serde_json::Value = serde_json::from_str(
+            &tokio::fs::read_to_string(config.join("immediatelyfast.json"))
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(created["enhanced_batching"], true);
+
+        // Extreme adds the render-ahead limit only where absent.
+        apply_mod_config_defaults(&game_dir, true).await.unwrap();
+        let merged: serde_json::Value = serde_json::from_str(
+            &tokio::fs::read_to_string(config.join("sodium-options.json"))
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(merged["advanced"]["cpu_render_ahead_limit"], 1);
     }
 }

@@ -96,6 +96,19 @@ impl LauncherState {
 
         let clusters = ClusterManager::new(services.db.clone());
 
+        // Pre-create the ready-to-use preset profiles (idempotent; user
+        // edits are never overwritten). Best-effort: a seeding failure must
+        // never brick startup.
+        match twoclient_cluster::profiles::seed_default_profiles(&services.db).await {
+            Ok(0) => {}
+            Ok(created) => {
+                tracing::info!(created, "seeded default performance profiles");
+            }
+            Err(err) => {
+                tracing::warn!(error = %err, "could not seed default performance profiles");
+            }
+        }
+
         let state = Arc::new(Self {
             services,
             settings: parking_lot::RwLock::new(settings),

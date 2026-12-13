@@ -10,10 +10,11 @@ Protocol: `docs/BENCHMARKS.md` (runs A–D, warmup, paired runs, frame-time defi
   host must stay labeled as such; target-laptop (i5-8265U / UHD 620 / 8 GB)
   results are pending a run on that machine.
 
-One dev-host launcher smoke result exists
-(`results/launcher-devhost-thin-20261213-032459.json`: window-ready 893 ms,
-settled idle ~98 MB private / 0% CPU over 30 s, Core Ultra 5 225U host,
-thin-LTO build). It is **not** a target-laptop result and says nothing
-about gameplay FPS. Numbers are published only with the exact scenario
-(instance copy, world, camera path, settings, mods, Java) that produced
-them.
+Dev-host launcher smoke results exist
+(`results/launcher-devhost-thin-20261213-032459.json`: 893 ms / ~98 MB
+private at onboarding; `results/launcher-devhost-vsync-seed-20261213-111336.json`:
+215 ms warm window-ready, ~309 MB private with existing profile loaded,
+0–1% CPU idle; Core Ultra 5 225U host, thin-LTO builds). They are **not**
+target-laptop results and say nothing about gameplay FPS. Numbers are
+published only with the exact scenario (instance copy, world, camera path,
+settings, mods, Java) that produced them.

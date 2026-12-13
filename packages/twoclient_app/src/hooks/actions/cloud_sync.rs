@@ -100,6 +100,15 @@ impl Actions {
                     self.schedule_cloud_sync(signal, &mut due);
                 }
                 () = tokio::time::sleep_until(wake) => {
+                    // Ultra-Light while playing: defer every sync (periodic
+                    // full sync and queued per-cluster changes) until the
+                    // last game exits. Queued work stays in `due` and fires
+                    // on the next pass after exit — resumed exactly once.
+                    if launcher::state().is_ok_and(|state| !state.games.running_ids().is_empty())
+                    {
+                        tokio::time::sleep(Duration::from_secs(30)).await;
+                        continue;
+                    }
                     let now = Instant::now();
                     if now >= next_full {
                         next_full = now + FULL_SYNC_EVERY;

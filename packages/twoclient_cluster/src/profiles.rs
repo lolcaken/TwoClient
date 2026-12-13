@@ -7,7 +7,7 @@ use twoclient_db::DbPool;
 
 use crate::Cluster;
 use crate::error::{ClusterError, ClusterResult};
-use crate::performance::PerformanceProfile;
+use crate::performance::{PerformancePreset, PerformanceProfile};
 use crate::profile::{GameSettingsProfile, SettingsOsExtra};
 use twoclient_common::Resolution;
 use twoclient_common::domain::PackageUpdateMode;
@@ -94,6 +94,39 @@ pub async fn create_settings_profile(
     name: &str,
 ) -> ClusterResult<GameSettingsProfile> {
     create_profile_from_global(pool, global, name, None, None).await
+}
+
+/// The seeded profile row for a preset: standalone concrete values plus
+/// the preset heap, everything else inheriting the global baseline.
+#[must_use]
+pub fn seeded_profile(preset: PerformancePreset) -> GameSettingsProfile {
+    GameSettingsProfile {
+        name: preset.label().to_string(),
+        mem_max: preset.values().mem_max_mb,
+        performance: Some(preset.profile()),
+        ..GameSettingsProfile::default_global_profile()
+    }
+}
+
+/// Pre-create the six ready-to-use preset profiles. Idempotent: existing
+/// rows (user-created or user-edited) are never overwritten or deleted.
+/// Returns how many profiles were created.
+#[tracing::instrument(level = "debug", skip(pool))]
+pub async fn seed_default_profiles(pool: &DbPool) -> ClusterResult<usize> {
+    let existing: std::collections::HashSet<String> = list_named_profiles(pool)
+        .await?
+        .into_iter()
+        .map(|profile| profile.name)
+        .collect();
+    let mut created = 0;
+    for preset in PerformancePreset::ALL {
+        if existing.contains(preset.label()) {
+            continue;
+        }
+        upsert_named_profile(pool, &seeded_profile(preset)).await?;
+        created += 1;
+    }
+    Ok(created)
 }
 
 #[tracing::instrument(level = "debug", skip(pool))]
@@ -291,6 +324,46 @@ mod tests {
 
         assert!(clusters_pinned_to_java(&profiles, &clusters, JDK_25).is_empty());
         assert!(clusters_pinned_to_java(&profiles, &[], JDK_25).is_empty());
+    }
+
+    #[tokio::test]
+    async fn seeding_creates_six_presets_once_and_preserves_edits() {
+        let dir =
+            std::env::temp_dir().join(format!("twoclient-seed-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let pool = twoclient_db::connect(dir.join("user_data.db"))
+            .await
+            .unwrap();
+
+        assert_eq!(seed_default_profiles(&pool).await.unwrap(), 6);
+        let names: Vec<String> = list_named_profiles(&pool)
+            .await
+            .unwrap()
+            .into_iter()
+            .map(|p| p.name)
+            .collect();
+        for preset in PerformancePreset::ALL {
+            assert!(names.iter().any(|n| n == preset.label()), "{names:?}");
+        }
+
+        // User edits the Low-End profile; reseeding must not overwrite it.
+        let mut edited = seeded_profile(PerformancePreset::LowEnd);
+        edited.performance.as_mut().unwrap().values.render_distance = Some(7);
+        upsert_named_profile(&pool, &edited).await.unwrap();
+        assert_eq!(seed_default_profiles(&pool).await.unwrap(), 0);
+        let after_edit = list_named_profiles(&pool).await.unwrap();
+        let low_end = after_edit
+            .iter()
+            .find(|p| p.name == "Low-End")
+            .expect("seeded Low-End exists");
+        assert_eq!(
+            low_end.performance.as_ref().unwrap().values.render_distance,
+            Some(7)
+        );
+
+        pool.close().await;
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
