@@ -79,7 +79,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-test-
             ${{ runner.os }}-cargo-
-      - run: cargo test --workspace --locked -j 2
+      # --lib --tests skips examples: linking every example binary in
+      # parallel OOM/bus-errored the runner (ld signal 7) before any test ran.
+      - run: cargo test --workspace --locked --lib --tests -j 2
 
   build-windows:
     runs-on: windows-latest
