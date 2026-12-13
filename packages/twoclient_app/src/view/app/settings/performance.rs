@@ -476,13 +476,14 @@ fn preview_rows(
     // Non-empty but unparsable numeric fields must surface instead of
     // silently falling back to preset values in the preview/apply path.
     let (render_s, sim_s, fps_s) = &fields;
-    for bad in [
+    if let Some(bad) = [
         (!render_s.is_empty() && render_s.parse::<u8>().is_err()).then_some(render_s),
         (!sim_s.is_empty() && sim_s.parse::<u8>().is_err()).then_some(sim_s),
         (!fps_s.is_empty() && fps_s.parse::<u32>().is_err()).then_some(fps_s),
     ]
     .into_iter()
     .flatten()
+    .next()
     {
         return vec![note(tf(
             "twoclient.settings.performance.preview.invalid",
