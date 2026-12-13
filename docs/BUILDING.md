@@ -45,6 +45,38 @@ cargo build --release -p twoclient_app --locked
 # -> target/release/TwoClient.exe (unsigned)
 ```
 
+## Fast local builds (read this before timing a build)
+
+Cold release builds are slow by construction here: ~400 crates incl. Skia
+bindings, opt-level 3, and LTO. That is a one-time cost — **never wipe
+`target/`** between builds, and keep one consistent profile override set so
+fingerprints stay reusable. Incremental rebuilds then only recompile
+changed crates (usually well under a minute) plus the final link.
+
+Fast recipe (dev host class: many cores, watch disk instead):
+
+```powershell
+$env:CARGO_PROFILE_RELEASE_LTO='thin'          # fat LTO also OOMs on 16 GB
+$env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS='16'  # more parallel units, less RAM
+$env:CARGO_PROFILE_RELEASE_DEBUG='0'           # no debuginfo: faster, smaller link
+$env:CARGO_BUILD_JOBS='8'                      # raise toward core count when disk allows
+cargo build --release -p twoclient_app --locked
+```
+
+Notes:
+
+- Switching LTO/profile or debug settings invalidates *all* cached
+  artifacts under that profile — the single most expensive mistake is
+  alternating profiles on one `target/` dir.
+- `cargo check` for compile-error iteration; full `build` only for links.
+- Test builds live in `target/debug` (separate artifacts again — one more
+  reason not to flip profiles casually). `CARGO_PROFILE_DEV_DEBUG=0`
+  shrinks them a lot.
+- Optional: `sccache` (`cargo install sccache`) deduplicates rustc outputs
+  across profiles/machines; costs disk on first run.
+- CI (`build-windows`) uses the same thin override and takes ~30 min cold;
+  that is the LTO link, not a hang.
+
 ## Packaging (not yet a release path)
 
 Packager metadata lives in `packages/twoclient_app/Cargo.toml`
