@@ -31,10 +31,13 @@ Shipped so far (commits on `codex/twoclient`):
 
 Published 2026-12-13 to private repo `lolcaken/TwoClient`
 (https://github.com/lolcaken/TwoClient), branches `main` (default) and
-`codex/twoclient` synced at the publish commit. Workspace lib tests:
-1,543 passed. Dev-host launcher smoke: window-ready 893 ms, idle
-~98 MB private / 0% CPU (see `benchmarks/results/`). Target-laptop
-measurements remain unverified.
+`codex/twoclient` synced. Final whole-branch review completed (12 critical
+/ 18 risk findings; all criticals fixed in `e12902dd` + follow-ups).
+Workspace lib tests: 1,543 passed locally and in CI. CI run 49053279558
+green: clippy ✓, test ✓, build-windows ✓ (unsigned `TwoClient.exe`
+artifact), fmt report-only ✗ (inherited baseline). Dev-host launcher
+smoke: window-ready 893 ms, idle ~98 MB private / 0% CPU (see
+`benchmarks/results/`). Target-laptop measurements remain unverified.
 
 Open leads carried over: dependency resolver depth-4 traversal; settings
 sidebar system-fact rediscovery; F04/F05/F13 release gates (CI now runs
@@ -66,8 +69,8 @@ fmt/clippy/test/build; signing blocked on infra).
 - [x] Fix confirmed bugs and source-level inefficiencies, compiling/testing after significant changes.
 - [x] Commit verified milestones; record failed/blocked checks explicitly.
 - [x] Preserve dependency-aware optional performance-profile capability and existing profiles.
-- [ ] Validate all release formats/capabilities to the environment's supported extent; build actual Windows artifacts.
-- [ ] Independent final review and remaining-regression report.
+- [x] Validate all release formats/capabilities to the environment's supported extent; build actual Windows artifacts. (Unsigned exe built locally + in CI; signed installer blocked on infra — see docs/RELEASE.md)
+- [x] Independent final review and remaining-regression report.
 
 Ruling: pre-change inventory and read-only baseline work may run concurrently; no product source edits occur before inventory freeze. Cost if wrong: baseline must be rebuilt if source changes overlap compilation.
 
