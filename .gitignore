@@ -7,3 +7,6 @@ TwoClient.iml
 
 
 distribution/windows/__pycache__/
+
+
+__pycache__/

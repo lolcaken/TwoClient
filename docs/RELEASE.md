@@ -4,6 +4,11 @@
 
 - No Authenticode signing identity exists for TwoClient. CI artifacts are
   unsigned development builds.
+- A first **unsigned draft** GitHub prerelease (`twoclient-0.1.0`, draft)
+  carries a locally packaged NSIS installer + portable zip + checksums.
+  Install/uninstall smoke-tested; still unsigned dev artifacts, not a
+  production release. macOS/Linux installers are not produced (no such
+  build hosts; formats deferred).
 - No update channel exists: update checks are disabled unless both
   `TWOCLIENT_UPDATE_ENDPOINT` and `TWOCLIENT_UPDATE_PUBKEY` are set.
   Upstream OneLauncher endpoints/keys deliberately do not ship.

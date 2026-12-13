@@ -107,10 +107,11 @@ No signed installer is published yet. Options today:
    [CI](https://github.com/lolcaken/TwoClient/actions/workflows/ci.yml)
    uploads an unsigned `TwoClient.exe` on each run. Development builds only;
    Windows SmartScreen will warn.
+3. **Draft dev release** — `twoclient-0.1.0` (draft, unsigned) on GitHub
+   carries `TwoClient-Setup.exe` (NSIS installer, smoke-tested) and
+   `TwoClient-Portable.zip` with `SHA256SUMS.txt`. Windows x64 only.
 
-The planned release artifacts are `TwoClient-Setup.exe` (installer) and
-`TwoClient-Portable.zip`; neither exists yet. See
-[docs/RELEASE.md](docs/RELEASE.md).
+See [docs/RELEASE.md](docs/RELEASE.md) for what blocks signed releases.
 
 ## Building
 
