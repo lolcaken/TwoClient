@@ -1,68 +1,99 @@
 #!/usr/bin/env python3
-"""Generate the TwoClient icon set and wordmark (pixel-block '2' identity).
+"""Generate TwoClient icons from the official dove artwork.
 
-Writes packages/twoclient_app/icons/*.png, icon.ico and
-packages/twoclient_app/assets/logo.svg. Original artwork: dark rounded
-square, teal blocky digit two with a lime accent block.
+Sources (user-provided official artwork, committed under
+packages/twoclient_app/assets/official/):
+  TwoClient-Ribbon.svg        32x32 dove mark (rect-run paths)
+  TwoClient-Ribbon-Header.svg 472x96 dove + pixel wordmark lockup
+
+Outputs:
+  packages/twoclient_app/icons/{32x32,64x64,128x128,128x128@2x,512x512,icon,StoreLogo,tray}.png
+  packages/twoclient_app/icons/icon.ico
+  packages/twoclient_app/assets/official/TwoClient-Ribbon-Header.png (black bg, README)
+  packages/twoclient_app/assets/icons/icon-logo.svg  (currentColor mark)
+  packages/twoclient_app/assets/logo.svg             (currentColor lockup)
 """
 import pathlib
+import re
+import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ICONS = ROOT / "packages" / "twoclient_app" / "icons"
-LOGO = ROOT / "packages" / "twoclient_app" / "assets" / "logo.svg"
+APP = ROOT / "packages" / "twoclient_app"
+ICONS = APP / "icons"
+OFFICIAL = APP / "assets" / "official"
+SVG_NS = "{http://www.w3.org/2000/svg}"
 
-BG = (16, 19, 26, 255)
-FG = (45, 212, 191, 255)
-ACCENT = (163, 230, 53, 255)
-
-TWO = [
-    "01110",
-    "10001",
-    "00001",
-    "00010",
-    "00100",
-    "01000",
-    "11111",
-]
-
-FONT = {
-    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
-    "w": ["00000", "00000", "10001", "10001", "10001", "10101", "01010"],
-    "o": ["00000", "00000", "01110", "10001", "10001", "10001", "01110"],
-    "C": ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
-    "l": ["01100", "01100", "01100", "01100", "01100", "01100", "01110"],
-    "i": ["00100", "00100", "01110", "00100", "00100", "00100", "01110"],
-    "e": ["00000", "00000", "01110", "10001", "11111", "10000", "01110"],
-    "n": ["00000", "00000", "10001", "11001", "10101", "10001", "10001"],
-    "t": ["00100", "00100", "01110", "00100", "00100", "00101", "00010"],
-}
+RUN = re.compile(r"M([\d.]+) ([\d.]+)H([\d.]+)v1H([\d.]+)Z")
+TRANSFORM = re.compile(r"translate\(([-\d.]+)?[ ,]?([-\d.]+)?\)\s*scale\(([-\d.]+)?\)")
 
 
-def master(size: int = 512) -> Image.Image:
+def hex_rgb(value: str) -> tuple[int, ...]:
+    value = value.lstrip("#")
+    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+
+
+def parse_transform(text: str | None) -> tuple[float, float, float]:
+    if not text:
+        return 0.0, 0.0, 1.0
+    m = TRANSFORM.search(text)
+    if not m:
+        return 0.0, 0.0, 1.0
+    tx = float(m.group(1) or 0)
+    ty = float(m.group(2) or 0)
+    s = float(m.group(3) or 1)
+    return tx, ty, s
+
+
+def iter_rects(elem, tx=0.0, ty=0.0, scale=1.0, inherited_fill=None):
+    """Yield (x, y, w, h, fill) in root coords for rect-run paths and rects."""
+    t = parse_transform(elem.get("transform"))
+    if t != (0.0, 0.0, 1.0):
+        # Compose: parent transform applied after this element's own.
+        tx, ty, scale = tx + t[0] * scale, ty + t[1] * scale, scale * t[2]
+    fill = elem.get("fill") or inherited_fill
+    if elem.tag == SVG_NS + "path" and fill:
+        for m in RUN.finditer(elem.get("d", "")):
+            x1, y, x2 = float(m.group(1)), float(m.group(2)), float(m.group(3))
+            x0, x1 = min(x1, x2), max(x1, x2)
+            yield (tx + scale * x0, ty + scale * y, scale * (x1 - x0), scale, fill)
+    if elem.tag == SVG_NS + "rect" and fill:
+        yield (
+            tx + scale * float(elem.get("x", 0)),
+            ty + scale * float(elem.get("y", 0)),
+            scale * float(elem.get("width", 0)),
+            scale * float(elem.get("height", 0)),
+            fill,
+        )
+    for child in elem:
+        yield from iter_rects(child, tx, ty, scale, fill)
+
+
+def rasterize(svg_path: pathlib.Path, width: int, bg=None) -> Image.Image:
+    tree = ET.parse(svg_path)
+    root = tree.getroot()
+    vb = [float(v) for v in root.get("viewBox").split()]
+    vb_w, vb_h = vb[2], vb[3]
+    k = width / vb_w
+    height = round(vb_h * k)
+    img = Image.new("RGBA", (width, height), bg or (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    default_fill = root.get("fill")
+    for x, y, w, h, fill in iter_rects(root):
+        color = hex_rgb(fill if fill != "none" else default_fill or "#000000")
+        draw.rectangle([x * k, y * k, (x + w) * k - 1, (y + h) * k - 1], fill=color)
+    return img
+
+
+def master_icon() -> Image.Image:
+    """512px app icon: dove on black rounded square (official presentation)."""
+    size = 512
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    radius = int(size * 0.22)
-    draw.rounded_rectangle([0, 0, size - 1, size - 1], radius=radius, fill=BG)
-    cell = size // 11
-    grid_w = cell * 5
-    grid_h = cell * 7
-    x0 = (size - grid_w) // 2
-    y0 = (size - grid_h) // 2
-    for row, line in enumerate(TWO):
-        for col, bit in enumerate(line):
-            if bit != "1":
-                continue
-            x = x0 + col * cell
-            y = y0 + row * cell
-            # Lime accent is the final block of the digit's foot bar.
-            fill = ACCENT if (row, col) == (6, 4) else FG
-            draw.rounded_rectangle(
-                [x + 3, y + 3, x + cell - 4, y + cell - 4],
-                radius=max(2, cell // 4),
-                fill=fill,
-            )
+    draw.rounded_rectangle([0, 0, size - 1, size - 1], radius=int(size * 0.22), fill=(0, 0, 0, 255))
+    dove = rasterize(OFFICIAL / "TwoClient-Ribbon.svg", 448)
+    img.alpha_composite(dove, ((size - dove.width) // 2, (size - dove.height) // 2))
     return img
 
 
@@ -78,8 +109,7 @@ def save_sizes(base: Image.Image) -> None:
         "tray.png": 64,
     }
     for name, px in targets.items():
-        img = base.resize((px, px), Image.NEAREST)
-        img.save(ICONS / name)
+        base.resize((px, px), Image.NEAREST).save(ICONS / name)
     base.save(
         ICONS / "icon.ico",
         format="ICO",
@@ -87,58 +117,28 @@ def save_sizes(base: Image.Image) -> None:
     )
 
 
-def icon_logo() -> None:
-    """Monochrome pixel-2 mark used for IconLogo in navbars/dialogs."""
-    path = ROOT / "packages" / "twoclient_app" / "assets" / "icons" / "icon-logo.svg"
-    cw, ch = 24 / 5, 24 / 7
-    rects = []
-    for row, line in enumerate(TWO):
-        for col, bit in enumerate(line):
-            if bit == "1":
-                rects.append(
-                    f'<rect x="{col * cw:.2f}" y="{row * ch:.2f}" '
-                    f'width="{cw - 0.7:.2f}" height="{ch - 0.7:.2f}" rx="0.8"/>'
-                )
-    svg = (
-        '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" '
-        'xmlns="http://www.w3.org/2000/svg">' + "".join(rects) + "</svg>\n"
-    )
-    path.write_text(svg, encoding="utf-8")
+def header_png() -> None:
+    img = rasterize(OFFICIAL / "TwoClient-Ribbon-Header.svg", 1416, bg=(0, 0, 0, 255))
+    img.save(OFFICIAL / "TwoClient-Ribbon-Header.png")
 
 
-def wordmark() -> None:
-    text = "TwoClient"
-    cell = 5
-    gap = 5
-    char_w = 5 * cell
-    width = len(text) * (char_w + gap) - gap
-    height = 7 * cell
-    rects = []
-    for ci, ch in enumerate(text):
-        glyph = FONT[ch]
-        ox = ci * (char_w + gap)
-        for row, line in enumerate(glyph):
-            for col, bit in enumerate(line):
-                if bit == "1":
-                    rects.append(
-                        f'<rect x="{ox + col * cell}" y="{row * cell}" '
-                        f'width="{cell}" height="{cell}" rx="1"/>'
-                    )
-    svg = (
-        f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
-        f'fill="currentColor" xmlns="http://www.w3.org/2000/svg">'
-        + "".join(rects)
-        + "</svg>\n"
-    )
-    LOGO.write_text(svg, encoding="utf-8")
+def recolor(source: pathlib.Path, dest: pathlib.Path) -> None:
+    text = source.read_text(encoding="utf-8")
+    text = re.sub(r'fill="#[0-9a-fA-F]{3,8}"', 'fill="currentColor"', text)
+    dest.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
     ICONS.mkdir(parents=True, exist_ok=True)
-    save_sizes(master())
-    wordmark()
-    icon_logo()
-    print("icons and wordmark written")
+    save_sizes(master_icon())
+    header_png()
+    recolor(OFFICIAL / "TwoClient-Ribbon.svg", APP / "assets" / "icons" / "icon-logo.svg")
+    recolor(
+        OFFICIAL / "TwoClient-Ribbon.svg",
+        APP / "assets" / "icons" / "pixel" / "icon-logo.svg",
+    )
+    recolor(OFFICIAL / "TwoClient-Ribbon-Header.svg", APP / "assets" / "logo.svg")
+    print("official logo assets written")
 
 
 if __name__ == "__main__":

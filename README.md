@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="packages/twoclient_app/icons/icon.png" alt="TwoClient icon" width="128" />
+<img src="packages/twoclient_app/assets/official/TwoClient-Ribbon-Header.png" alt="TwoClient logo" width="720" />
 
 # TwoClient
 
