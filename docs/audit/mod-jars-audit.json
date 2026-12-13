@@ -1,0 +1,6483 @@
+[
+ {
+  "file": "animatica-0.6.1+1.21.8.jar",
+  "bytes": 41236,
+  "sha256": "31cfb7a2ef22b5c77b17777776b5300e6da3f89d69f3d20dca9865d20039afec",
+  "sha1": "740da9f3a5f8e579eb9210dafdfd957f24c8c7a0",
+  "expected_sha1": "5a706de1720183f97338e9fbdd24d3f433ac1f36",
+  "fabric": {
+   "id": "animatica",
+   "version": "0.6.1+1.21.8",
+   "name": "Animatica Refabricated",
+   "description": "Allow for animating more game textures using the MCPatcher/OptiFine animation format",
+   "license": "LGPLv3",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.11.3",
+    "fabric": "*",
+    "minecraft": ">=1.21.8",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "FoundationGames, coredex-source"
+   ]
+  },
+  "entries": 51,
+  "classes": 20,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3
+  }
+ },
+ {
+  "file": "appleskin-fabric-mc1.21.11-3.0.8.jar",
+  "bytes": 180107,
+  "sha256": "04fe837be8f10bb5e6b999238594466c59bdb641a54512f19f1e67241d882ae3",
+  "sha1": "441fdbf4e9c34fb61517ceb8e15618950dc4d314",
+  "expected_sha1": "441fdbf4e9c34fb61517ceb8e15618950dc4d314",
+  "fabric": {
+   "id": "appleskin",
+   "version": "3.0.8+mc1.21.11",
+   "name": "AppleSkin",
+   "description": "Adds various food-related HUD improvements",
+   "license": "Unlicense",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.15.10",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu",
+    "rei_client"
+   ],
+   "mixins": 2,
+   "authors": [
+    "squeek502"
+   ]
+  },
+  "entries": 155,
+  "classes": 98,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "minecraft.curseforge.com": 1
+  }
+ },
+ {
+  "file": "architectury-19.0.1-fabric.jar",
+  "bytes": 415115,
+  "sha256": "133b53d56b50db171ee140e295da4afec08a9d9755c164b79121d66404701787",
+  "sha1": "577994526e4acba339365395b3fe89f387025716",
+  "expected_sha1": "2d40563f7e36f7a03f094031aeaacb175117928e",
+  "fabric": {
+   "id": "architectury",
+   "version": "19.0.1",
+   "name": "Architectury",
+   "description": "A intermediary api aimed to ease developing multiplatform mods.",
+   "license": "LGPL-3",
+   "environment": "*",
+   "depends": {
+    "minecraft": "~1.21.11",
+    "fabricloader": ">=0.15.4",
+    "fabric-api": ">=0.127.0"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu",
+    "server"
+   ],
+   "mixins": 2,
+   "authors": [
+    "shedaniel"
+   ]
+  },
+  "entries": 494,
+  "classes": 396,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "architectury.github.io": 1
+  }
+ },
+ {
+  "file": "asynclogger-2.2.3+1.21.11-fabric.jar",
+  "bytes": 596178,
+  "sha256": "e8bf7775b934b6a55239b11dff2dde8807675ae913f8292fe4117104eea5890a",
+  "sha1": "1514721244703f0c0b8710a999e79b5599596bee",
+  "expected_sha1": "1514721244703f0c0b8710a999e79b5599596bee",
+  "fabric": {
+   "id": "asynclogger",
+   "version": "2.2.3+1.21.11-fabric",
+   "name": "Async Logger",
+   "description": "Asynchronous logging and efficient filtering - performance improvements and utility for keeping your logs clean",
+   "license": "LGPL-3.0-only",
+   "depends": {
+    "minecraft": ">=1.21.8 <=1.21.11",
+    "fabricloader": ">=0.16.0"
+   },
+   "entrypoints": [
+    "main",
+    "preLaunch"
+   ],
+   "authors": [
+    "decce"
+   ]
+  },
+  "entries": 427,
+  "classes": 374,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {
+   "defineClass": 2
+  },
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "autotext-0.1.2+1.21.11.jar",
+  "bytes": 164685,
+  "sha256": "805d23c3ef2888a7cb1f2c218b618c94289e2e5799919da0a9e8f65bcb201be2",
+  "sha1": "72e0863f574446539396660c9b6d06ee5534ec34",
+  "expected_sha1": "8d9aed2441d46487789daaad6e0a66b96613a89a",
+  "fabric": {
+   "id": "autotext",
+   "version": "0.1.2",
+   "name": "Auto Text",
+   "description": "Send a saved chat message or command with one key press.",
+   "license": "AGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "1.21.11",
+    "oneconfigv1": ">=1.11.2",
+    "fabric-language-kotlin": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "authors": [
+    "Polyfrost",
+    "anolithme"
+   ]
+  },
+  "entries": 65,
+  "classes": 49,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 1,
+   "polyfrost": 936
+  },
+  "suspicious": {},
+  "domains": {}
+ },
+ {
+  "file": "behindyouv3-3.5.3+1.21.11.jar",
+  "bytes": 54775,
+  "sha256": "2301b19d6997c1d3b50a803120e99f61036b227a7626d1e0215ee4c851024439",
+  "sha1": "95938cba1f7585acad2fe2445b1c5e32bbacf21f",
+  "expected_sha1": "b247840da7ae73363636ab70857b27ae65ed3e92",
+  "fabric": {
+   "id": "behindyouv3",
+   "version": "3.5.3",
+   "name": "BehindYouV3",
+   "description": "Look behind you with ease!",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.8.0",
+    "fabric-language-kotlin": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost",
+    "isXander"
+   ]
+  },
+  "entries": 37,
+  "classes": 21,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 4,
+   "polyfrost": 208
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 3
+  }
+ },
+ {
+  "file": "better-selection-1.8.jar",
+  "bytes": 7281,
+  "sha256": "f12a8bb391b4371aec4bcac530bf77cb7fc2bb5ab3c849f9d95becc581d71a9b",
+  "sha1": "fce775a637d24309db0582a98e16b34a63fd0a90",
+  "expected_sha1": "9091b7d30c36cc897d0eacf28c404344b32933e1",
+  "fabric": {
+   "id": "better-selection",
+   "version": "1.8",
+   "name": "Better Text Selection",
+   "description": "Makes text more pleasant to select.",
+   "license": "Unlicense",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.11"
+   },
+   "entrypoints": [],
+   "mixins": 1,
+   "authors": [
+    "MDLC01"
+   ]
+  },
+  "entries": 14,
+  "classes": 2,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "bettergamma-2.3.3+1.21.11.jar",
+  "bytes": 109676,
+  "sha256": "ffe4778dce45f09be981aeea06bce4293d37bc4b9ed68bbfe3eea2697f91066f",
+  "sha1": "5e7a09c8acdc88c2fef840f4ab845a2de55edc10",
+  "expected_sha1": "5e7a09c8acdc88c2fef840f4ab845a2de55edc10",
+  "fabric": {
+   "id": "bettergamma",
+   "version": "2.3.3",
+   "name": "BetterGamma",
+   "description": "Fullbright that leaves your video settings alone.",
+   "license": "AGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.20.1",
+    "java": ">=21",
+    "fabric-language-kotlin": "*",
+    "oneconfigv1": ">=1.11.2"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Deftu"
+   ]
+  },
+  "entries": 38,
+  "classes": 22,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 65
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "deftu.dev": 1
+  }
+ },
+ {
+  "file": "bettermounthud-1.2.6.jar",
+  "bytes": 17372,
+  "sha256": "94ddeda4dda3debe7ca64c38940788f684640a0b2b75b786ac7bafb9def34315",
+  "sha1": "bbcd5a6d9b2cdf58120300ca0e807ea147d78b5a",
+  "expected_sha1": "e32f65110c66a0862617dd137531d20a0697f9a9",
+  "fabric": {
+   "id": "bettermounthud",
+   "version": "1.2.6",
+   "name": "Better Mount HUD",
+   "description": "Improves the ingame HUD while riding a mount",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "java": ">=21",
+    "fabricloader": ">=0.11.3"
+   },
+   "mixins": 1,
+   "authors": [
+    "Lortseam"
+   ]
+  },
+  "entries": 14,
+  "classes": 1,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "betternarratorerror-1.1.0-dev.jar",
+  "bytes": 11304,
+  "sha256": "c5028ef782474eab098ff129151ea0493c13aaea6805aa26d27d25a11ae8148b",
+  "sha1": "1022ab08136b0430593034290db6202998b420b2",
+  "expected_sha1": "1022ab08136b0430593034290db6202998b420b2",
+  "fabric": {
+   "id": "betternarratorerror",
+   "version": "1.1.0",
+   "name": "Better Narrator Error",
+   "description": "Stop the Narrator from printing huge errors without disabling it",
+   "license": "LGPL-3",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": ">=1.20.1",
+    "java": ">=17"
+   },
+   "mixins": 1,
+   "authors": [
+    "Awakened Redstone"
+   ]
+  },
+  "entries": 17,
+  "classes": 4,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "betternightvision-1.0.4+1.21.1-fabric.jar",
+  "bytes": 107038,
+  "sha256": "d38b632d9a41b3150060d30cb5e5d0b1bbc68ac21bbed72bdc4fd4db89b76b25",
+  "sha1": "931d860dba33e3a6a657bd68e77a74dd5dcdd107",
+  "expected_sha1": "729dd1a7b7c663a4dcee00346c9f1980230dd954",
+  "fabric": {
+   "id": "betternightvision",
+   "version": "1.0.4",
+   "name": "Better Night Vision",
+   "description": "Customize the night vision effect",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": ">=1.21",
+    "java": ">=17",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 22,
+  "classes": 4,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.0.8.jar",
+   "META-INF/jars/mixinsquared-fabric-0.2.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "betterscreens-4.0.5+1.21.11-fabric.jar",
+  "bytes": 84553,
+  "sha256": "b5cb0be47f0a7f2480c6fda45c0c7a09da57bdd64ba6b3034b9311ce8efdc3fe",
+  "sha1": "200c1fac2c9940edd6a4d6aa93f0ef7a2c326ca9",
+  "expected_sha1": "26bfd82882911031955e02a6bc689a49e11b677a",
+  "fabric": {
+   "id": "betterscreens",
+   "version": "4.0.5",
+   "name": "Better Screens",
+   "description": "Improvements to some screen mechanics!",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu",
+    "oneconfig:toggle"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers",
+    "Moulberry",
+    "nea89o",
+    "Noamm"
+   ]
+  },
+  "entries": 69,
+  "classes": 52,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 1
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "servermappings.lunarclientcdn.com": 1,
+   "ko-fi.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "betterstats-5.1.0+fabric-1.21.11.jar",
+  "bytes": 269090,
+  "sha256": "a5ea5a50f24d40b6188d6410cc768e35a197dc772ed42e39ec45791a6e4ab903",
+  "sha1": "f575147aaf0900eb253e59ef47da85e9d765cf8e",
+  "expected_sha1": "fd86b5ee833a53ecdbdef19783761b552d29616c",
+  "fabric": {
+   "id": "betterstats",
+   "version": "5.1.0+fabric-1.21.11",
+   "name": "Better Statistics Screen",
+   "description": "A Minecraft mod that improves the statistics screen and makes it more useful.",
+   "license": "All rights reserved",
+   "environment": "*",
+   "depends": {
+    "java": ">=21",
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.18.2",
+    "fabric-api": ">=0.139.5",
+    "tcdcommons": ">=5.1.0"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "server"
+   ],
+   "mixins": 1,
+   "authors": [
+    "TheCSDev"
+   ]
+  },
+  "entries": 177,
+  "classes": 85,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 16,
+   "avatars.githubusercontent.com": 14,
+   "thecsdev.com": 12,
+   "minecraft.wiki": 3,
+   "api.thecsdev.com": 1,
+   "modrinth.com": 1,
+   "curseforge.com": 1
+  }
+ },
+ {
+  "file": "blackbarconcealer-1.0.7.jar",
+  "bytes": 13411,
+  "sha256": "25f83b222c09261727408bbd7a684c1175337144e8d745722798e744252748ca",
+  "sha1": "98b05712218575343687e6d969a383fd56aa9891",
+  "expected_sha1": "043863174cf39abf484c7db1ba4eff21b13d9268",
+  "fabric": {
+   "id": "blackbarconcealer",
+   "version": "1.0.7",
+   "name": "Black Bar Concealer",
+   "description": "Conceals black bars of alex skins used on the steve model.",
+   "license": "CC0-1.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.3",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Gerrygames"
+   ]
+  },
+  "entries": 21,
+  "classes": 5,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 1
+  }
+ },
+ {
+  "file": "blockhighlight-2.96+1.21.11.jar",
+  "bytes": 230037,
+  "sha256": "1c3eff9e55c410d0109ca11b75e58f66c1c7afd7c3e5181cbadfd0fddc783f8c",
+  "sha1": "26bc6b793541b9ec049e267aca1b3b89ce85eca2",
+  "expected_sha1": "0741e7ac5d84008765af4ee637981ea6b7b00d84",
+  "fabric": {
+   "id": "custom-block-highlight",
+   "version": "2.96+1.21.11",
+   "name": "Custom Block Highlight",
+   "description": "Revitalize the block outline.",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "java": ">=21",
+    "fabric-api": ">=0.141.6",
+    "minecraft": "1.21.11",
+    "yet_another_config_lib_v3": ">=3.8.2"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu",
+    "oneconfig:config"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Tektonikal"
+   ]
+  },
+  "entries": 95,
+  "classes": 65,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 76
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "blur-fabric-6.3.1+1.21.11.jar",
+  "bytes": 194597,
+  "sha256": "63194a4e88482bcac64cb4f7efdc803d4273f587ed7601128c05dfffa9b0f5a9",
+  "sha1": "9de077f4057514163fddc4e13c59a6c03c4e830e",
+  "expected_sha1": "55bafaf624b053fadbb1910fb7be0ad8b2c62c67",
+  "fabric": {
+   "id": "blur",
+   "version": "6.3.1",
+   "name": "Blur+",
+   "description": "Various enhancements for the blur effect behind Minecraft GUIs",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "minecraft": ">=1.21.11",
+    "midnightlib": ">=1.9.3"
+   },
+   "entrypoints": [
+    "client",
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Motschen",
+    "amiralimollaei",
+    "tterrag1098",
+    "Pyrofab"
+   ]
+  },
+  "entries": 65,
+  "classes": 32,
+  "nested_jars": [
+   "META-INF/jars/midnightlib-1.9.3+1.21.11-fabric.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "bobby-5.2.11.1+mc1.21.11.jar",
+  "bytes": 865535,
+  "sha256": "bef3cecbf554ab5ca68d2c00c7bb4d9a005729df0aea34f284229f0792683eb3",
+  "sha1": "5d754a94910b5f4928c3ac4ce05f153eb9377d46",
+  "expected_sha1": "cce5a11090510e4d81e9954e5e53d1e05cc4540c",
+  "fabric": {
+   "id": "bobby",
+   "version": "5.2.11.1+mc1.21.11",
+   "name": "Bobby",
+   "description": "Allows for render distances greater than the server's view-distance setting.",
+   "license": "LGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.9"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu",
+    "sodium:config_api_user"
+   ],
+   "mixins": 2,
+   "authors": [
+    "johni0702"
+   ]
+  },
+  "entries": 96,
+  "classes": 58,
+  "nested_jars": [
+   "META-INF/jars/config-1.4.2.jar",
+   "META-INF/jars/configurate-core-4.1.2.jar",
+   "META-INF/jars/configurate-hocon-4.1.2.jar",
+   "META-INF/jars/fabric-api-base-1.0.5+4ebb5c0853.jar",
+   "META-INF/jars/fabric-command-api-v2-2.4.6+4ebb5c0853.jar",
+   "META-INF/jars/geantyref-1.3.13.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "c2me-fabric-mc1.21.11-0.4.0-alpha.0.28.jar",
+  "bytes": 3759937,
+  "sha256": "2821e8228342bb2c7577283cb1614bc0332820546f3e4b15be5abf7668f41fd6",
+  "sha1": "8d10e43037528ba9640003d159e30c19319ef8f0",
+  "expected_sha1": "5af7f84ab3a5024907b353585b4009737d9858e5",
+  "fabric": {
+   "id": "c2me",
+   "version": "0.4.0-alpha.0.28+1.21.11",
+   "name": "Concurrent Chunk Management Engine",
+   "description": "A Fabric mod designed to improve the chunk performance of Minecraft.",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.18.3",
+    "java": ">=21",
+    "minecraft": "=1.21.11",
+    "c2me-base": "*"
+   },
+   "entrypoints": [
+    "main",
+    "preLaunch"
+   ],
+   "authors": [
+    "RelativityMC",
+    "ishland"
+   ]
+  },
+  "entries": 41,
+  "classes": 2,
+  "nested_jars": [
+   "META-INF/jars/asyncutil-0.1.0.jar",
+   "META-INF/jars/c2me-fabric-base-mc1.21.11-0.4.0-alpha.0.28-all.jar",
+   "META-INF/jars/c2me-fabric-client-uncapvd-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-fixes-chunkio-threading-issues-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-fixes-general-threading-issues-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-fixes-worldgen-threading-issues-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-fixes-worldgen-vanilla-bugs-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-notickvd-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-opts-allocs-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-opts-chunkio-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-opts-dfc-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-opts-math-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-opts-natives-math-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-opts-scheduling-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-opts-worldgen-general-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-opts-worldgen-vanilla-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-rewrites-chunk-serializer-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-rewrites-chunk-system-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-rewrites-chunkio-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-server-utils-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/c2me-fabric-threading-lighting-mc1.21.11-0.4.0-alpha.0.28.jar",
+   "META-INF/jars/caffeine-3.2.1.jar",
+   "META-INF/jars/core-3.6.5.jar",
+   "META-INF/jars/exp4j-0.4.8.jar",
+   "META-INF/jars/jctools-core-4.0.5.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.7-beta.1.jar",
+   "META-INF/jars/reactive-streams-1.0.4.jar",
+   "META-INF/jars/rxjava-3.1.12.jar",
+   "META-INF/jars/toml-3.6.5.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "discord.gg": 1,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "ChatBlock-1.5.0-1.21.11_fabric.jar",
+  "bytes": 53987,
+  "sha256": "b94fa2ef25ce976e274e5e6217348cc7567b819ac6ac0ee4b5bd28d6901d2ba4",
+  "sha1": "88685034c8781f2ba1cac36dc5b43acf153010d0",
+  "expected_sha1": "a46c283b9b20a5ff10508d8daeb102384fb82800",
+  "fabric": {
+   "id": "chatblock",
+   "version": "1.5.0",
+   "name": "Chat Block",
+   "description": "Multiversion mod that adds a filter list to block/hide sending and receiving custom spam chat messages",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "java": ">=21",
+    "minecraft": ">=1.21.11",
+    "fabricloader": ">=0.19.3",
+    "fabric-api": ">=0.141.5+1.21.11",
+    "fabric-language-kotlin": ">=1.13.13+kotlin.2.4.10",
+    "oneconfig": ">=1.0.1"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Tomeko"
+   ]
+  },
+  "entries": 36,
+  "classes": 14,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 42
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "github.com": 2,
+   "discord.com": 1
+  }
+ },
+ {
+  "file": "chatting-3.2.8+1.21.11.jar",
+  "bytes": 226448,
+  "sha256": "4c4e033dec44a53637e5c3b77b67498a85b8f0d5277104aebacc55ba85f7cc5f",
+  "sha1": "09815a7372ed4023250eed7ee2fd41b3c8dec356",
+  "expected_sha1": "f60cc95757104ff5b33802d1e632799b30b54053",
+  "fabric": {
+   "id": "chatting",
+   "version": "3.2.8",
+   "name": "Chatting",
+   "description": "Bringing a fresh look to the Minecraft chat, with various improvements and features.",
+   "license": "LGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.10.2",
+    "fabric-language-kotlin": ">=1.14.1+kotlin.2.4.20"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 104,
+  "classes": 77,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 909
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "polyfrost.org": 1
+  }
+ },
+ {
+  "file": "chattweaks-1.2.5+1.21.11.jar",
+  "bytes": 85899,
+  "sha256": "701868014a5eb9b0760a16217bcb10deaf9b04eaa30bc6237a34ec0c7e278993",
+  "sha1": "5d4946c1a66635006c1e440c2a23ad57fb2bfa4c",
+  "expected_sha1": "ab1c0a0eaef1fe4f22ac0f937b51ac379a4aef7b",
+  "fabric": {
+   "id": "chattweaks",
+   "version": "1.2.5",
+   "name": "ChatTweaks",
+   "license": "CC-BY-NC-SA-4.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.8.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 50,
+  "classes": 32,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 240,
+   "Polyfrost": 1
+  },
+  "suspicious": {},
+  "domains": {
+   "i.imgur.com": 1,
+   "imgur.com": 1
+  }
+ },
+ {
+  "file": "cloth-config-21.11.153-fabric.jar",
+  "bytes": 1112620,
+  "sha256": "85a319ccf79ad1ddd62cb4d229a4e18daf3b4118a458205a17dd73f76ddb9b9b",
+  "sha1": "a75322f760ee4f67a6c8ed3f914f67534b32c292",
+  "expected_sha1": "4c224606a963bce223db5b27edb4959ecf40d4ee",
+  "fabric": {
+   "id": "cloth-config",
+   "version": "21.11.153",
+   "name": "Cloth Config v20",
+   "description": "An API for config screens.",
+   "license": "GNU LGPLv3",
+   "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": ">=1.21.9-"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "authors": [
+    "shedaniel"
+   ]
+  },
+  "entries": 742,
+  "classes": 625,
+  "nested_jars": [
+   "META-INF/jars/basic-math-0.6.1.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "maven.apache.org": 6,
+   "oss.sonatype.org": 5,
+   "github.com": 4,
+   "bitbucket.org": 4,
+   "www.w3.org": 2,
+   "moandjiezana.com": 1,
+   "www.opensource.org": 1,
+   "travis-ci.org": 1,
+   "www.snakeyaml.org": 1,
+   "www.apache.org": 1,
+   "minecraft.curseforge.com": 1,
+   "yaml.org": 1
+  }
+ },
+ {
+  "file": "collective-1.21.11-8.32.jar",
+  "bytes": 1038847,
+  "sha256": "a8ee557c2280eab30ff143db50ca77641d6ca2aa399ac4465f4a7f504c851374",
+  "sha1": "d6026fb2b9248dcc5a329d4c58fb243a33734c79",
+  "expected_sha1": "d8fcd71c03ae68b8f5b057e689f5e23fe30b6f21",
+  "fabric": {
+   "id": "collective",
+   "version": "8.32",
+   "name": "Collective",
+   "description": "Collective is a shared library with common code for all of Serilum's mods.",
+   "license": "All Rights Reserved",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": ">=1.21",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Rick South"
+   ]
+  },
+  "entries": 746,
+  "classes": 590,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "translations.serilum.com": 27,
+   "github.com": 7,
+   "serilum.com": 6,
+   "update.serilum.com": 3,
+   "curseforge.com": 1
+  }
+ },
+ {
+  "file": "colorsaturation-1.3.5+1.21.11.jar",
+  "bytes": 37804,
+  "sha256": "49b18b4d2e815da28626d24f2b8e1de62804661ee1c80c50040dbba092735dac",
+  "sha1": "8b02e9c2223f7fa2116044d4fcf41135d1d21144",
+  "expected_sha1": "7d58fc5e7922a3ec99d8608018c4ab1732c7151d",
+  "fabric": {
+   "id": "colorsaturation",
+   "version": "1.3.5",
+   "name": "ColorSaturation",
+   "description": "A mod which changes Minecraft's color saturation.",
+   "license": "GPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.9.1",
+    "fabric-language-kotlin": ">=1.13.8+kotlin.2.3.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 35,
+  "classes": 12,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 46
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "confirmdisconnect-1.1.7+1.21.10-fabric.jar",
+  "bytes": 132861,
+  "sha256": "96cfc3a089aa693a4b9c2343671783555548941505daeb7e7573208244fe3290",
+  "sha1": "02a67d0b3aadf2b04baa84d7fdf22fa7a978ea6a",
+  "expected_sha1": "ab80166b9b721c7a156fd6d8514feaffdcd602d0",
+  "fabric": {
+   "id": "confirmdisconnect",
+   "version": "1.1.7",
+   "name": "Confirm Disconnect",
+   "description": "Adds a confirmation dialogue before exiting your world/server!",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.7",
+    "minecraft": ">=1.21.10 <=1.21.11",
+    "java": ">=17",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 24,
+  "classes": 7,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1,
+   "curseforge.com": 1
+  }
+ },
+ {
+  "file": "continuity-3.0.1-beta.1+1.21.11.jar",
+  "bytes": 975171,
+  "sha256": "155cb819694875ee729f367f510ab99bebe13d5213e9ba0e02c07886b212581a",
+  "sha1": "f04935da7cafac5386ccbbfeed524a2cb92f0b1e",
+  "expected_sha1": "51d34c3f2035db0c7fca321b2d94f01b5167707c",
+  "fabric": {
+   "id": "continuity",
+   "version": "3.0.1-beta.1+1.21.11",
+   "name": "Continuity",
+   "description": "Continuity is a Minecraft mod that allows resource packs that use the OptiFine connected textures format, OptiFine emissive textures format (only for blocks and item models), or OptiFine custom block layers format to work without OptiFine.",
+   "license": "LGPL-3.0-only",
+   "environment": "client",
+   "depends": {
+    "minecraft": ">=1.21.11",
+    "fabric-api": ">=0.140.0"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu",
+    "sodium:config_api_user"
+   ],
+   "mixins": 1,
+   "authors": [
+    "PepperCode1"
+   ]
+  },
+  "entries": 2059,
+  "classes": 161,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "Controlling-fabric-1.21.11-29.0.1.jar",
+  "bytes": 70027,
+  "sha256": "4cd0ddd651a4b208cf3fdadb4b560a35ccbdadb80c689c5bc4f28dcf07fa3dfb",
+  "sha1": "5083ff9775f9eb6795541ee4c5008083e851e9b4",
+  "expected_sha1": "afbbbb9248d9afe6224886c62ee1b35732f056f3",
+  "fabric": {
+   "id": "controlling",
+   "version": "29.0.1",
+   "name": "Controlling",
+   "description": "Adds the ability to search for keybinds using their name in the KeyBinding menu, this allows players to easily find a key binding in the menu.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.2",
+    "java": ">=21",
+    "minecraft": "1.21.11",
+    "searchables": ">=1.0.1",
+    "fabric-api": "*"
+   },
+   "entrypoints": [],
+   "mixins": 2,
+   "authors": [
+    "Jaredlll08"
+   ]
+  },
+  "entries": 94,
+  "classes": 45,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "countdown-2.1.5+mc1.21.11.jar",
+  "bytes": 9558,
+  "sha256": "cd799b9525e4f8307ebdce14e087afb92fbb73dec1060c48c83e463ce136c8d4",
+  "sha1": "5e364aed38f616517ddbac3413701b6c65c72dc0",
+  "expected_sha1": "5e364aed38f616517ddbac3413701b6c65c72dc0",
+  "fabric": {
+   "id": "countdown",
+   "version": "2.1.5",
+   "name": "TNTCountdown",
+   "description": "Displays a countdown timer above primed TNT.",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.17",
+    "oneconfigv1": ">=1.0.0-beta.1"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "chromatic"
+   ]
+  },
+  "entries": 19,
+  "classes": 5,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 13
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 1,
+   "codeberg.org": 1
+  }
+ },
+ {
+  "file": "CrashPatch-2.3.1+1.21.11.jar",
+  "bytes": 230098,
+  "sha256": "5e04a87bf71913d3bd953d0a404633b7cd3877decb02152b0c7fcbf09677f6ec",
+  "sha1": "919d1d86d31fe4dc2c553a3bfaf8414b54eff4bb",
+  "expected_sha1": "97857f126fb59d49f7a357074c2f8e1fc5d745b5",
+  "fabric": {
+   "id": "crashpatch",
+   "version": "2.3.1",
+   "name": "CrashPatch",
+   "license": "GPL-3.0-or-later",
+   "environment": "*",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.5",
+    "fabric-language-kotlin": "*",
+    "notenoughcrashes": ">=4.4.9",
+    "oneconfigv1": ">=1.9.0",
+    "polycompose": ">=1.0.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 99,
+  "classes": 68,
+  "nested_jars": [
+   "META-INF/jars/api-6.2.1.jar"
+  ],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 738,
+   "Polyfrost": 5
+  },
+  "suspicious": {},
+  "domains": {
+   "polyfrost.org": 3,
+   "inv.wtf": 2,
+   "github.com": 2,
+   "hst.sh": 2,
+   "discord.gg": 2,
+   "raw.githubusercontent.com": 1
+  }
+ },
+ {
+  "file": "cull-fewer-leaves-1.1.2+1.21.11-fabric.jar",
+  "bytes": 409259,
+  "sha256": "86eeb7c7629d87cf845a87afa5bd2b8689500610d5f5761e090e653a458af100",
+  "sha1": "bd6b1b8e0159ab91d4a78452989ad1058de891e3",
+  "expected_sha1": "de9ddf108622b1b517f575dff5d7ebbd152cf47b",
+  "fabric": {
+   "id": "cull-fewer-leaves",
+   "version": "1.1.2",
+   "name": "Cull Fewer Leaves",
+   "description": "Cull Leaves whilst looking hot!",
+   "license": "LGPLv3",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.3",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "sodium": "*"
+   },
+   "entrypoints": [
+    "client",
+    "sodium:config_api_user"
+   ],
+   "mixins": 1,
+   "authors": [
+    "isXander",
+    "Microcontrollers"
+   ]
+  },
+  "entries": 40,
+  "classes": 10,
+  "nested_jars": [
+   "META-INF/jars/kaleido-config-0.3.3+1.3.2.jar",
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "cwb-5.0.0+1.21.11.fabric.jar",
+  "bytes": 74113,
+  "sha256": "a566b7514b2cb6b63601c68b190ac4d965a955dc669ffa5228b268dce5bd9d53",
+  "sha1": "a4e73be50e57b4c3f012d384ebcdb7a4df730ca1",
+  "expected_sha1": "3097e866abb675d73d9ec3b00f43078d6e8ae831",
+  "fabric": {
+   "id": "cwb",
+   "version": "5.0.0+1.21.11.fabric",
+   "name": "Cubes Without Borders",
+   "description": "Allows you to play Minecraft in a borderless fullscreen window.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": ">=1.21.11 <26.1",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "modmenu",
+    "sodium:config_api_user"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Kira-NT"
+   ]
+  },
+  "entries": 58,
+  "classes": 32,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "damagetint-3.7.4+1.21.11.jar",
+  "bytes": 28055,
+  "sha256": "0ba9e2a72c257d68d00c8bffcd83b276ec3f3aea85c687f6a19275f65460f1f9",
+  "sha1": "a286a996606f2856b476dd08dbfabd625b8d989a",
+  "expected_sha1": "c987e32431db56f009acecf8c3d66f1b2b98380e",
+  "fabric": {
+   "id": "damagetint",
+   "version": "3.7.4",
+   "name": "DamageTint",
+   "description": "A mod which changes the color of entities that are hurt.",
+   "license": "LGPL 3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "fabric-language-kotlin": "*",
+    "oneconfigv1": ">=1.8.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "PolyFrost"
+   ]
+  },
+  "entries": 35,
+  "classes": 18,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 126
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 3
+  }
+ },
+ {
+  "file": "dark-graph-1.2.2.jar",
+  "bytes": 5223,
+  "sha256": "673e5900e4f2d42dc24325a84bfddc09ea2a499e71acbc4b8acc42bd53710a49",
+  "sha1": "3bee78e68210ac9297f42b52c6683157bdca54c4",
+  "expected_sha1": "98053d5c36a7317ed12973b05466adeaa48ca3c3",
+  "fabric": {
+   "id": "darkgraph",
+   "version": "1.2.2",
+   "name": "Dark Graph",
+   "description": "A client mod that changes the debug graphs to use a dark theme.",
+   "license": "BSD-3-Clause",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": [
+     ">=1.21.6",
+     "<1.22"
+    ]
+   },
+   "mixins": 1,
+   "authors": [
+    "EcoBuilder13"
+   ]
+  },
+  "entries": 15,
+  "classes": 1,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 4,
+   "modrinth.com": 2
+  }
+ },
+ {
+  "file": "debugify-1.21.11+1.2.jar",
+  "bytes": 379984,
+  "sha256": "26e77c5194fc99dda0870cb238b7d22b637fd5d5a0815c4b05381b2d3938239a",
+  "sha1": "996ddc157481f3350310fde42da3fb89bab067bc",
+  "expected_sha1": "996ddc157481f3350310fde42da3fb89bab067bc",
+  "fabric": {
+   "id": "debugify",
+   "version": "1.21.11+1.2",
+   "name": "Debugify",
+   "description": "Fixes Minecraft bugs found on the bug tracker\n\nCredits:\nj-Tai's TieFix - Code used licensed under LGPLv3\nFlashyReese's Sodium Extra - Code used licensed under LGPLv3\nAmpflower's 2x2 Surrounded Saplings Fix - Code used licensed under Zlib\nNoahvdAa's Thorium - Code used licensed under LGPLv3\nMoulberry's MoulberryTweaks - Code used licensed under MIT",
+   "license": "LGPLv3",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-resource-loader-v0": "*"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu"
+   ],
+   "mixins": 2,
+   "authors": [
+    "isXander"
+   ]
+  },
+  "entries": 301,
+  "classes": 149,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "curseforge.com": 1,
+   "isxander.dev": 1
+  }
+ },
+ {
+  "file": "DetailArmorBarReconstructed-5.2.1+1.21.9_11-fabric.jar",
+  "bytes": 113893,
+  "sha256": "86722c0b0c4249ab274f0b3b9f48780ad3f2635bdcfbcd7456e52e55c6228127",
+  "sha1": "546c8d420c6f1e099f6552b30b09dd9ac625c231",
+  "expected_sha1": "05649c01702cece55c4583c667e0752c32a88c16",
+  "fabric": {
+   "id": "detailabreconst",
+   "version": "5.2.1+1.21.9_11-fabric",
+   "name": "Detail Armor Bar Reconstructed",
+   "description": "Show more details of armors in Armor bar!",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": "*",
+    "fabric": "*",
+    "fabric-api": "*",
+    "minecraft": ">=1.21.9 <=1.21.11",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 2,
+   "authors": [
+    "coredex-source"
+   ]
+  },
+  "entries": 73,
+  "classes": 44,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 1
+  }
+ },
+ {
+  "file": "droppeditemtweaks-2.0.3-hotfix.1+1.21.11-fabric.jar",
+  "bytes": 9216,
+  "sha256": "71f7f48894ac28538628b435df6c15ee157a666c10a764e286c20a0f6a6b3df7",
+  "sha1": "4bd6d30383beaee7a0150763431f2ade4827bf09",
+  "expected_sha1": "7b9facd67b1747149208dec02e6009f45c26efbc",
+  "fabric": {
+   "id": "droppeditemtweaks",
+   "version": "2.0.3-hotfix.1",
+   "name": "Dropped Item Tweaks",
+   "description": "Small changes to the way dropped items render.",
+   "license": "LGPLv3",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "oneconfigv1": "*"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 20,
+  "classes": 5,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 8
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "effecttimerplus-fabric-2.2.7+1.21.11.jar",
+  "bytes": 44541,
+  "sha256": "ea1dbe7f7fe8e4acf0da2382b1badd00d4e8e75d64c7f9e90a7f6bb11c5cfe33",
+  "sha1": "66d7a86305acd61977b9a039517c3531299c2046",
+  "expected_sha1": "7a852400f93df5fc47637baf7000b68d2df9a630",
+  "fabric": {
+   "id": "effecttimerplus",
+   "version": "2.2.7+1.21.11",
+   "name": "EffectTimerPlus",
+   "description": "Adds a potency indicator and countdown overlay to status effect icons.",
+   "license": "LGPL-3.0-only",
+   "environment": "client",
+   "depends": {
+    "java": [
+     ">=21"
+    ],
+    "minecraft": [
+     ">1.21.10"
+    ],
+    "fabricloader": [
+     ">=0.17.0"
+    ],
+    "fabric-api": [
+     "*"
+    ]
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu",
+    "server"
+   ],
+   "mixins": 2,
+   "authors": [
+    "NotRyken"
+   ]
+  },
+  "entries": 53,
+  "classes": 16,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "www.gnu.org": 2,
+   "modrinth.com": 2,
+   "fsf.org": 1,
+   "docs.neoforged.net": 1,
+   "terminalmc.dev": 1,
+   "fabricmc.net": 1
+  }
+ },
+ {
+  "file": "entity_model_features-3.3.16-1.21.11-fabric.jar",
+  "bytes": 670483,
+  "sha256": "9ea3c59973b4c481fd981006eb29490858c67d0006314e8814037c9e9b31537d",
+  "sha1": "3e56003e74863555324faa27d502dbf3e7b502ce",
+  "expected_sha1": "29a06a7f368dd572df9110848940ef31ea0992a4",
+  "fabric": {
+   "id": "entity_model_features",
+   "version": "3.3.16",
+   "name": "Entity Model Features",
+   "description": "This is an expansion of the ETF mod, it adds support for OptiFine format Custom Entity Model (CEM) resource packs.\nWhile still allowing you to disable this to use a different model mod :)",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": "*",
+    "minecraft": "*",
+    "entity_texture_features": ">=7.2"
+   },
+   "entrypoints": [
+    "client",
+    "ebe_v1",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    {
+     "name": "Traben",
+     "contact": {
+      "homepage": "https://www.curseforge.com/members/traben_0/projects",
+      "discord": "https://discord.gg/rURmwrzUcz"
+     }
+    }
+   ]
+  },
+  "entries": 347,
+  "classes": 290,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {
+   "defineClass": 1
+  },
+  "domains": {
+   "easings.net": 239,
+   "www.curseforge.com": 3,
+   "discord.gg": 3,
+   "github.com": 2
+  }
+ },
+ {
+  "file": "entity_sound_features-0.8.2-1.21.9-fabric.jar",
+  "bytes": 50186,
+  "sha256": "7ae27b9976c133e41ea53b52ed4e0ac3a81c5742524ef1682cbed760783dba74",
+  "sha1": "d362fc1e00dfbe00e6797f1d3a5903c20b260c61",
+  "expected_sha1": "1fb9654460d5d88fa3e8bb796065e58e1033a9f5",
+  "fabric": {
+   "id": "entity_sound_features",
+   "version": "0.8.2",
+   "name": "Entity Sound Features",
+   "description": "This is an expansion of the ETF mod, it adds support for ESF format resource packs.\nThe ESF format allows you to vary an entities sound with .properties files\njust like OptiFine/ETF random textures",
+   "license": "GNU LGPL 3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": "*",
+    "minecraft": "*",
+    "entity_texture_features": ">=7.2",
+    "entity_model_features": ">=3.3"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    {
+     "name": "Traben",
+     "contact": {
+      "homepage": "https://www.curseforge.com/members/traben_0/projects",
+      "discord": "https://discord.gg/rURmwrzUcz"
+     }
+    }
+   ]
+  },
+  "entries": 46,
+  "classes": 23,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "discord.gg": 4,
+   "www.curseforge.com": 2,
+   "github.com": 2
+  }
+ },
+ {
+  "file": "entity_texture_features-7.2.9-1.21.11-fabric.jar",
+  "bytes": 779578,
+  "sha256": "f23b6c838a725c0be38f19b02ad9ef98df8c39d36dba0ce2b7d53d68889800b4",
+  "sha1": "04015526c4346dd6701684ef9d525a1cc298b6e6",
+  "expected_sha1": "3fe2d9e50016bc88b75bc955043e2ef86f835a69",
+  "fabric": {
+   "id": "entity_texture_features",
+   "version": "7.2.9",
+   "name": "Entity Texture Features",
+   "description": "Adds support for resource-pack driven features for entity textures including some OptiFine features\nSupports OptiFine:\n - Random & Custom textures\n - Emissive textures\nWith more features such as:\n - Blinking textures\n - Player Skin support",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": "*",
+    "minecraft": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    {
+     "name": "Traben",
+     "contact": {
+      "homepage": "https://www.curseforge.com/members/traben_0/projects",
+      "discord": "https://discord.gg/rURmwrzUcz"
+     }
+    }
+   ]
+  },
+  "entries": 347,
+  "classes": 264,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "optifine.readthedocs.io": 48,
+   "docs.oracle.com": 12,
+   "minecraft.gamepedia.com": 12,
+   "minecraft.wiki": 6,
+   "www.curseforge.com": 3,
+   "discord.gg": 3,
+   "de.minecraft.wiki": 2,
+   "github.com": 2,
+   "optifine": 1,
+   "optifine.": 1,
+   "api.minecraftservices.com": 1
+  }
+ },
+ {
+  "file": "entityculling-fabric-1.12.3-mc1.21.11.jar",
+  "bytes": 1534328,
+  "sha256": "c25a935aeb9c76ff536e9006bf9e9be73535175408bc55db46c3367bfe21b2cc",
+  "sha1": "c7ab314dc6fd9fee4d05885026941d8f4a083676",
+  "expected_sha1": "05bc7ea2e52c1481228027a7fbea527e2d3ffecb",
+  "fabric": {
+   "id": "entityculling",
+   "version": "1.12.3",
+   "name": "EntityCulling",
+   "description": "This mod uses async path-tracing to hide Tiles/Entities that are not visible.",
+   "license": "tr7zw Protective License",
+   "depends": {
+    "minecraft": "1.21.x",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "tr7zw"
+   ]
+  },
+  "entries": 102,
+  "classes": 53,
+  "nested_jars": [
+   "META-INF/jars/TRansition-1.0.29-1.21.11-fabric-SNAPSHOT.jar",
+   "META-INF/jars/TRender-1.0.18-1.21.11-fabric-SNAPSHOT.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 1,
+   "github.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "evergreenhud-3.10.3+1.21.11.jar",
+  "bytes": 1162060,
+  "sha256": "1dd6cb3af68482cb5567f2d85b6a31cbb4140a3f3d001e2cf3e78ef551b84474",
+  "sha1": "d279c82cded39e09e5987b95390c108b40507712",
+  "expected_sha1": "d279c82cded39e09e5987b95390c108b40507712",
+  "fabric": {
+   "id": "evergreenhud",
+   "version": "3.10.3",
+   "name": "EvergreenHUD",
+   "description": "",
+   "environment": "*",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.9.0",
+    "polycompose": ">=3.0.10"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 415,
+  "classes": 376,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 2,
+   "polyfrost": 6785
+  },
+  "suspicious": {
+   "ProcessBuilder": 10
+  },
+  "domains": {
+   "lyrics.kugou.com": 4,
+   "lrc.red": 3,
+   "lrclib.net": 2,
+   "www.youtube.com": 2,
+   "decapi.me": 2,
+   "github.com": 1,
+   "mixerno.space": 1,
+   "www": 1,
+   "ip-api.com": 1,
+   "api.open-meteo.com": 1
+  }
+ },
+ {
+  "file": "fabric-api-0.141.7+1.21.11.jar",
+  "bytes": 2412741,
+  "sha256": "627e329daa6447cdd8d1658edbdb1dbbe260220c149667e6ee20c72783eda648",
+  "sha1": "e8e60b15d7282277eb1a0c406a82adc8ab76cf12",
+  "expected_sha1": "e5805026aba354802b6117cc69ec483650909a73",
+  "fabric": {
+   "id": "fabric-api",
+   "version": "0.141.7+1.21.11",
+   "name": "Fabric API",
+   "description": "Core API module providing key hooks and intercompatibility features.",
+   "license": "Apache-2.0",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.17.3",
+    "java": ">=21",
+    "minecraft": ">=1.21.11- <1.21.12-"
+   },
+   "authors": [
+    "FabricMC"
+   ]
+  },
+  "entries": 53,
+  "classes": 0,
+  "nested_jars": [
+   "META-INF/jars/fabric-api-base-1.0.5+4ebb5c083e.jar",
+   "META-INF/jars/fabric-api-lookup-api-v1-1.6.114+20dc27073e.jar",
+   "META-INF/jars/fabric-biome-api-v1-17.1.1+4fc5413f3e.jar",
+   "META-INF/jars/fabric-block-api-v1-1.1.10+4ebb5c083e.jar",
+   "META-INF/jars/fabric-block-view-api-v2-1.0.39+4ebb5c083e.jar",
+   "META-INF/jars/fabric-command-api-v2-2.4.7+6b42a6003e.jar",
+   "META-INF/jars/fabric-content-registries-v0-10.2.15+4fc5413f3e.jar",
+   "META-INF/jars/fabric-convention-tags-v1-2.1.55+7f945d5b3e.jar",
+   "META-INF/jars/fabric-convention-tags-v2-2.17.3+8ef948ba3e.jar",
+   "META-INF/jars/fabric-crash-report-info-v1-0.3.23+4ebb5c083e.jar",
+   "META-INF/jars/fabric-data-attachment-api-v1-1.8.49+eed0806f3e.jar",
+   "META-INF/jars/fabric-data-generation-api-v1-23.5.1+88d7da613e.jar",
+   "META-INF/jars/fabric-dimensions-v1-4.0.28+4fc5413f3e.jar",
+   "META-INF/jars/fabric-entity-events-v1-3.1.1+1d0ab4303e.jar",
+   "META-INF/jars/fabric-events-interaction-v0-4.1.1+3b89ecf63e.jar",
+   "META-INF/jars/fabric-game-rule-api-v1-2.0.3+4fc5413f3e.jar",
+   "META-INF/jars/fabric-item-api-v1-11.6.1+67f17bb43e.jar",
+   "META-INF/jars/fabric-item-group-api-v1-4.2.37+4fc5413f3e.jar",
+   "META-INF/jars/fabric-key-binding-api-v1-1.1.7+4fc5413f3e.jar",
+   "META-INF/jars/fabric-lifecycle-events-v1-2.6.15+4ebb5c083e.jar",
+   "META-INF/jars/fabric-loot-api-v2-3.0.74+3f89f5a53e.jar",
+   "META-INF/jars/fabric-loot-api-v3-2.0.21+78c8b4663e.jar",
+   "META-INF/jars/fabric-message-api-v1-6.1.12+4ebb5c083e.jar",
+   "META-INF/jars/fabric-model-loading-api-v1-6.0.15+4fc5413f3e.jar",
+   "META-INF/jars/fabric-networking-api-v1-5.1.6+6b6d71a53e.jar",
+   "META-INF/jars/fabric-object-builder-api-v1-21.1.41+4fc5413f3e.jar",
+   "META-INF/jars/fabric-particles-v1-4.2.12+4fc5413f3e.jar",
+   "META-INF/jars/fabric-recipe-api-v1-8.2.4+4ebb5c083e.jar",
+   "META-INF/jars/fabric-registry-sync-v0-6.2.6+1718722b3e.jar",
+   "META-INF/jars/fabric-renderer-api-v1-8.0.3+f4ffd2e53e.jar",
+   "META-INF/jars/fabric-renderer-indigo-5.0.3+f4ffd2e53e.jar",
+   "META-INF/jars/fabric-rendering-fluids-v1-3.1.43+4ebb5c083e.jar",
+   "META-INF/jars/fabric-rendering-v1-16.2.10+0290ad933e.jar",
+   "META-INF/jars/fabric-resource-conditions-api-v1-5.0.35+4fc5413f3e.jar",
+   "META-INF/jars/fabric-resource-loader-v0-3.3.5+4fc5413f3e.jar",
+   "META-INF/jars/fabric-resource-loader-v1-1.0.11+41ac47f03e.jar",
+   "META-INF/jars/fabric-screen-api-v1-3.1.7+4ebb5c083e.jar",
+   "META-INF/jars/fabric-screen-handler-api-v1-1.3.162+4fc5413f3e.jar",
+   "META-INF/jars/fabric-serialization-api-v1-1.0.5+4ebb5c083e.jar",
+   "META-INF/jars/fabric-sound-api-v1-1.0.51+4fc5413f3e.jar",
+   "META-INF/jars/fabric-tag-api-v1-1.3.1+88d7da613e.jar",
+   "META-INF/jars/fabric-transfer-api-v1-6.0.25+4fc5413f3e.jar",
+   "META-INF/jars/fabric-transitive-access-wideners-v1-7.1.0+014c8cec3e.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "fabricmc.net": 1
+  }
+ },
+ {
+  "file": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+  "bytes": 8344584,
+  "sha256": "d26682a52384a51f63d5e052e62d18629c4465edaa39a6d2d094046a3add277b",
+  "sha1": "0f6486d270a42d8004139b593fee2367756a3b2b",
+  "expected_sha1": "0f6486d270a42d8004139b593fee2367756a3b2b",
+  "fabric": {
+   "id": "fabric-language-kotlin",
+   "version": "1.14.4+kotlin.2.5.0",
+   "name": "Fabric Language Kotlin",
+   "description": "Fabric language module for Kotlin.",
+   "license": "Apache-2.0",
+   "depends": {
+    "fabricloader": ">=0.19.5"
+   },
+   "authors": [
+    "FabricMC"
+   ]
+  },
+  "entries": 28,
+  "classes": 3,
+  "nested_jars": [
+   "META-INF/jars/atomicfu-jvm-0.33.0.jar",
+   "META-INF/jars/kotlin-reflect-2.5.0.jar",
+   "META-INF/jars/kotlin-stdlib-2.5.0.jar",
+   "META-INF/jars/kotlin-stdlib-jdk7-2.5.0.jar",
+   "META-INF/jars/kotlin-stdlib-jdk8-2.5.0.jar",
+   "META-INF/jars/kotlinx-coroutines-core-jvm-1.11.0.jar",
+   "META-INF/jars/kotlinx-coroutines-jdk8-1.11.0.jar",
+   "META-INF/jars/kotlinx-datetime-jvm-0.8.0.jar",
+   "META-INF/jars/kotlinx-io-bytestring-jvm-0.9.3.jar",
+   "META-INF/jars/kotlinx-io-core-jvm-0.9.3.jar",
+   "META-INF/jars/kotlinx-serialization-cbor-jvm-1.13.0.jar",
+   "META-INF/jars/kotlinx-serialization-core-jvm-1.13.0.jar",
+   "META-INF/jars/kotlinx-serialization-json-jvm-1.13.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "minecraft.curseforge.com": 1
+  }
+ },
+ {
+  "file": "fastquit-3.1.3+mc1.21.11.jar",
+  "bytes": 59031,
+  "sha256": "271118b7049537c469c23c771891e0edd5d8dc18d62d50e2ad4e390bb445000f",
+  "sha1": "6825157e5c7c25fbac2ffcc96f7a2e73c035dbc3",
+  "expected_sha1": "9ba127357e1fc9ff800496250fb510f70f394714",
+  "fabric": {
+   "id": "fastquit",
+   "version": "3.1.3+mc1.21.11",
+   "name": "FastQuit",
+   "description": "This mod lets you return to the Title Screen early while your world is still saving in the background.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": ">=1.21.11",
+    "fabric-resource-loader-v0": "*",
+    "cloth-config": "*",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "contaria"
+   ]
+  },
+  "entries": 46,
+  "classes": 25,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "github.com": 2,
+   "discord.gg": 1,
+   "www.curseforge.com": 1,
+   "ko-fi.com": 1
+  }
+ },
+ {
+  "file": "FastServerPings-1.1.4+1.21.11.jar",
+  "bytes": 42185,
+  "sha256": "6b58be02b7d329fd2307391799f1beb272a8a4945b7e6522f1491317127426f0",
+  "sha1": "84ad6363833b85117892164b336570006bf57e40",
+  "expected_sha1": "6bbe2b1395699b1739f680bc0a57b766102db786",
+  "fabric": {
+   "id": "fastserverpings",
+   "version": "1.1.4+1.21.11",
+   "name": "FastServerPings",
+   "description": "Rewritten server ping pipeline using optimized Netty I/O, reduced overhead, and SWR caching for faster server lists on Fabric.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": "*",
+    "fabric": "*",
+    "minecraft": "1.21.11"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "vansencool"
+   ]
+  },
+  "entries": 36,
+  "classes": 17,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 1
+  }
+ },
+ {
+  "file": "favorita-1.2.1+1.21.11.jar",
+  "bytes": 132495,
+  "sha256": "b115575bc4a4dd79237e9d1376e5f34e382fc9a623b123e7f1f98d9e64a13982",
+  "sha1": "bf0fab451ef57e9d33bb8b4b013a0fe91113d424",
+  "expected_sha1": "bf0fab451ef57e9d33bb8b4b013a0fe91113d424",
+  "fabric": {
+   "id": "favorita",
+   "version": "1.2.1",
+   "name": "Favorita",
+   "description": "Lock your favorite inventory slots so you never drop or move them by accident.",
+   "license": "AGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "java": ">=21",
+    "fabric-language-kotlin": "*",
+    "oneconfigv1": ">=1.9.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Deftu"
+   ]
+  },
+  "entries": 81,
+  "classes": 36,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 88
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "deftu.dev": 1
+  }
+ },
+ {
+  "file": "ferritecore-8.2.0-fabric.jar",
+  "bytes": 80138,
+  "sha256": "f76bd760cbf48280cc7c43180f5089a46235fa24d934a8acf3da04a664c2c715",
+  "sha1": "c2e2f5e008f5bc9f401dfad8ca94909917006b65",
+  "expected_sha1": "c2e2f5e008f5bc9f401dfad8ca94909917006b65",
+  "fabric": {
+   "id": "ferritecore",
+   "version": "8.2.0",
+   "name": "FerriteCore",
+   "description": "Reduces memory usage",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": ">=1.21.11 <1.22"
+   },
+   "mixins": 5,
+   "authors": [
+    "malte0811"
+   ]
+  },
+  "entries": 76,
+  "classes": 48,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 5,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "fix-keyboard-on-linux-1.0.2.jar",
+  "bytes": 5542,
+  "sha256": "365a501b3ba3cb27bbf4fa759d90c506aec5ac1bc7c30c19dff2121757e275ac",
+  "sha1": "b75e69166f8254e3ebea6a66d37c8935f5f9b511",
+  "expected_sha1": "3409ef6494ab1e9a151177775a12b63004c87080",
+  "fabric": {
+   "id": "fix-keyboard-on-linux",
+   "version": "1.0.2",
+   "name": "Fix Keyboard on Linux",
+   "description": "This is a simple mod which fixes some annoying bugs related to keyboard on Linux.",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.14.6",
+    "minecraft": ">=1.18.2",
+    "java": ">=17"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "ishland"
+   ]
+  },
+  "entries": 15,
+  "classes": 2,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "ForgeConfigAPIPort-v21.11.1-mc1.21.11-Fabric.jar",
+  "bytes": 598009,
+  "sha256": "31a0686904fad1cfdeb1d6b011ac1c2280990d6e76ac2416468147e2246b4db1",
+  "sha1": "61aa1b5fafd75afc44552d0213cac39bc938bc2d",
+  "expected_sha1": "61aa1b5fafd75afc44552d0213cac39bc938bc2d",
+  "fabric": {
+   "id": "forgeconfigapiport",
+   "version": "21.11.1",
+   "name": "Forge Config API Port",
+   "description": "Provides NeoForge's & Forge's config systems to other modding ecosystems. Designed for a multi-loader architecture.",
+   "license": "MPL-2.0",
+   "environment": "*",
+   "depends": {
+    "minecraft": ">=1.21.11- <1.21.12-",
+    "fabricloader": ">=0.18.0",
+    "fabric-api": ">=0.139.0"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Fuzs"
+   ]
+  },
+  "entries": 157,
+  "classes": 96,
+  "nested_jars": [
+   "META-INF/jars/core-3.8.3.jar",
+   "META-INF/jars/toml-3.8.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "fovchanger-1.0.6+1.21.11.jar",
+  "bytes": 13256,
+  "sha256": "18ed982b792b105066bf704bea7a4f5642745695b98a52a8d13a81464dae676e",
+  "sha1": "635f74cb5ee6442728a6617295dc5e418a18368f",
+  "expected_sha1": "635f74cb5ee6442728a6617295dc5e418a18368f",
+  "fabric": {
+   "id": "fovchanger",
+   "version": "1.0.6",
+   "name": "FOV Changer",
+   "description": "Further customization for your FOV.",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.17",
+    "oneconfigv1": ">=1.6.1"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "chromatic"
+   ]
+  },
+  "entries": 17,
+  "classes": 4,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 7
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 1,
+   "codeberg.org": 1
+  }
+ },
+ {
+  "file": "freelook-2.3.5+mc1.21.11.jar",
+  "bytes": 27317,
+  "sha256": "307793641827c644c2ead422614af89a04a3516dafade7075a4a178495fbfbf9",
+  "sha1": "77584c9fa8ceaea2d0e1fc6cb00387acc4ec73e9",
+  "expected_sha1": "77584c9fa8ceaea2d0e1fc6cb00387acc4ec73e9",
+  "fabric": {
+   "id": "freelook",
+   "version": "2.3.5",
+   "name": "Freelook",
+   "description": "Allows you to rotate your camera freely around your character!",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.16",
+    "fabric-api": "*",
+    "oneconfigv1": ">=1.0.0-beta.1"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "chromatic"
+   ]
+  },
+  "entries": 33,
+  "classes": 16,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 28
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 1,
+   "codeberg.org": 1
+  }
+ },
+ {
+  "file": "fzzy_config-0.7.7+1.21.11.jar",
+  "bytes": 2376410,
+  "sha256": "360d1aa1fe1ea5223a2c720d4baf44fa328795732726aa89d593202afa9d4d47",
+  "sha1": "265b03a37740b4bc6f87b1997f08a93d08f6a274",
+  "expected_sha1": "cebe57ede484715d8e95314933ee27a37df4a237",
+  "fabric": {
+   "id": "fzzy_config",
+   "version": "0.7.7+1.21.11",
+   "name": "Fzzy Config",
+   "description": "Configuration engine with automatic GUI generation, client-server syncing, powerful validation and error handling, and much more.",
+   "license": "Timefall Development Licence - Modified 1.3",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.18.1",
+    "fabric": "*",
+    "fabric-language-kotlin": ">=1.12.1+kotlin.2.0.20",
+    "minecraft": ">=1.21.10",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu"
+   ],
+   "authors": [
+    "fzzyhmstrs"
+   ]
+  },
+  "entries": 975,
+  "classes": 758,
+  "nested_jars": [
+   "META-INF/jars/fabric-permissions-api-0.6.1.jar",
+   "META-INF/jars/jankson-1.2.3.jar",
+   "META-INF/jars/tomlkt-jvm-0.3.7.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "www.curseforge.com": 2,
+   "discord.gg": 1,
+   "moddedmc.wiki": 1
+  }
+ },
+ {
+  "file": "gla-1.2.0.jar",
+  "bytes": 4203582,
+  "sha256": "aa93f8d9612d243305a8e4a1ad38c112528c795f893468b089bce3f7267b1063",
+  "sha1": "a8e3f1e253557826516f78c3c2b294b20309265e",
+  "expected_sha1": "a8e3f1e253557826516f78c3c2b294b20309265e",
+  "fabric": {
+   "id": "gla",
+   "version": "1.2.0",
+   "name": "GLA",
+   "description": "OpenGL Additions for macOS",
+   "license": "All Rights Reserved",
+   "environment": "client",
+   "entrypoints": [
+    "preLaunch"
+   ],
+   "authors": [
+    "rdh"
+   ]
+  },
+  "entries": 17,
+  "classes": 5,
+  "nested_jars": [],
+  "native_entries": [
+   "libgla.dylib"
+  ],
+  "branding": {},
+  "suspicious": {},
+  "domains": {}
+ },
+ {
+  "file": "Gnetum-4.6.5+1.21.11-fabric.jar",
+  "bytes": 97478,
+  "sha256": "c30e8767005943c9c4ad09906e6c47023ec52689cf94d6c5ee0a002b6094adac",
+  "sha1": "da6effb1acf18d731080768b6ee5b34986216d6a",
+  "expected_sha1": "da6effb1acf18d731080768b6ee5b34986216d6a",
+  "fabric": {
+   "id": "gnetum",
+   "version": "4.6.5+1.21.11-fabric",
+   "name": "Gnetum",
+   "description": "Minecraft mod that distributes HUD updates over multiple frames to improve performance.",
+   "license": "LGPL-3.0-only",
+   "environment": "client",
+   "depends": {
+    "minecraft": "=1.21.11",
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "sodium:config_api_user"
+   ],
+   "mixins": 2,
+   "authors": [
+    "decce"
+   ]
+  },
+  "entries": 108,
+  "classes": 64,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "Hold-That-Chunk-V2-2.0.0+1.21.9.jar",
+  "bytes": 18839,
+  "sha256": "3311b9e7302adf2ac3750983304fa3ead6c58ca8b9f80e4710866e96e1655f1c",
+  "sha1": "24a875888549e7e05305340d76d96bff791bfe94",
+  "expected_sha1": "75df78ded2ab137e38db974941720191e4e88da2",
+  "fabric": {
+   "id": "hold_that_chunk_2",
+   "version": "2.0.0+1.21.9",
+   "name": "Hold That Chunk V2",
+   "description": "Delays client chunk unloading",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.17.2",
+    "fabric": "*",
+    "minecraft": ">=1.21.9"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Mobilelize"
+   ]
+  },
+  "entries": 22,
+  "classes": 8,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 1
+  }
+ },
+ {
+  "file": "hotwire-0.9.7.6-beta.4+mc1.21.1-1.21.11.jar",
+  "bytes": 4827205,
+  "sha256": "cee36a23d55d657a8080fbc7679d2c14dd1df095d5e27c6181d31a6c85f77176",
+  "sha1": "9b60303db1c036a50b489f982a7142191497370c",
+  "expected_sha1": "8f2cdc6f7bfe60ba28e3cac09d3f346499e1f5ea",
+  "fabric": {
+   "id": "hotwire",
+   "version": "0.9.7.6-beta.4+mc1.21.1-1.21.11",
+   "name": "Hotwire",
+   "description": "Adds, removes and updates Fabric mods while the game runs.",
+   "license": "PolyForm-Strict-1.0.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.3",
+    "fabric-api": "*",
+    "minecraft": [
+     "1.21.1",
+     "1.21.4",
+     "1.21.5",
+     "1.21.8",
+     "1.21.10",
+     "1.21.11"
+    ],
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu",
+    "preLaunch"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Moonshee"
+   ]
+  },
+  "entries": 67,
+  "classes": 1,
+  "nested_jars": [
+   "META-INF/jars/hotwire-core.jar",
+   "META-INF/jars/hotwire-game-1.21.1.jar",
+   "META-INF/jars/hotwire-game-1.21.4.jar",
+   "META-INF/jars/hotwire-game-1.21.5.jar",
+   "META-INF/jars/hotwire-game-1.21.8.jar",
+   "META-INF/jars/hotwire-game-1.21.10.jar",
+   "META-INF/jars/hotwire-game-1.21.11.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {}
+ },
+ {
+  "file": "ImmediatelyFast-Fabric-1.14.3+1.21.11.jar",
+  "bytes": 283215,
+  "sha256": "d8b071a53f46f0002ab0b7f2ba67491d4677aecfaf01d113bd414d58c0c1e710",
+  "sha1": "61e57ae0b10001ab6552918116f4199df7720509",
+  "expected_sha1": "43e451464f979bdf9ff4ac288b358a2f91b79ed8",
+  "fabric": {
+   "id": "immediatelyfast",
+   "version": "1.14.3+1.21.11",
+   "name": "ImmediatelyFast",
+   "description": "Speed up and optimize immediate mode rendering in Minecraft",
+   "license": "LGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "java": ">=21",
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.18.0"
+   },
+   "mixins": 2,
+   "authors": [
+    {
+     "name": "RK_01",
+     "contact": {
+      "homepage": "https://github.com/RaphiMC"
+     }
+    }
+   ]
+  },
+  "entries": 82,
+  "classes": 44,
+  "nested_jars": [
+   "META-INF/jars/Reflect-1.6.2.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 5,
+   "raphimc.net": 2,
+   "ko-fi.com": 1,
+   "modrinth.com": 1,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "iris-fabric-1.10.8+mc1.21.11.jar",
+  "bytes": 2784565,
+  "sha256": "ab25ac0a56b19c1867fd392940cd445e65cb41cfd688b3b81b15e3fb6a3aed10",
+  "sha1": "27580658165b44008406f19c688a6a1ad5956f3f",
+  "expected_sha1": "acfbe6d065b6c35d85c14da04d35e073363f3acf",
+  "fabric": {
+   "id": "iris",
+   "version": "1.10.8+mc1.21.11",
+   "name": "Iris",
+   "description": "A modern shaders mod for Minecraft intended to be compatible with existing OptiFine shader packs",
+   "license": "LGPL-3.0-only",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.12.3",
+    "sodium": [
+     "0.8.x"
+    ]
+   },
+   "entrypoints": [
+    "modmenu",
+    "sodium:config_api_user"
+   ],
+   "mixins": 8,
+   "authors": [
+    "coderbot",
+    "IMS212",
+    "Justsnoopy30",
+    "FoundationGames"
+   ]
+  },
+  "entries": 1150,
+  "classes": 958,
+  "nested_jars": [
+   "META-INF/jars/antlr4-runtime-4.13.1.jar",
+   "META-INF/jars/fabric-api-base-1.0.5+4ebb5c083e.jar",
+   "META-INF/jars/fabric-key-binding-api-v1-1.1.7+4fc5413f3e.jar",
+   "META-INF/jars/glsl-transformer-3.0.0-pre3.jar",
+   "META-INF/jars/jcpp-1.4.14.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 5,
+   "irisshaders.dev.": 1,
+   "irisshaders.dev": 1,
+   "raw.githubusercontent.com": 1,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "ItemPhysicLite_FABRIC_v1.6.11_mc1.21.11.jar",
+  "bytes": 26771,
+  "sha256": "d8381567830b175a8ac57094cca76691b7b0c64bb2f4d59c68dd85957d5768ed",
+  "sha1": "ab7973e1e45d09ec4e4109a32e6aaec3179c6204",
+  "expected_sha1": "ab7973e1e45d09ec4e4109a32e6aaec3179c6204",
+  "fabric": {
+   "id": "itemphysiclite",
+   "version": "1.6.11",
+   "name": "ItemPhysicLite",
+   "description": "Enhances the rendering of items.",
+   "license": "LGPL-3.0-only",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.2",
+    "fabric-api": "*",
+    "minecraft": ">=1.21.11",
+    "creativecore": ">=2.14.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "CreativeMD",
+    "AriaFreeze"
+   ]
+  },
+  "entries": 22,
+  "classes": 10,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "modrinth.com": 2
+  }
+ },
+ {
+  "file": "itemphysicliteconfig-1.2.2+1.21.11-fabric.jar",
+  "bytes": 110852,
+  "sha256": "efc2ca21560be9d4e3d8439c11a56ef037790ed861a29e14612f7ab75e901301",
+  "sha1": "1d05979128cb3d0aadd0d9c2a27b80aae1021a53",
+  "expected_sha1": "39a54272dfe7c9b993f2704d33d6fc9d35eeb122",
+  "fabric": {
+   "id": "itemphysicliteconfig",
+   "version": "1.2.2",
+   "name": "ItemPhysic Lite Config",
+   "description": "OneConfig integration for ItemPhysic Lite!",
+   "license": "LGPLv3",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "oneconfigv1": "*",
+    "itemphysiclite": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers",
+    "Wyvest"
+   ]
+  },
+  "entries": 26,
+  "classes": 9,
+  "nested_jars": [
+   "META-INF/jars/creativecore-stub.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 7
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "Ixeris-4.7.0+1.21.11-fabric.jar",
+  "bytes": 786885,
+  "sha256": "34b5f3789a8db7f64e2e33e837d3148df71136ad5eb7e4fda26bbbb5d0cdd2ab",
+  "sha1": "e2d34ec1ab99e4f884f131e60c7f16b5578db1bc",
+  "expected_sha1": "e2d34ec1ab99e4f884f131e60c7f16b5578db1bc",
+  "fabric": {
+   "id": "ixeris",
+   "version": "4.7.0+1.21.11-fabric",
+   "name": "Ixeris",
+   "description": "Buffered raw input and threaded event polling",
+   "license": "LGPL-3.0-only",
+   "environment": "client",
+   "depends": {
+    "minecraft": ">=1.21.9 <=1.21.11",
+    "fabricloader": ">=0.16.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 2,
+   "authors": [
+    "decce"
+   ]
+  },
+  "entries": 512,
+  "classes": 442,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {
+   "defineClass": 1
+  },
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "lambdabettergrass-2.6.0+1.21.11.jar",
+  "bytes": 1735015,
+  "sha256": "0fa6bf5bd6f3788dc8a3ae8e6a1d173464c9f8017b3fdc7531fa41f9920ba050",
+  "sha1": "c29c5ba553d292098b7a7e8bfad37228912734cf",
+  "expected_sha1": "b8b59686103f119cab39f18abecf6cda2f2c1f73",
+  "fabric": {
+   "id": "lambdabettergrass",
+   "version": "2.6.0+1.21.11",
+   "name": "LambdaBetterGrass",
+   "description": "Adds actual better grass and better snow while being customizable!",
+   "license": "Lambda License",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11- <26.1.0",
+    "spruceui": ">=9.0.0",
+    "java": ">=21",
+    "yumi_mc_core": ">=1.0.0-beta.1",
+    "fabric-model-loading-api-v1": "*",
+    "fabric-renderer-api-v1": "*",
+    "fabric-resource-loader-v1": "*"
+   },
+   "entrypoints": [
+    "fabric-datagen",
+    "modmenu",
+    "sodium:config_api_user",
+    "yumi:client_init"
+   ],
+   "mixins": 1,
+   "authors": [
+    "LambdAurora"
+   ]
+  },
+  "entries": 1433,
+  "classes": 313,
+  "nested_jars": [
+   "META-INF/jars/spruceui-9.1.0+1.21.11.jar",
+   "META-INF/jars/yumi-mc-foundation-1.0.0-beta.1+1.21.11.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "lambdaurora.dev": 2,
+   "www.curseforge.com": 1,
+   "discord.lambdaurora.dev": 1,
+   "modrinth.com": 1,
+   "bsky.app": 1,
+   "donate.lambdaurora.dev": 1
+  }
+ },
+ {
+  "file": "lambdynamiclights-4.9.1+1.21.11.jar",
+  "bytes": 2053375,
+  "sha256": "d2f8f360dac66296c697951a5fc683c4e62b2db2b71752c538820952c0b88d30",
+  "sha1": "ba4fa8cc52ff74eb52c67197b3f845742c4789d9",
+  "expected_sha1": "f22487846158f62b3485a5a0723ba048326ac00f",
+  "fabric": {
+   "id": "lambdynlights",
+   "version": "4.9.1+1.21.11",
+   "name": "LambDynamicLights",
+   "description": "The most feature-complete dynamic lighting mod.",
+   "license": "Lambda License",
+   "environment": "client",
+   "depends": {
+    "lambdynlights_runtime": ">=4.9.1+1.21.11"
+   },
+   "entrypoints": [
+    "modmenu"
+   ],
+   "authors": [
+    "LambdAurora"
+   ]
+  },
+  "entries": 347,
+  "classes": 252,
+  "nested_jars": [
+   "META-INF/jars/lambdynamiclights-4.9.1+1.21.11-neoforge.jar",
+   "META-INF/jars/lambdynamiclights-4.9.1+1.21.11-fabric.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 5,
+   "lambdaurora.dev": 2,
+   "discord.lambdaurora.dev": 1,
+   "modrinth.com": 1,
+   "donate.lambdaurora.dev": 1,
+   "www.curseforge.com": 1,
+   "bsky.app": 1
+  }
+ },
+ {
+  "file": "language-reload-1.7.7+1.21.11.jar",
+  "bytes": 76344,
+  "sha256": "2e908c7fbb6022f074d58f1dbacfa78d6a7ff483c14c7cc6959095808927410d",
+  "sha1": "20ea7b00eda763e32544ef01805d74e5c5ca8146",
+  "expected_sha1": "eb4bca721845c31d76e5105f3161ccad2d7ec57e",
+  "fabric": {
+   "id": "languagereload",
+   "version": "1.7.7+1.21.11",
+   "name": "Language Reload",
+   "description": "Reduces load times and adds fallbacks for languages.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabric-resource-loader-v0": "*",
+    "fabric-key-binding-api-v1": "*",
+    "fabricloader": ">=0.16.14",
+    "minecraft": ">=1.21.11 <26.1"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    {
+     "name": "Jerozgen",
+     "contact": {
+      "homepage": "https://github.com/Jerozgen",
+      "discord": "jerozgen"
+     }
+    }
+   ]
+  },
+  "entries": 84,
+  "classes": 37,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 27,
+   "modrinth.com": 2,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "libjf-3.19.12.jar",
+  "bytes": 1539080,
+  "sha256": "b8d3a35c7a4304da539e88cfdbbd1c2d530087b7e1a85de10127d028fbd39181",
+  "sha1": "22db3dea194d1b9f4388ff09af28b82348504b16",
+  "expected_sha1": "7124959999fbc14798030ced46af8fbdb4f7c6ed",
+  "fabric": {
+   "id": "libjf",
+   "version": "3.19.12",
+   "name": "LibJF",
+   "description": "Library mod by JFronny",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.12.0",
+    "minecraft": "*",
+    "fabric-resource-loader-v1": "*",
+    "fabric-lifecycle-events-v1": "*",
+    "fabric-command-api-v2": "*"
+   },
+   "entrypoints": [],
+   "authors": [
+    "JFronny"
+   ]
+  },
+  "entries": 19,
+  "classes": 0,
+  "nested_jars": [
+   "META-INF/jars/libjf-base-3.19.12.jar",
+   "META-INF/jars/libjf-config-commands-3.19.12.jar",
+   "META-INF/jars/libjf-config-core-v2-3.19.12.jar",
+   "META-INF/jars/libjf-config-network-v0-3.19.12.jar",
+   "META-INF/jars/libjf-config-ui-tiny-3.19.12.jar",
+   "META-INF/jars/libjf-data-manipulation-v0-3.19.12.jar",
+   "META-INF/jars/libjf-data-v0-3.19.12.jar",
+   "META-INF/jars/libjf-mainhttp-v0-3.19.12.jar",
+   "META-INF/jars/libjf-resource-pack-entry-widgets-v0-3.19.12.jar",
+   "META-INF/jars/libjf-translate-v1-3.19.12.jar",
+   "META-INF/jars/libjf-unsafe-v0-3.19.12.jar",
+   "META-INF/jars/libjf-web-v1-3.19.12.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "git.jfronny.dev": 2,
+   "jfronny.gitlab.io": 1
+  }
+ },
+ {
+  "file": "lithium-fabric-0.21.4+mc1.21.11.jar",
+  "bytes": 900462,
+  "sha256": "5135c41da5b43cbdcb29424bde65195143ac4084e23834c8eac065942201c78b",
+  "sha1": "203bdcb26e97b3217b045e1182651a7d7b6462ec",
+  "expected_sha1": "203bdcb26e97b3217b045e1182651a7d7b6462ec",
+  "fabric": {
+   "id": "lithium",
+   "version": "0.21.4+mc1.21.11",
+   "name": "Lithium",
+   "description": "Lithium is a free and open-source optimization mod for Minecraft which makes a wide range of performance improvements to the game.",
+   "license": "LGPL-3.0-only",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.15.1",
+    "minecraft": "1.21.11"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 2,
+   "authors": [
+    "JellySquid",
+    "2No2Name"
+   ]
+  },
+  "entries": 948,
+  "classes": 687,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "jellysquid.me": 1
+  }
+ },
+ {
+  "file": "logcleaner-1.0.0.jar",
+  "bytes": 5008,
+  "sha256": "ddd524aa21ed0053f149f45b8cc6212c1be718c65aef96db88a4f0354c61e798",
+  "sha1": "d5ad1da47cd99118a768f60a7d00481ab10bc4f5",
+  "expected_sha1": "d5ad1da47cd99118a768f60a7d00481ab10bc4f5",
+  "fabric": {
+   "id": "logcleaner",
+   "version": "1.0.0",
+   "name": "Log Cleaner",
+   "description": "A lightweight mod that cleans old, unused log files",
+   "license": "GPL-3.0-only",
+   "depends": {
+    "fabricloader": ">=0.9.0"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "authors": [
+    "altrisi"
+   ]
+  },
+  "entries": 9,
+  "classes": 2,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3
+  }
+ },
+ {
+  "file": "lootbeams-1.21.11-fabric.jar",
+  "bytes": 68964,
+  "sha256": "dcdff8d13d6b974b8f9ae0f9a192eb10b96876a7de8793e51a1fa45acdf19701",
+  "sha1": "cb7f73ca7e72d0322f103e07ea1b345247bf9ef7",
+  "expected_sha1": "536830f57b6b9a1f9d8f57e7a25bc91bcc42c9ad",
+  "fabric": {
+   "id": "lootbeams",
+   "version": "1.0.0+1.21.11",
+   "name": "LootBeams",
+   "description": "Adds customizable glowing beams of light and nametags to dropped items.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "shiroroku"
+   ]
+  },
+  "entries": 37,
+  "classes": 14,
+  "nested_jars": [
+   "META-INF/jars/common-core-2.0.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 9
+  },
+  "suspicious": {},
+  "domains": {}
+ },
+ {
+  "file": "macos-input-fixes-1.16.jar",
+  "bytes": 132946,
+  "sha256": "0de05602e19ed33e438bfb8d87dad9eec8e0cd01c1e720384d8236d7f0c0c04f",
+  "sha1": "1507607ba68aaf88360e8ae0cdfbc02d187871d2",
+  "expected_sha1": "8b648b1aa371af7c9450f5d4a1463a9f6372d32d",
+  "fabric": null,
+  "entries": 4,
+  "classes": 0,
+  "nested_jars": [
+   "META-INF/jars/macos-input-fixes-1.16+1.21.11.jar",
+   "META-INF/jars/macos-input-fixes-1.16+26.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  },
+  "fabric_error": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+ },
+ {
+  "file": "midnightlib-fabric-1.10.0+1.21.11.jar",
+  "bytes": 63944,
+  "sha256": "5b51e6b199e9f49f99f6576548297974d8eb6732a89e96f99648d3e3b5dcb2bc",
+  "sha1": "8f74cfa578932458748ff97f044b2efc89f45372",
+  "expected_sha1": "9d4ea7bb3432d8e1021f49daa408a37e04c76587",
+  "fabric": {
+   "id": "midnightlib",
+   "version": "1.10.0",
+   "name": "MidnightLib",
+   "description": "Lightweight config library with config screens and commands.",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabric-resource-loader-v0": "*",
+    "minecraft": "1.21.11"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu",
+    "server"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Motschen"
+   ]
+  },
+  "entries": 62,
+  "classes": 25,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "midnightdust.eu": 2,
+   "www.midnightdust.eu": 1,
+   "discord.midnightdust.eu": 1
+  }
+ },
+ {
+  "file": "mixintrace-1.1.1+1.17.jar",
+  "bytes": 7237,
+  "sha256": "d792b8ef8ba1f021e1ef666216797123f4884d9bb7b1f12e10dd70774758b0cf",
+  "sha1": "6f1400b7ba8db6a83bfed8f04f18149bcf466aa7",
+  "expected_sha1": "7fbb0130db0e427ee7180d304dfa65c46f0e3b69",
+  "fabric": {
+   "id": "mixintrace",
+   "version": "1.1.1+1.17",
+   "name": "MixinTrace",
+   "description": "Adds a list of mixins in the stack trace to crash reports",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.12.0",
+    "minecraft": "*"
+   },
+   "entrypoints": [],
+   "mixins": 1,
+   "authors": [
+    "comp500"
+   ]
+  },
+  "entries": 16,
+  "classes": 3,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "modernfix-5.26.3-build.2.jar",
+  "bytes": 611126,
+  "sha256": "b2f1794e12c78eec0b64ea2400df61d71540e5d9ed5c07505d36c846e60ba6a9",
+  "sha1": "071ea46514ecd286b601b3238ed0b8e35150d7cd",
+  "expected_sha1": "5a51d1a9768bbf9943e6eef83abf43d2b82baa30",
+  "fabric": {
+   "id": "modernfix",
+   "version": "5.26.3-build.2",
+   "name": "ModernFix",
+   "description": "Egregious, yet effective performance improvements for modern Minecraft",
+   "license": "LGPL-3.0",
+   "environment": "*",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.16.10"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu",
+    "preLaunch"
+   ],
+   "mixins": 2,
+   "authors": [
+    "embeddedt"
+   ]
+  },
+  "entries": 340,
+  "classes": 217,
+  "nested_jars": [
+   "META-INF/jars/mixinextras-fabric-0.4.1.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 13,
+   "modrinth.com": 1,
+   "ko-fi.com": 1,
+   "www.curseforge.com": 1,
+   "spark.lucko.me": 1
+  }
+ },
+ {
+  "file": "modmenu-17.0.1.jar",
+  "bytes": 897813,
+  "sha256": "01a961b401b12a9801998fd27afc51fdc319e8fa4d5c4e26fd8474f0e4a8206e",
+  "sha1": "1b31eb27e104e0c942c7d64ef27c045508e999e8",
+  "expected_sha1": "d5612d70bda58e0179b177ca9990e57471e67d19",
+  "fabric": {
+   "id": "modmenu",
+   "version": "17.0.1",
+   "name": "Mod Menu",
+   "description": "Adds a mod menu to view the list of mods you have installed.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabric-resource-loader-v1": "*",
+    "fabric-screen-api-v1": "*",
+    "fabric-key-binding-api-v1": "*",
+    "fabric-lifecycle-events-v1": "*",
+    "fabricloader": ">=0.17.2",
+    "minecraft": ">=1.21.11 <26"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Prospector",
+    "haykam821",
+    "TerraformersMC"
+   ]
+  },
+  "entries": 206,
+  "classes": 74,
+  "nested_jars": [
+   "META-INF/jars/fabric-api-base-1.0.5+4ebb5c083e.jar",
+   "META-INF/jars/fabric-key-binding-api-v1-1.1.7+4fc5413f3e.jar",
+   "META-INF/jars/fabric-lifecycle-events-v1-2.6.15+4ebb5c083e.jar",
+   "META-INF/jars/fabric-resource-loader-v1-1.0.10+78c8b4663e.jar",
+   "META-INF/jars/fabric-screen-api-v1-3.1.7+4ebb5c083e.jar",
+   "META-INF/jars/placeholder-api-2.8.2+1.21.10.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "api.modrinth.com": 2,
+   "modrinth.com": 2,
+   "github.com": 2,
+   "fabricmc.net": 1,
+   "meta.fabricmc.net": 1,
+   "www.minecraft.net": 1,
+   "aka.ms": 1,
+   "quiltmc.org": 1,
+   "meta.quiltmc.org": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "mountopacity-1.2.8+1.21.11-fabric.jar",
+  "bytes": 23905,
+  "sha256": "1f4bd54f8bd35b51b4852eeb94ec44bf391da152603b32408792873ccb04bc02",
+  "sha1": "6fe32f4e8f894da6e408d86b81883d9df9b39375",
+  "expected_sha1": "b8c297ae3fa60ec46e81019c474550ed387f9f12",
+  "fabric": {
+   "id": "mountopacity",
+   "version": "1.2.8",
+   "name": "Mount Opacity",
+   "description": "Opacity for entities you can ride.",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu",
+    "oneconfig:toggle"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 28,
+  "classes": 13,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 1
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "NBTac-FABRIC-1.21.11-2.1.jar",
+  "bytes": 282057,
+  "sha256": "1844f3d6a8bf7509159c1b4169fb80ddf0c47dcda02b0ecfdb19796a7e93645d",
+  "sha1": "c57202eefe67f2f2362086670cb22fad5a47c22d",
+  "expected_sha1": "c57202eefe67f2f2362086670cb22fad5a47c22d",
+  "fabric": {
+   "id": "nbtac",
+   "version": "2.1+mc1.21.11",
+   "name": "NBT Autocomplete",
+   "description": "Adds suggestions for NBT tags.",
+   "license": "LGPL-3.0-only",
+   "environment": "client",
+   "depends": {
+    "minecraft": ">=1.21.11 <26.1",
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "fabric-client-gametest",
+    "main",
+    "modmenu"
+   ],
+   "mixins": 2,
+   "authors": [
+    "mt1006"
+   ]
+  },
+  "entries": 218,
+  "classes": 169,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "NoChatRestrictions-Fabric-MC1.21.11-v1.1.0.jar",
+  "bytes": 14058,
+  "sha256": "933394187880ab6449a5e18dece05af85b09348e87029115fc3c831a4a89215d",
+  "sha1": "c4d6837a1b439edd44cf01a20da3debaf2780813",
+  "expected_sha1": "c4d6837a1b439edd44cf01a20da3debaf2780813",
+  "fabric": {
+   "id": "nochatrestrictions",
+   "version": "Fabric-MC1.21.11-v1.1.0",
+   "name": "No Chat Restrictions",
+   "description": "A mod dedicated to removing restrictions around the use of multiplayer features, including in-game chat.",
+   "license": "WTFPL",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": ">=1.21 <=1.21.11",
+    "java": ">=21",
+    "fabric": "*"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Aizistral"
+   ]
+  },
+  "entries": 22,
+  "classes": 7,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "notenoughcrashes-fabric-4.4.9+1.21.11.jar",
+  "bytes": 138451,
+  "sha256": "f2f8e6bd6f1851f7ff35362cf7e22bf98e99163a0a8ac48b0b3ebfc8919ec726",
+  "sha1": "67486f2de7e3c6feb14c5eb833d2bf23cf093131",
+  "expected_sha1": "bd074fca3afb865fd21fccfc491056d1fe2c2e82",
+  "fabric": {
+   "id": "notenoughcrashes",
+   "version": "4.4.9+1.21.11",
+   "name": "Not Enough Crashes",
+   "description": "Improves crashes in Minecraft - allows returning to title screen, blaming causing mods, and more.",
+   "license": "MIT",
+   "depends": {
+    "minecraft": ">=1.17",
+    "fabricloader": ">=0.12.0"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Fudge",
+    "Runemoro"
+   ]
+  },
+  "entries": 115,
+  "classes": 64,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 4,
+   "www.curseforge.com": 2,
+   "bytebin.lucko.me": 2,
+   "hastebin.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "numericalenchantments-1.0.1+1.21.1-fabric.jar",
+  "bytes": 106998,
+  "sha256": "8c0ffcd0f19c8ba212c08ee59935ef602a04df16fa8d04c8f8b8202f54dea832",
+  "sha1": "e6be05c47bcaa7f476ca0acf0db81468512f73c4",
+  "expected_sha1": "32b0a772ffbd0ec2d82e46bcc3c4bd6f0e7755e6",
+  "fabric": {
+   "id": "numericalenchantments",
+   "version": "1.0.1",
+   "name": "Numerical Enchantments",
+   "description": "Converts roman numerals to arabic numbers.",
+   "license": "LGPL-3.0!",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": ">=1.21",
+    "java": ">=17",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 22,
+  "classes": 4,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.0.8.jar",
+   "META-INF/jars/mixinsquared-fabric-0.2.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1,
+   "curseforge.com": 1
+  }
+ },
+ {
+  "file": "obe+1.21.11-1.2.16.jar",
+  "bytes": 262827,
+  "sha256": "e75e23d9d0c7ba2be1ae1441788a1517ab6986e35617dc498957ae1b06200fa0",
+  "sha1": "a4ca30d8f5b110d678a87a5c16cd5fa4845a6591",
+  "expected_sha1": "36b1e7bb4cad886075f7bd0d454eb32f74248fa5",
+  "fabric": {
+   "id": "obe",
+   "version": "1.2.16",
+   "name": "Optimized block entities",
+   "description": "Makes block entities render faster",
+   "license": "LGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu",
+    "oneconfig:toggle",
+    "sodium:config_api_user"
+   ],
+   "mixins": 1,
+   "authors": [
+    "maDU59_"
+   ]
+  },
+  "entries": 227,
+  "classes": 128,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 1
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "www.curseforge.com": 1,
+   "modrinth.com": 1,
+   "discord.gg": 1,
+   "ko-fi.com": 1
+  }
+ },
+ {
+  "file": "OneConfig-1.21.11-fabric-1.11.2.jar",
+  "bytes": 14567307,
+  "sha256": "cf3cd6d23185ff5eb176c0a9f6bc20d35979c202d1a69568826aeada6633bfb5",
+  "sha1": "3466e91caa4220b7d0b60159b4204d5123d366cd",
+  "expected_sha1": "6593e7df2964bcf8d57dd016e1c3243cd16eed0f",
+  "fabric": {
+   "id": "oneconfig",
+   "version": "1.11.2",
+   "name": "OneConfig",
+   "description": "Access all your mod settings in one place, with a sleek and intuitive interface.",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": ">=1.21.11 <=1.21.11",
+    "fabricloader": ">=0.19.5",
+    "fabric-language-kotlin": ">=1.14.4+kotlin.2.5.0",
+    "polycompose": ">=3.1.5",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu",
+    "preLaunch"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 471,
+  "classes": 307,
+  "nested_jars": [
+   "META-INF/oneconfig/modmenu-api-shim-intermediary.jar",
+   "META-INF/oneconfig/modmenu-api-shim.jar",
+   "META-INF/jars/adventure-api-4.25.0.jar",
+   "META-INF/jars/adventure-key-4.25.0.jar",
+   "META-INF/jars/adventure-platform-api-4.4.1.jar",
+   "META-INF/jars/adventure-platform-fabric-6.8.0.jar",
+   "META-INF/jars/adventure-text-logger-slf4j-4.25.0.jar",
+   "META-INF/jars/adventure-text-minimessage-4.25.0.jar",
+   "META-INF/jars/adventure-text-serializer-ansi-4.25.0.jar",
+   "META-INF/jars/adventure-text-serializer-commons-4.25.0.jar",
+   "META-INF/jars/adventure-text-serializer-gson-4.25.0.jar",
+   "META-INF/jars/adventure-text-serializer-json-4.25.0.jar",
+   "META-INF/jars/adventure-text-serializer-plain-4.25.0.jar",
+   "META-INF/jars/ansi-1.1.1.jar",
+   "META-INF/jars/common-image-3.15.3.jar",
+   "META-INF/jars/common-io-3.15.3.jar",
+   "META-INF/jars/common-lang-3.15.3.jar",
+   "META-INF/jars/commonmark-0.33.0.jar",
+   "META-INF/jars/config-1.11.2.jar",
+   "META-INF/jars/config-impl-1.11.2.jar",
+   "META-INF/jars/core-3.9.0.jar",
+   "META-INF/jars/design-tokens-0.1.0.jar",
+   "META-INF/jars/design-ui-0.1.0.jar",
+   "META-INF/jars/events-1.11.2.jar",
+   "META-INF/jars/examination-api-1.3.0.jar",
+   "META-INF/jars/examination-string-1.3.0.jar",
+   "META-INF/jars/hud-1.11.2.jar",
+   "META-INF/jars/hypixel-data-0.2.0.jar",
+   "META-INF/jars/hypixel-mod-api-1.0.1+build.1+mc1.21.jar",
+   "META-INF/jars/imageio-bmp-3.15.3.jar",
+   "META-INF/jars/imageio-core-3.15.3.jar",
+   "META-INF/jars/imageio-metadata-3.15.3.jar",
+   "META-INF/jars/imageio-webp-3.15.3.jar",
+   "META-INF/jars/internal-1.11.2.jar",
+   "META-INF/jars/java-objc-bridge-1.3.0.jar",
+   "META-INF/jars/json-3.9.0.jar",
+   "META-INF/jars/mixinsquared-common-0.3.7-beta.1.jar",
+   "META-INF/jars/mod-toggles-1.0.0.jar",
+   "META-INF/jars/notifications-1.11.2.jar",
+   "META-INF/jars/option-1.1.0.jar",
+   "META-INF/jars/snakeyaml-2.7.jar",
+   "META-INF/jars/toml-3.9.0.jar",
+   "META-INF/jars/ui-1.11.2.jar",
+   "META-INF/jars/ui-compat-1.11.2.jar",
+   "META-INF/jars/utils-1.11.2.jar",
+   "META-INF/jars/yaml-3.9.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 8,
+   "polyfrost": 4559
+  },
+  "suspicious": {},
+  "domains": {
+   "translations.r2.polyfrost.org": 3,
+   "raw.githubusercontent.com": 1,
+   "polyfrost.org": 1,
+   "github.com": 1,
+   "inv.wtf": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "optigui-2.3.0-beta.9+1.21.9.jar",
+  "bytes": 594312,
+  "sha256": "661806ec8dfea1750df5ae81470ef2fe60af780af9e8b5079e20fea898a8cbf6",
+  "sha1": "fa38d555bd5fd8cca19843dd500cbcf314d8da3f",
+  "expected_sha1": "d79e193539ad7920382648083e6c61b7fc053d2c",
+  "fabric": {
+   "id": "optigui",
+   "version": "2.3.0-beta.9+1.21.9",
+   "name": "OptiGUI",
+   "description": "Blazing fast custom GUI textures on Fabric and Quilt with built-in OptiFine custom GUI resource pack support",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-events-interaction-v0": "*",
+    "fabric-key-binding-api-v1": "*",
+    "fabric-lifecycle-events-v1": "*",
+    "fabric-networking-api-v1": "*",
+    "fabric-resource-loader-v0": "*",
+    "fabric-language-kotlin": ">=1.11.0+kotlin.2.0.0",
+    "minecraft": ">=1.21.9",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    {
+     "name": "opekope2",
+     "contact": {
+      "homepage": "https://opekope2.dev",
+      "github": "https://github.com/opekope2"
+     }
+    }
+   ]
+  },
+  "entries": 179,
+  "classes": 144,
+  "nested_jars": [
+   "META-INF/jars/commons-text-1.12.0.jar",
+   "META-INF/jars/ini4j-0.5.4.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 8,
+   "opekope2.dev": 2
+  }
+ },
+ {
+  "file": "OptiPainting-1.1.0+1.21.10.jar",
+  "bytes": 4284,
+  "sha256": "f9d55dcb0eacff3f53522a7a5049e2c8c2ee98050239e8fe185b569f4eaaf141",
+  "sha1": "1e7e53c02623a11772b80ced1ec362e79f4c7c6d",
+  "expected_sha1": "1977cb081d7efd6de4ba74a3b5587918f5cb238d",
+  "fabric": {
+   "id": "optipainting",
+   "version": "1.1.0+1.21.10",
+   "name": "OptiPainting",
+   "description": "Optimises painting rendering.",
+   "license": "LGPL-3.0-or-later",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": ">=1.21.10"
+   },
+   "mixins": 1,
+   "authors": [
+    "isXander",
+    "Microcontrollers"
+   ]
+  },
+  "entries": 11,
+  "classes": 1,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "isxander.dev": 1
+  }
+ },
+ {
+  "file": "overflowanimations-5.1.13+1.21.11-fabric.jar",
+  "bytes": 1229164,
+  "sha256": "00ef67631a123e195aae25fe0d2e2ca9cfcacc3562ae7f2718ee6c7439685e04",
+  "sha1": "0a74121ae706656cb90eaca29b9ec3253e93e6a2",
+  "expected_sha1": "7f526637ff336bd1360035227bc5306c680ff637",
+  "fabric": {
+   "id": "overflowanimations",
+   "version": "5.1.13",
+   "name": "OverflowAnimations",
+   "description": "Visual Tweaks/QOL Settings For Modern Minecraft Versions, Aimed At 1.7/1.8 players.",
+   "license": "GPL-3.0-with-linking-exception",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "fabric-networking-api-v1": "*",
+    "fabric-command-api-v2": "*",
+    "fabric-resource-loader-v0": "*",
+    "fabric-language-kotlin": "*",
+    "oneconfigv1": ">=1.8.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Mixces",
+    "lowercasebtw"
+   ]
+  },
+  "entries": 537,
+  "classes": 328,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.2.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 2,
+   "polyfrost": 3334
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "polyfrost.org": 1,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "overflowparticles-1.2.9+1.21.11.jar",
+  "bytes": 104117,
+  "sha256": "6c35b324f0438507cb952f5f4720a1978f84ee17fe621d9efad43e092b877f92",
+  "sha1": "cab164147250650c229345218399e43108ee486a",
+  "expected_sha1": "f572e83397a789cf56800adb4399f670a0b3a14b",
+  "fabric": {
+   "id": "overflowparticles",
+   "version": "1.2.9",
+   "name": "OverflowParticles",
+   "description": "",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.11.0",
+    "fabric-language-kotlin": ">=1.13.8+kotlin.2.3.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 72,
+  "classes": 49,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 4,
+   "polyfrost": 502
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 3
+  }
+ },
+ {
+  "file": "overlaytweaks-2.0.5+1.21.11-fabric.jar",
+  "bytes": 20023,
+  "sha256": "b0b5857a8a2dd8a0fdd44d7b3841abee5f8cb0c6b2f8ac099b8f64e5941b7e4e",
+  "sha1": "9e642be1c6f4d9b9e1cd6e2dfae87c026a8be2c9",
+  "expected_sha1": "31c21ed6c6a989058235c42198c06236eacd15ec",
+  "fabric": {
+   "id": "overlaytweaks",
+   "version": "2.0.5",
+   "name": "Overlay Tweaks",
+   "description": "Small tweaks to Minecraft's overlays!",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "oneconfigv1": ">=1.4.1"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 26,
+  "classes": 11,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 22
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "packed_packs-fabric-2.5.0+1.21.11.jar",
+  "bytes": 1009020,
+  "sha256": "f0724b23fa975171289a728fe4d40839cb9be1aa43f7fc20a8d071a8eac18666",
+  "sha1": "e23eb975e96688aac71d2b796cd73fc8d2875604",
+  "expected_sha1": "440b543e591f90f7548773586d54e7f1f160eee1",
+  "fabric": {
+   "id": "packed_packs",
+   "version": "2.5.0+1.21.11",
+   "name": "Packed Packs",
+   "description": "Pack packs into profiles with multiple selection, drag and drop, and extended mouse and keyboard controls.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "fidgetz": "*"
+   },
+   "entrypoints": [
+    "modmenu",
+    "packed_packs"
+   ],
+   "mixins": 2,
+   "authors": [
+    "fishstiz"
+   ]
+  },
+  "entries": 380,
+  "classes": 279,
+  "nested_jars": [
+   "META-INF/jars/fidgetz-fabric-0.7.5+1.21.11.jar",
+   "META-INF/jars/packed_packs_api-fabric-2.5.0+1.21.11.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {
+   "ProcessBuilder": 1
+  },
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "particle_core-0.3.2+1.21.11.jar",
+  "bytes": 102259,
+  "sha256": "14c6d3ca7b9389fac867b028ab859acea5580e15de39100593db4b6aa0dfc974",
+  "sha1": "d745e1e314c23ea3d77c5ca6edac1f5bcb72a5a8",
+  "expected_sha1": "9d5b466bd0eabcf49564c760b9e88d781cbe0feb",
+  "fabric": {
+   "id": "particle_core",
+   "version": "0.3.2+1.21.11",
+   "name": "Particle Core",
+   "description": "Particle optimizations. Particle culling, rendering optimization, and configurable disabling of particles.",
+   "license": "MIT License",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-language-kotlin": ">=1.13.2+kotlin.2.1.20",
+    "minecraft": "=1.21.11",
+    "java": ">=21",
+    "fzzy_config": ">=0.7.5"
+   },
+   "entrypoints": [
+    "client",
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "fzzyhmstrs"
+   ]
+  },
+  "entries": 74,
+  "classes": 51,
+  "nested_jars": [
+   "META-INF/jars/conditional-mixin-0.5.1.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "polyblur-2.2.11+1.21.11.jar",
+  "bytes": 114121,
+  "sha256": "a23a3ce5df2508090dd6b192a61834ebd15d4565418b5bc24cb4e29f908d2b8a",
+  "sha1": "b837b9ef3de7c74c800f1108309f74572181c9dc",
+  "expected_sha1": "72776701513d08a099c88b10f0418c81afcacb0a",
+  "fabric": {
+   "id": "polyblur",
+   "version": "2.2.11",
+   "name": "PolyBlur",
+   "description": "Motion blur",
+   "license": "GPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "fabric-language-kotlin": "*",
+    "oneconfigv1": ">=1.8.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 79,
+  "classes": 42,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 302
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "polycompose-1.21.11-fabric-3.1.6.jar",
+  "bytes": 15892593,
+  "sha256": "bf8606b0396516fffa31015cb713ba918eb6420be8e3671aea055febcf99fae7",
+  "sha1": "faaa13ab5d90af0bf0a0602cb088c0452d8c5f2f",
+  "expected_sha1": "8c920bab0f8d7ccd5ded2d11f90cc5b0cfaee7de",
+  "fabric": {
+   "id": "polycompose",
+   "version": "3.1.6",
+   "name": "PolyCompose",
+   "description": "Library mod for building Minecraft screens and overlays with Compose.",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": ">=1.21.11 <=1.21.11",
+    "java": ">=21",
+    "fabric-language-kotlin": ">=1.14.4+kotlin.2.5.0"
+   },
+   "entrypoints": [
+    "client",
+    "controlify"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 563,
+  "classes": 456,
+  "nested_jars": [
+   "META-INF/jars/common-image-3.15.3.jar",
+   "META-INF/jars/common-io-3.15.3.jar",
+   "META-INF/jars/common-lang-3.15.3.jar",
+   "META-INF/jars/fabric-api-base-1.0.5+4ebb5c083e.jar",
+   "META-INF/jars/fabric-resource-loader-v1-1.0.10+78c8b4663e.jar",
+   "META-INF/jars/imageio-bmp-3.15.3.jar",
+   "META-INF/jars/imageio-core-3.15.3.jar",
+   "META-INF/jars/imageio-metadata-3.15.3.jar",
+   "META-INF/jars/imageio-webp-3.15.3.jar",
+   "META-INF/jars/polycompose-core-3.1.6.jar",
+   "META-INF/jars/animation-core-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/animation-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/annotation-jvm-1.9.1.jar",
+   "META-INF/jars/collection-jvm-1.6.0.jar",
+   "META-INF/jars/core-common-2.2.0.jar",
+   "META-INF/jars/foundation-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/foundation-layout-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/graphics-shapes-desktop-1.1.0.jar",
+   "META-INF/jars/jbr-api-1.9.0.jar",
+   "META-INF/jars/jspecify-1.0.0.jar",
+   "META-INF/jars/lifecycle-common-jvm-2.11.0.jar",
+   "META-INF/jars/lifecycle-runtime-compose-desktop-2.11.0.jar",
+   "META-INF/jars/lifecycle-runtime-desktop-2.11.0.jar",
+   "META-INF/jars/lifecycle-viewmodel-compose-desktop-2.11.0.jar",
+   "META-INF/jars/lifecycle-viewmodel-desktop-2.11.0.jar",
+   "META-INF/jars/lifecycle-viewmodel-savedstate-desktop-2.11.0.jar",
+   "META-INF/jars/material-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/material-ripple-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/navigation-common-desktop-2.10.0.jar",
+   "META-INF/jars/navigation-compose-desktop-2.10.0-rc01.jar",
+   "META-INF/jars/navigation-runtime-desktop-2.10.0.jar",
+   "META-INF/jars/navigationevent-compose-desktop-1.1.1.jar",
+   "META-INF/jars/navigationevent-desktop-1.1.1.jar",
+   "META-INF/jars/runtime-annotation-jvm-1.13.0-alpha03.jar",
+   "META-INF/jars/runtime-desktop-1.13.0-alpha03.jar",
+   "META-INF/jars/runtime-retain-desktop-1.13.0-alpha03.jar",
+   "META-INF/jars/runtime-saveable-desktop-1.13.0-alpha03.jar",
+   "META-INF/jars/savedstate-compose-desktop-1.5.0.jar",
+   "META-INF/jars/savedstate-desktop-1.5.0.jar",
+   "META-INF/jars/ui-backhandler-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/ui-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/ui-geometry-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/ui-graphics-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/ui-text-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/ui-unit-desktop-1.13.0-alpha02.jar",
+   "META-INF/jars/ui-util-desktop-1.13.0-alpha02.jar"
+  ],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 7601
+  },
+  "suspicious": {
+   "ProcessBuilder": 1
+  },
+  "domains": {
+   "github.com": 2,
+   "polyfrost.org": 1,
+   "sessionserver.mojang.com": 1
+  }
+ },
+ {
+  "file": "polycrosshair-2.0.14+1.21.11.jar",
+  "bytes": 231081,
+  "sha256": "8df7d1c135a0ae698e291a65fdbbb3473496f64cf686b6716e635314fec04a74",
+  "sha1": "ce52555285c9978f025509ee8970fed5fdca4f82",
+  "expected_sha1": "ce52555285c9978f025509ee8970fed5fdca4f82",
+  "fabric": {
+   "id": "polycrosshair",
+   "version": "2.0.14",
+   "name": "PolyCrosshair",
+   "description": "Draw and use your own custom crosshair.",
+   "license": "LGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "fabric-language-kotlin": "*",
+    "oneconfigv1": ">=1.11.2"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 80,
+  "classes": 64,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 2,
+   "polyfrost": 1220
+  },
+  "suspicious": {},
+  "domains": {
+   "polyfrost.org": 1,
+   "github.com": 1
+  }
+ },
+ {
+  "file": "polydium-1.4.43+1.21.11.jar",
+  "bytes": 26065677,
+  "sha256": "c10fb1ac34f461f19b5dca80aed7eed02dec97f47e01421e42f27dd8016cf9f3",
+  "sha1": "e0bd51742dc5eb001c533c44cd05cb1ac1c821a1",
+  "expected_sha1": null,
+  "fabric": {
+   "id": "polydium",
+   "version": "1.4.43",
+   "name": "Polydium",
+   "description": "Client performance optimizations for TwoClient",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabric-api": "*",
+    "fabricloader": ">=0.16.0",
+    "java": ">=21",
+    "fabric-language-kotlin": ">=1.13.13",
+    "oneconfigv1": ">=1.11.2"
+   },
+   "entrypoints": [
+    "client",
+    "mixinsquared",
+    "mixinsquared-adjuster",
+    "preLaunch"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 1039,
+  "classes": 897,
+  "nested_jars": [
+   "META-INF/jars/lwjgl-shaderc-3.3.3-natives-linux.jar",
+   "META-INF/jars/lwjgl-shaderc-3.3.3-natives-macos-arm64.jar",
+   "META-INF/jars/lwjgl-shaderc-3.3.3-natives-macos.jar",
+   "META-INF/jars/lwjgl-shaderc-3.3.3-natives-windows-arm64.jar",
+   "META-INF/jars/lwjgl-shaderc-3.3.3-natives-windows.jar",
+   "META-INF/jars/lwjgl-shaderc-3.3.3.jar",
+   "META-INF/jars/lwjgl-spvc-3.3.3-natives-linux.jar",
+   "META-INF/jars/lwjgl-spvc-3.3.3-natives-macos-arm64.jar",
+   "META-INF/jars/lwjgl-spvc-3.3.3-natives-macos.jar",
+   "META-INF/jars/lwjgl-spvc-3.3.3-natives-windows-arm64.jar",
+   "META-INF/jars/lwjgl-spvc-3.3.3-natives-windows.jar",
+   "META-INF/jars/lwjgl-spvc-3.3.3.jar",
+   "META-INF/jars/lwjgl-vma-3.3.3-natives-linux.jar",
+   "META-INF/jars/lwjgl-vma-3.3.3-natives-macos-arm64.jar",
+   "META-INF/jars/lwjgl-vma-3.3.3-natives-macos.jar",
+   "META-INF/jars/lwjgl-vma-3.3.3-natives-windows-arm64.jar",
+   "META-INF/jars/lwjgl-vma-3.3.3-natives-windows.jar",
+   "META-INF/jars/lwjgl-vma-3.3.3.jar",
+   "META-INF/jars/lwjgl-vulkan-3.3.3.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.7-beta.3.jar"
+  ],
+  "native_entries": [
+   "macos/arm64/org/lwjgl/vulkan/libMoltenVK.dylib",
+   "macos/x64/org/lwjgl/vulkan/libMoltenVK.dylib"
+  ],
+  "branding": {
+   "Polyfrost": 1,
+   "polyfrost": 5022
+  },
+  "suspicious": {
+   "ProcessBuilder": 2
+  },
+  "domains": {}
+ },
+ {
+  "file": "polyhitbox-1.4.5+1.21.11.jar",
+  "bytes": 112222,
+  "sha256": "90e95529a04dbed799ad4606a1f382379754e071aba7410fcf92c655fcd4f141",
+  "sha1": "4b012c9a9103e91689e60fa93608fdd9124bdf8e",
+  "expected_sha1": "4b012c9a9103e91689e60fa93608fdd9124bdf8e",
+  "fabric": {
+   "id": "polyhitbox",
+   "version": "1.4.5",
+   "name": "PolyHitbox",
+   "description": "Highly customizable entity hitbox visualization for PvP.",
+   "license": "LGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.8.0",
+    "fabric-language-kotlin": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 52,
+  "classes": 34,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 456
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "polyfrost.org": 1
+  }
+ },
+ {
+  "file": "polynametag-1.4.0+1.21.11.jar",
+  "bytes": 49892,
+  "sha256": "e5db90411f13718a595a71ffdf3b41363a88efd3ee0a4ebd0610cb50d6234546",
+  "sha1": "1102295e62b74a738089773d908240414813fbfe",
+  "expected_sha1": "486d5bdda49ffae087328350994d970373a11f5d",
+  "fabric": {
+   "id": "polynametag",
+   "version": "1.4.0",
+   "name": "PolyNametag",
+   "description": "",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.11.2",
+    "fabric-language-kotlin": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 43,
+  "classes": 25,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 4,
+   "polyfrost": 100
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 3
+  }
+ },
+ {
+  "file": "polyplus-2.6.8+1.21.11.jar",
+  "bytes": 91564015,
+  "sha256": "f5f2e98b2752861d86b4142093468fcb89060cc7289bbaa45d1129bb0717007f",
+  "sha1": "d0fef1b5246dcd69e572511d4a5d80de6e1af282",
+  "expected_sha1": null,
+  "fabric": {
+   "id": "polyplus",
+   "version": "2.6.8",
+   "name": "PolyPlus",
+   "description": "Various expansions for the OneClient 'modpack'",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabric-api": "*",
+    "fabricloader": ">=0.16.0",
+    "java": ">=21",
+    "fabric-language-kotlin": ">=1.14.1",
+    "oneconfigv1": ">=1.11.2",
+    "polycompose": ">=3.1.5"
+   },
+   "entrypoints": [
+    "client",
+    "debugify",
+    "mixinsquared",
+    "preLaunch",
+    "voicechat"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 9315,
+  "classes": 8725,
+  "nested_jars": [
+   "META-INF/jars/MediaSession-1.0.0.jar",
+   "META-INF/jars/concentus-1.0.2.jar",
+   "META-INF/jars/eos-2.2.0.jar",
+   "META-INF/jars/javamp3-1.0.1.jar",
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.7-beta.3.jar",
+   "META-INF/jars/plusrenderer-1.3.3.jar",
+   "META-INF/jars/rnnoise4j-2.1.3.jar"
+  ],
+  "native_entries": [
+   "natives/EOSSDK-Win64-Shipping.dll",
+   "natives/libEOSSDK-Linux-Shipping.so",
+   "natives/libEOSSDK-Mac-Shipping.dylib",
+   "natives/xaudio2_9redist.dll"
+  ],
+  "branding": {
+   "OneClient": 564,
+   "Polyfrost": 25,
+   "polyfrost": 163558,
+   "oneclient": 34,
+   "ONECLIENT": 7
+  },
+  "suspicious": {
+   "ProcessBuilder": 5
+  },
+  "domains": {
+   "polyfrost.org": 17,
+   "youtrack.jetbrains.com": 12,
+   "api.minecraftservices.com": 10,
+   "data-v2.polyfrost.org": 5,
+   "api.modrinth.com": 5,
+   "www.minecraft.net": 5,
+   "login.microsoftonline.com": 4,
+   "support.xbox.com": 4,
+   "plus-staging.polyfrost.org": 3,
+   "localhost": 3,
+   "status.polyfrost.org": 3,
+   "optifine.net": 3
+  }
+ },
+ {
+  "file": "polysprint-1.3.8+1.21.11.jar",
+  "bytes": 67516,
+  "sha256": "1f573d0b3fd07f8a51059dfb4ca4154b592ac03bed08f8fdf0751860cfe354c6",
+  "sha1": "3abfbb0613714a6df3d34298ad1f5956403e5ec6",
+  "expected_sha1": null,
+  "fabric": {
+   "id": "polysprint",
+   "version": "1.3.8",
+   "name": "PolySprint",
+   "license": "GPL-3.0-or-later",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "1.21.11",
+    "oneconfigv1": ">=1.11.2",
+    "fabric-language-kotlin": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 50,
+  "classes": 32,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 414
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "polytime-1.3.5+1.21.11.jar",
+  "bytes": 100535,
+  "sha256": "6bd9a0823df5e17109f0cf9f63929280ca89a1125136c79c16853515a52edf34",
+  "sha1": "bb5ec11ef7645d3ceed78a598b29f669eb04482f",
+  "expected_sha1": "d021aaff9ec08c12a2246cccbf281c553d428400",
+  "fabric": {
+   "id": "polytime",
+   "version": "1.3.5",
+   "name": "PolyTime",
+   "description": "",
+   "license": "GPL 3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.8.0",
+    "fabric-language-kotlin": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "PolyFrost",
+    "DeDiamondPro"
+   ]
+  },
+  "entries": 83,
+  "classes": 59,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 126
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "ip-api.com": 1
+  }
+ },
+ {
+  "file": "polytone-1.21.11-6.6.0-fabric.jar",
+  "bytes": 1561482,
+  "sha256": "1e184ead30f634e0d0472077d42425cd94519c8b4806c79b9aa9ef664720d619",
+  "sha1": "200d6a96ba4b60ade50e3e01420676423e58431b",
+  "expected_sha1": "b6b9d6d84dd53286512e533eee40cf5779ee7bf9",
+  "fabric": {
+   "id": "polytone",
+   "version": "1.21.11-6.6.0",
+   "name": "Polytone",
+   "description": "Your Resource Packs Best Friend",
+   "license": "Supplementaries Team License v.1.5",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18",
+    "fabric": ">=0.140.0+1.21.11",
+    "minecraft": "=1.21.11"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu",
+    "packed_packs"
+   ],
+   "mixins": 2,
+   "authors": [
+    "MehVahdJukaar, Plantkillable"
+   ]
+  },
+  "entries": 647,
+  "classes": 533,
+  "nested_jars": [
+   "META-INF/jars/codecui-fabric-1.21.11-1.4.3.jar",
+   "META-INF/jars/exp4j-0.4.8.jar",
+   "META-INF/jars/nexp-1.2.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "www.curseforge.com": 1,
+   "ko-fi.com": 1,
+   "www.patreon.com": 1,
+   "discord.com": 1
+  }
+ },
+ {
+  "file": "polyweather-1.3.3+1.21.11.jar",
+  "bytes": 52472,
+  "sha256": "8be078af9e3bfa52476e8185893c3be03e3f43ddc74d19db8ee8e24ddb3ecea8",
+  "sha1": "5961ae9d23828e9f4ea2b611e7caf00ae1b9cc18",
+  "expected_sha1": "37de2857e02ee01cff1a31778699d95448ceb81b",
+  "fabric": {
+   "id": "polyweather",
+   "version": "1.3.3",
+   "name": "PolyWeather",
+   "description": "",
+   "license": "GPL 3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "oneconfigv1": ">=1.8.0",
+    "fabric-language-kotlin": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "PolyFrost",
+    "DeDiamondPro"
+   ]
+  },
+  "entries": 45,
+  "classes": 27,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 177
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 3,
+   "ip-api.com": 1,
+   "api.open-meteo.com": 1
+  }
+ },
+ {
+  "file": "quick-pack-fabric-1.5.2+1.21.11.jar",
+  "bytes": 19550,
+  "sha256": "975d3ed3768444896c194b241bd1d437aabc7dc7ecc5af46b6f1533eb81a7079",
+  "sha1": "87d38f9c0e3ce44144de1409220c2317180bedbe",
+  "expected_sha1": "36ddd098f9036c2dd1dd7718e175bf45f6a356e0",
+  "fabric": {
+   "id": "quick-pack",
+   "version": "1.5.2",
+   "name": "quick-pack",
+   "description": "Improve datapack / resourcepack zip file loading times",
+   "license": "GPLv3",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.17.3",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Drex"
+   ]
+  },
+  "entries": 29,
+  "classes": 14,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {}
+ },
+ {
+  "file": "REDACTION-2.2.0+1.21.11.jar",
+  "bytes": 82140,
+  "sha256": "5b50b0517258b877849e4b3f0b0cb9b0df32ebc6f6005bf248bc7f88ef806030",
+  "sha1": "a9a355c0d46fa8866703fb1b9b12e4fbac17ef7f",
+  "expected_sha1": "28d1024bf2e7f549efe464ab47ef4bcf05de71a6",
+  "fabric": {
+   "id": "redaction",
+   "version": "2.2.0",
+   "name": "REDACTION",
+   "description": "THE CLEANEST MINECRAFT EXPERIENCE EVER (no hacks included).",
+   "license": "GPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.17",
+    "oneconfigv1": ">=1.8.0",
+    "fabric-screen-api-v1": "*",
+    "fabric-language-kotlin": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 39,
+  "classes": 22,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 220
+  },
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "remember-my-txt-1.0.6+MC1.21.6.jar",
+  "bytes": 7892,
+  "sha256": "dd991e317bc55b2b4be2c5111814aee7e87da21618a9818c7f7f13fff20191bd",
+  "sha1": "0e55f92fbee59d824a444d2e16a8069d5ecc6645",
+  "expected_sha1": "aea672740ab8d728e3f361d93c7a151e58c361b4",
+  "fabric": {
+   "id": "remember-my-txt",
+   "version": "1.0.6+MC1.21.6",
+   "name": "Remember My Txt",
+   "description": "Remember My Txt makes sure unrecognized values in the options.txt file get saved when changing other options, preventing things like losing keybinds when you are waiting for a mod to port to a newer version of Minecraft.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.0"
+   },
+   "mixins": 1,
+   "authors": [
+    "DuncanRuns"
+   ]
+  },
+  "entries": 16,
+  "classes": 3,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 1
+  }
+ },
+ {
+  "file": "rendertweaks-2.5.0+1.21.11-fabric.jar",
+  "bytes": 26625,
+  "sha256": "575cb623048cfd18cb1c5e495a66122209f6b15f3b53726222638cad3c137d8d",
+  "sha1": "19804df9c843b5329577f949b4e7413c58938ef5",
+  "expected_sha1": null,
+  "fabric": {
+   "id": "rendertweaks",
+   "version": "2.5.0",
+   "name": "Render Tweaks",
+   "description": "Allows modifying the rendering of some in world things.",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "oneconfigv1": "*"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 35,
+  "classes": 17,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 17
+  },
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "ResourcefulConfig-fabric-1.21.11-3.11.3.jar",
+  "bytes": 438618,
+  "sha256": "80869612158eb9e175346ca38bd76875e69ec7bde0f411f1dad9591a8c582695",
+  "sha1": "d4654702f7cdfcb3fcc62c6e84e397d19dda3044",
+  "expected_sha1": "d4654702f7cdfcb3fcc62c6e84e397d19dda3044",
+  "fabric": {
+   "id": "resourcefulconfig",
+   "version": "3.11.3",
+   "name": "Resourcefulconfig",
+   "description": "",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": ">=1.21.11"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu",
+    "server"
+   ],
+   "mixins": 1,
+   "authors": [
+    "ThatGravyBoat"
+   ]
+  },
+  "entries": 353,
+  "classes": 238,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "example.com": 2,
+   "github.com": 2,
+   "minecraft.wiki": 1,
+   "teamresourceful.com": 1,
+   "config.teamresourceful.com": 1,
+   "resourcefulbees.com": 1
+  }
+ },
+ {
+  "file": "Resourcify (1.21.11-fabric)-1.8.8.jar",
+  "bytes": 2918310,
+  "sha256": "e80a96dad4a04079a997f4aebf2a466347c7cc8a159b334fa30a27bea03ea816",
+  "sha1": "d37cf35dbc9ba6499f5db5339f3e02a5c23c9674",
+  "expected_sha1": "fca22ff20048363afe20da9e8fdf22a1bf60437f",
+  "fabric": {
+   "id": "resourcify",
+   "version": "1.8.8",
+   "name": "Resourcify",
+   "description": "In-game resource pack, data pack and shader browser",
+   "license": "LGPL 3.0",
+   "environment": "client",
+   "depends": {
+    "fabric-language-kotlin": ">=1.11.0+kotlin.2.0.0",
+    "fabricloader": ">=0.15.0",
+    "fabric-resource-loader-v0": "*",
+    "minecraft": ">=1.21.11 <=1.21.11"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "DeDiamondPro"
+   ]
+  },
+  "entries": 1585,
+  "classes": 1429,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "www.ccil.org": 21,
+   "xml.org": 20,
+   "api.modrinth.com": 13,
+   "api.curseforge.com": 11,
+   "maven.apache.org": 9,
+   "www.w3.org": 6,
+   "github.com": 5,
+   "modrinth.com": 5,
+   "localhost": 2,
+   "api.dediamondpro.dev": 1,
+   "wsrv.nl": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "respackopts-4.14.3.jar",
+  "bytes": 530409,
+  "sha256": "42ef3e7baa95109529b13d6c4b1b23c09efa09aee8aca2c0e2bbc40a8e38e6f7",
+  "sha1": "f434d41d0d0b79e2db6f00f4bf5d25b37185eecc",
+  "expected_sha1": "c41365e8fb7011c8ac5190171bdaa11cf07ab794",
+  "fabric": {
+   "id": "respackopts",
+   "version": "4.14.3",
+   "name": "Resource Pack Options",
+   "description": "Config menus for resource packs",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.12.0",
+    "fabric-api": "*",
+    "minecraft": "*",
+    "libjf-base": ">=3.0.0",
+    "libjf-data-manipulation-v0": ">=3.17.0",
+    "libjf-config-core-v2": ">=3.17.0"
+   },
+   "entrypoints": [
+    "client",
+    "frex",
+    "libjf:config",
+    "libjf:config_naming",
+    "libjf:resource_pack_entry_widget",
+    "libjf:resource_pack_interceptor",
+    "main",
+    "modmenu",
+    "respackopts:client_save_hook",
+    "respackopts:save_hook"
+   ],
+   "mixins": 2,
+   "authors": [
+    "JFronny"
+   ]
+  },
+  "entries": 189,
+  "classes": 146,
+  "nested_jars": [
+   "META-INF/jars/muscript-all-1.8.0-SNAPSHOT.jar",
+   "META-INF/jars/muscript-json-1.8.0-SNAPSHOT.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "git.jfronny.dev": 2,
+   "jfronny.gitlab.io": 1
+  }
+ },
+ {
+  "file": "ScalableLux-0.1.6+fabric.c25518a-all.jar",
+  "bytes": 165887,
+  "sha256": "fd78d4c9630c74bd71ecca10ac1756afde53d7b1c764c2e586a1ec4b2b71b6aa",
+  "sha1": "2a7aa488fb379623d103bf8574289ca9f71823e2",
+  "expected_sha1": "9df93ab6442fa374c17fab6b5181fe2c215d9d5b",
+  "fabric": {
+   "id": "scalablelux",
+   "version": "0.1.6+fabric.c25518a",
+   "name": "ScalableLux",
+   "description": "Rewrites the light engine to fix lighting performance and lighting errors",
+   "license": "LGPL-3.0-only",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": ">1.21.1"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Spottedleaf",
+    "ishland"
+   ]
+  },
+  "entries": 106,
+  "classes": 70,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "sciophobia-1.2.5+1.21.11-fabric.jar",
+  "bytes": 128373,
+  "sha256": "3a2764f80f9537c529ecffeb4dc03aed669e311b07ec0ab8fea783d8ea452741",
+  "sha1": "22215f0a9cf43f4f3552453f14df515d654cc7ba",
+  "expected_sha1": "3cd7a96b3ba721e6d088f333d79cb8a2a39186cc",
+  "fabric": {
+   "id": "sciophobia",
+   "version": "1.2.5",
+   "name": "Sciophobia",
+   "description": "Customize Minecraft's text shadow!",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers",
+    "Wyvest"
+   ]
+  },
+  "entries": 23,
+  "classes": 5,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "screencapper-2.4.1+1.21.11.jar",
+  "bytes": 1835281,
+  "sha256": "4d514e6565814a8b967063905934ec957e35886a1113173d91b8b04e6440b816",
+  "sha1": "13210b75ed2f7534dfac980d1abef7f1c5d3a5c6",
+  "expected_sha1": "13210b75ed2f7534dfac980d1abef7f1c5d3a5c6",
+  "fabric": {
+   "id": "screencapper",
+   "version": "2.4.1",
+   "name": "Screencapper",
+   "description": "A highly advanced screenshot mod.",
+   "license": "AGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "java": ">=21",
+    "fabric-language-kotlin": "*",
+    "oneconfigv1": ">=1.10.0",
+    "polycompose": ">=3.0.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Deftu"
+   ]
+  },
+  "entries": 650,
+  "classes": 574,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 1129,
+   "Polyfrost": 2
+  },
+  "suspicious": {},
+  "domains": {
+   "www.flickr.com": 10,
+   "example.com": 4,
+   "photoslibrary.googleapis.com": 4,
+   "github.com": 4,
+   "discord.com": 3,
+   "api.imgur.com": 3,
+   "photos.example.com": 2,
+   "cloud.example.com": 2,
+   "up.flickr.com": 2,
+   "apache.org": 2,
+   "xml.org": 2,
+   "www.googleapis.com": 2
+  }
+ },
+ {
+  "file": "scrolltweaks-1.0.5+1.21.5-fabric.jar",
+  "bytes": 9692,
+  "sha256": "d1f7a77010d921bf40e0ef7954c02493d1bd5685de85ad6d016b4665550b633c",
+  "sha1": "62a4da2a6efb6a8a9b34957dff2dcf7a94069aba",
+  "expected_sha1": "2cc53863e9878b61d82e7e832b6f391ff48b37a9",
+  "fabric": {
+   "id": "scrolltweaks",
+   "version": "1.0.5",
+   "name": "Scroll Tweaks",
+   "description": "Customizable hotbar scrolling.",
+   "license": "LGPL-3.0",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": ">=1.21.5",
+    "java": ">=17",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 20,
+  "classes": 4,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "Searchables-fabric-1.21.11-1.0.4.jar",
+  "bytes": 65191,
+  "sha256": "ae6c025328d3319807ba31091c04f0d6ffdd803c9be8477a94ac8695c96fd16e",
+  "sha1": "2a9a5bcd6ffd9954e8ad3102a30f01d61d2745c7",
+  "expected_sha1": "32d0edf6f65aa9d7b33312a14cd5125aad189850",
+  "fabric": {
+   "id": "searchables",
+   "version": "1.0.4",
+   "name": "Searchables",
+   "description": "A library mod to facilitate adding search bars with auto complete and search types.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.2",
+    "java": ">=21",
+    "minecraft": "1.21.11"
+   },
+   "entrypoints": [],
+   "mixins": 2,
+   "authors": [
+    "Jaredlll08"
+   ]
+  },
+  "entries": 90,
+  "classes": 41,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "secureskins-1.0.0+1.21.10-fabric.jar",
+  "bytes": 5089,
+  "sha256": "c24fd853b0d0753904919a9ed6e5d01ba623fa8d36967adc7c57ebf7274bffcd",
+  "sha1": "f64e91762091f0dc384a5fa20e4c7bb908d0cd31",
+  "expected_sha1": "2c33c96b775a614766681d40e3de3b51309ec544",
+  "fabric": {
+   "id": "secureskins",
+   "version": "1.0.0",
+   "name": "Secure Skins",
+   "description": "Make skin downloads use HTTPS",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": ">=1.21.10",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 16,
+  "classes": 2,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "servercore-fabric-1.5.15+1.21.11.jar",
+  "bytes": 899562,
+  "sha256": "07fcdd9165d0902988578ec5a50fbb851984d152ff6a132a63a9beeec88b6d54",
+  "sha1": "a77f309286fb522cdc66ed4f5416df366a2265b6",
+  "expected_sha1": "c3c6ec10b0ceddaa8f1ef53ffe57db57b4e8638f",
+  "fabric": {
+   "id": "servercore",
+   "version": "1.5.15+1.21.11",
+   "name": "ServerCore",
+   "description": "A Fabric mod that aims to optimize the minecraft server.",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": ">=1.21.11-",
+    "fabric-api-base": "*",
+    "fabric-command-api-v2": "*",
+    "fabric-lifecycle-events-v1": "*"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 2,
+   "authors": [
+    "Wesley1808"
+   ]
+  },
+  "entries": 209,
+  "classes": 133,
+  "nested_jars": [
+   "META-INF/jars/dazzleconf-core-1.3.0-M2.jar",
+   "META-INF/jars/dazzleconf-ext-snakeyaml-1.3.0-M2.jar",
+   "META-INF/jars/fabric-permissions-api-0.6.0.jar",
+   "META-INF/jars/placeholder-api-2.8.1+1.21.10.jar",
+   "META-INF/jars/snakeyaml-2.5.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "yaml-online-parser.appspot.com": 1
+  }
+ },
+ {
+  "file": "shaketweaks-1.2.1+1.21.11-fabric.jar",
+  "bytes": 130697,
+  "sha256": "a7de51d0c71164e6ac6e8f553d0ea0c555a279c22fd484c30fd0290cf8057cde",
+  "sha1": "c47ecaf9358dd057b0c453407f970266c7e48ce2",
+  "expected_sha1": "a8a08c0665076d656b9f3ff4b9ced68ea5a0144f",
+  "fabric": {
+   "id": "shaketweaks",
+   "version": "1.2.1",
+   "name": "Shake Tweaks",
+   "description": "Small tweaks to the shake effect of the screen and hand!",
+   "license": "LGPL-3.0",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.11",
+    "java": ">=17",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 26,
+  "classes": 7,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1,
+   "curseforge.com": 1
+  }
+ },
+ {
+  "file": "ShieldFixes-2.1.0+1.21.11.jar",
+  "bytes": 18661,
+  "sha256": "e9fb6ae1bd638980fa40e378ad00aa6c45d1ad7bfa0f77705a63eb517993e3d2",
+  "sha1": "0c59f2f79b83698e88a3216e5e342a23c5129acf",
+  "expected_sha1": "936f01cce1b994a6b8934065f9f02238473df61d",
+  "fabric": {
+   "id": "shieldfixes",
+   "version": "2.1.0+1.21.11",
+   "name": "Shield Fixes",
+   "description": "Resolves issues with shield sounds and corrects the animation glitch where the player's shield doesn't display blocking properly",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "walksylib": ">=2.0.0"
+   },
+   "entrypoints": [
+    "main",
+    "walksylib"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Walksy"
+   ]
+  },
+  "entries": 26,
+  "classes": 12,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "discord.com": 1
+  }
+ },
+ {
+  "file": "ShieldStatus-4.2.1+1.21.11.jar",
+  "bytes": 34821,
+  "sha256": "5ce31cc8ad102450131750931c169007d9b0ba7cdfb1db3ce5bea766943dbada",
+  "sha1": "1c7dd09383f5424e1e1858b85e19fe1647fa6caa",
+  "expected_sha1": "fd4f5c182196d9b764f707bbe154e2528f19d4f6",
+  "fabric": {
+   "id": "shieldstatus",
+   "version": "4.2.1+1.21.11",
+   "name": "Shield Status",
+   "description": "Represents shield states using colors & textures",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "walksylib": ">=2.0.0"
+   },
+   "entrypoints": [
+    "main",
+    "walksylib"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Walksy"
+   ]
+  },
+  "entries": 30,
+  "classes": 14,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "discord.com": 1
+  }
+ },
+ {
+  "file": "simplenickhider-0.2.0+1.21.10-fabric.jar",
+  "bytes": 130176,
+  "sha256": "a40315b5d06faaca07961b72ff64f4599660fcaf6a44b2bfcf2c6177b11c81f0",
+  "sha1": "b8f9fb8eb35b3eccde0399ff701d6aa233232c28",
+  "expected_sha1": "917f690a08a27ef44fea28a251e9c24a7e029ac9",
+  "fabric": {
+   "id": "simplenickhider",
+   "version": "0.2.0",
+   "name": "Simple Nick Hider",
+   "description": "Quick and simple nick hider!",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=1.21.10",
+    "java": ">=21",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 23,
+  "classes": 6,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "skinlayers3d-fabric-1.12.0-mc1.21.11.jar",
+  "bytes": 1553391,
+  "sha256": "d9fde63f33c23c444f66e72318e97443ba601085464770603c58f3487774b6d0",
+  "sha1": "bd31f6950323f55fa452a187967ebdcf6156e4d4",
+  "expected_sha1": "672b3debe525af671fe35ca346ee388261d75e3e",
+  "fabric": {
+   "id": "skinlayers3d",
+   "version": "1.12.0",
+   "name": "3d-Skin-Layers",
+   "description": "Renders the player skin layer in 3d",
+   "license": "tr7zw Protective License",
+   "depends": {
+    "minecraft": "1.21.x",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "tr7zw"
+   ]
+  },
+  "entries": 127,
+  "classes": 77,
+  "nested_jars": [
+   "META-INF/jars/TRansition-1.0.29-1.21.11-fabric-SNAPSHOT.jar",
+   "META-INF/jars/TRender-1.0.18-1.21.11-fabric-SNAPSHOT.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "skyboxify-3.4+1.21.11-fabric.jar",
+  "bytes": 233034,
+  "sha256": "afb7343b88bb516049078438d15f3771e968864fe4edddd5aea35d178c4fa72e",
+  "sha1": "ed65ac0d86c53b954f343b6c22acb552dac99fda",
+  "expected_sha1": "0698e6e99130f7078f4a6b416badbe6281c635e0",
+  "fabric": {
+   "id": "skyboxify",
+   "version": "3.4",
+   "name": "Skyboxify",
+   "description": "A skybox mod that allows you to use OptiFine skies in Fabric 1.21+",
+   "license": "GPL-3.0-with-linking-exception",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "fabric-resource-loader-v1": "*",
+    "fabric-command-api-v2": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "lowercasebtw",
+    "FlashyReese",
+    "AMereBagatelle"
+   ]
+  },
+  "entries": 116,
+  "classes": 73,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.2.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "discord.gg": 1,
+   "modrinth.com": 1,
+   "legacy.curseforge.com": 1
+  }
+ },
+ {
+  "file": "slipstream-1.21.11-fabric-0.2.0.jar",
+  "bytes": 198979,
+  "sha256": "88789aa8c6d98f5c8484836185daa669c974ba4344fe27812c6adab9806fd84b",
+  "sha1": "cd8df1335435a560edf37f8b8afeb6ca082f0add",
+  "expected_sha1": "cd8df1335435a560edf37f8b8afeb6ca082f0add",
+  "fabric": {
+   "id": "slipstream",
+   "version": "0.2.0",
+   "name": "Slipstream",
+   "description": "Optimized frame presentation",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": ">=1.21.5 <=1.21.11",
+    "java": ">=21"
+   },
+   "mixins": 1,
+   "authors": [
+    "rdh"
+   ]
+  },
+  "entries": 26,
+  "classes": 14,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {}
+ },
+ {
+  "file": "smartsearch-1.2.2.jar",
+  "bytes": 61227218,
+  "sha256": "573015c7e7acf3cf65ba29244a5e898bcb55a3d36e657e0429a99466558c1ed9",
+  "sha1": "89c4960683113beb7c806315bc05ea4f40f2be31",
+  "expected_sha1": "89c4960683113beb7c806315bc05ea4f40f2be31",
+  "fabric": {
+   "id": "smartsearch",
+   "version": "1.2.2+fabric",
+   "name": "SmartSearch",
+   "environment": "client",
+   "depends": {
+    "java": ">=21",
+    "oneconfigv1": ">=1.5.0"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "authors": [
+    "Polyfrost",
+    "DeDiamondPro"
+   ]
+  },
+  "entries": 88,
+  "classes": 62,
+  "nested_jars": [
+   "META-INF/jars/api-0.36.0.jar",
+   "META-INF/jars/langchain4j-core-1.18.1.jar",
+   "META-INF/jars/langchain4j-embeddings-1.18.1-beta28.jar",
+   "META-INF/jars/lucene-analysis-common-10.5.0.jar",
+   "META-INF/jars/lucene-core-10.5.0.jar",
+   "META-INF/jars/onnxruntime-1.27.0.jar",
+   "META-INF/jars/tokenizers-0.36.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 854,
+   "Polyfrost": 1
+  },
+  "suspicious": {},
+  "domains": {
+   "data-v2.polyfrost.org": 4
+  }
+ },
+ {
+  "file": "SmoothScrollingRefurbished+1.21.10-1.5.2.jar",
+  "bytes": 6922,
+  "sha256": "d79f255bf525c1fb4c8b4e6cf5a53d3bd5396e41b4a1f0f29ddbf20179206af8",
+  "sha1": "570ec805494a2d728191939b8d11f09639eb6813",
+  "expected_sha1": "c82d755a9142267b3dea5e03ad7be3280c293b98",
+  "fabric": {
+   "id": "smoothscrollingrefurbished",
+   "version": "1.5.2",
+   "name": "Smooth Scrolling Refurbished",
+   "description": "Changes most scrollbars in the game to scroll smoothly.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": ">=1.21.9",
+    "java": ">=21"
+   },
+   "entrypoints": [],
+   "mixins": 1,
+   "authors": [
+    "JustAlittleWolf"
+   ]
+  },
+  "entries": 12,
+  "classes": 3,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "smoothskies-2.10.13+1.21.11-fabric.jar",
+  "bytes": 134793,
+  "sha256": "d7b926cf594ad93d0afd31da3f655042befbab9c88793c04361b16baa59a0aee",
+  "sha1": "621a0b271ec4589f158934c8a4ed81453b1c143c",
+  "expected_sha1": "c9afb4da58497312db3f4fbfb0d9fecf3f797a3e",
+  "fabric": {
+   "id": "smoothskies",
+   "version": "2.10.13",
+   "name": "Smooth Skies",
+   "description": "Fixes several skybox related graphical issues.",
+   "license": "LGPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.3",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+   },
+   "entrypoints": [
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Microcontrollers"
+   ]
+  },
+  "entries": 28,
+  "classes": 8,
+  "nested_jars": [
+   "META-INF/jars/mixinconstraints-1.1.0.jar",
+   "META-INF/jars/mixinsquared-fabric-0.3.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 2,
+   "codeberg.org": 2,
+   "ko-fi.com": 1,
+   "discord.gg": 1,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "sodium-extra-fabric-0.9.6+mc1.21.11.jar",
+  "bytes": 481619,
+  "sha256": "53b1b73b3579c27d65f05c64d345e92f43ff5cef4279de6d5ba5b8c87b820c59",
+  "sha1": "0ee46a5be372a74b2b3e2582ed20def11834db11",
+  "expected_sha1": "10b81b211dd6ffb2b955797e68ef486c7a356254",
+  "fabric": {
+   "id": "sodium-extra",
+   "version": "0.9.6+mc1.21.11",
+   "name": "Sodium Extra",
+   "description": "Features that shouldn't be in Sodium.",
+   "license": "LGPLv3",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.20.1",
+    "sodium": "0.8.15+mc1.21.11",
+    "minecraft": "1.21.11"
+   },
+   "entrypoints": [
+    "preLaunch",
+    "sodium:config_api_user"
+   ],
+   "mixins": 1,
+   "authors": [
+    {
+     "name": "FlashyReese",
+     "contact": {
+      "homepage": "https://flashyreese.me"
+     }
+    }
+   ]
+  },
+  "entries": 210,
+  "classes": 111,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 4,
+   "flashyreese.me": 2,
+   "modrinth.com": 2,
+   "ko-fi.com": 2,
+   "fsf.org": 1,
+   "crowdin.com": 1,
+   "curseforge.com": 1
+  }
+ },
+ {
+  "file": "sodium-fabric-0.8.15+mc1.21.11.jar",
+  "bytes": 1890574,
+  "sha256": "ad26ca118e23803576f9bdd0ee55ac6a43c7a3d0df4c49abcfa739d25976f8ef",
+  "sha1": "cfbcbfcf11c3b2e8a61ab49e076462c1eb869757",
+  "expected_sha1": "16491ddd2d516aef2d1c59a018630883911e3ff4",
+  "fabric": {
+   "id": "sodium",
+   "version": "0.8.15+mc1.21.11",
+   "name": "Sodium",
+   "description": "Sodium is a powerful rendering engine for Minecraft which greatly improves frame rates and micro-stutter, while fixing many graphical issues",
+   "license": "Polyform-Shield-1.0.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-block-view-api-v2": "*",
+    "fabric-rendering-fluids-v1": ">=2.0.0",
+    "fabric-resource-loader-v0": "*"
+   },
+   "entrypoints": [
+    "client",
+    "preLaunch"
+   ],
+   "mixins": 3,
+   "authors": [
+    {
+     "name": "JellySquid (jellysquid3)",
+     "contact": {
+      "email": "jellysquid@pm.me",
+      "homepage": "https://jellysquid.me"
+     }
+    }
+   ]
+  },
+  "entries": 1102,
+  "classes": 812,
+  "nested_jars": [
+   "META-INF/jars/fabric-api-base-1.0.5+4ebb5c083e.jar",
+   "META-INF/jars/fabric-block-view-api-v2-1.0.39+4ebb5c083e.jar",
+   "META-INF/jars/fabric-lifecycle-events-v1-2.6.15+4ebb5c083e.jar",
+   "META-INF/jars/fabric-renderer-api-v1-8.0.0+f4ffd2e53e.jar",
+   "META-INF/jars/fabric-rendering-fluids-v1-3.1.43+4ebb5c083e.jar",
+   "META-INF/jars/fabric-rendering-v1-16.2.7+f4ffd2e53e.jar",
+   "META-INF/jars/fabric-resource-loader-v0-3.3.4+4fc5413f3e.jar",
+   "META-INF/jars/fabric-resource-loader-v1-1.0.10+78c8b4663e.jar",
+   "META-INF/jars/fabric-transitive-access-wideners-v1-7.0.8+0107c3da3e.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {
+   "defineClass": 1
+  },
+  "domains": {
+   "link.caffeinemc.net": 12,
+   "github.com": 9,
+   "caffeinemc.net": 4,
+   "jellysquid.me": 1,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "sodium-shadowy-path-blocks-fabric-6.0.0.jar",
+  "bytes": 35932,
+  "sha256": "21e34af237ee8c4e1a540fee838ca88b2437642cc9f86d183ac0b6bafef3836e",
+  "sha1": "b019758e5d32bb546455d0fe200fa5687303eb1e",
+  "expected_sha1": "8195c99b870e7d961d61453e0e3192bbaf1d97f5",
+  "fabric": {
+   "id": "sspb",
+   "version": "6.0.0",
+   "name": "Sodium Shadowy Path Blocks",
+   "description": "SSPB reintroduces vanilla-like smooth lighting to non-full blocks (e.g. dirt paths and how they have dark shading when directly next to a full block) when using Sodium.",
+   "license": "LGPLv3",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.16.0",
+    "sodium": ">=0.8.0",
+    "minecraft": ">=1.21.11"
+   },
+   "entrypoints": [
+    "client",
+    "sodium:config_api_user"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Rynnavinx"
+   ]
+  },
+  "entries": 44,
+  "classes": 10,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "soundtweaks-1.0.2+1.21.11.jar",
+  "bytes": 24257,
+  "sha256": "71dc05e8ebf122811a3864928974024c70608d8b498e7b847cf90a02e699ec76",
+  "sha1": "02df7db355d294155e08baa5955f7c5196dbea6e",
+  "expected_sha1": "02df7db355d294155e08baa5955f7c5196dbea6e",
+  "fabric": {
+   "id": "soundtweaks",
+   "version": "1.0.2",
+   "name": "SoundTweaks",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.3",
+    "fabric-language-kotlin": "*",
+    "oneconfigv1": ">=1.8.0"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost",
+    "j10a1n15"
+   ]
+  },
+  "entries": 16,
+  "classes": 5,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 1,
+   "polyfrost": 53
+  },
+  "suspicious": {},
+  "domains": {}
+ },
+ {
+  "file": "spark-1.10.170-fabric.jar",
+  "bytes": 3890278,
+  "sha256": "947d0aaf283f0d6bb91a78c575ffaa8605317117109146989367ec40c90bfe35",
+  "sha1": "cae372fc5532ce48841f47f77c5ca99f165cccd0",
+  "expected_sha1": "2a3745baa44e11672c4befe3beeccef758581f80",
+  "fabric": {
+   "id": "spark",
+   "version": "1.10.170",
+   "name": "spark",
+   "description": "spark is a performance profiling plugin/mod for Minecraft clients, servers and proxies.",
+   "license": "GNU General Public License v3.0",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.4.0",
+    "fabric-api-base": "*",
+    "fabric-command-api-v2": "*",
+    "fabric-lifecycle-events-v1": "*",
+    "fabric-permissions-api-v0": "*"
+   },
+   "entrypoints": [
+    "client",
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Luck"
+   ]
+  },
+  "entries": 1811,
+  "classes": 1677,
+  "nested_jars": [
+   "META-INF/jars/fabric-permissions-api-0.6.1.jar"
+  ],
+  "native_entries": [
+   "spark-native/linux/aarch64/libasyncProfiler.so",
+   "spark-native/linux/amd64/libasyncProfiler.so",
+   "spark-native/macos/libasyncProfiler.so",
+   "win32-x86-64/attach_hotspot_windows.dll",
+   "win32-x86/attach_hotspot_windows.dll"
+  ],
+  "branding": {},
+  "suspicious": {
+   "ProcessBuilder": 7,
+   "URLClassLoader": 4
+  },
+  "domains": {
+   "spark.lucko.me": 7,
+   "github.com": 3,
+   "spark-usercontent.lucko.me": 1,
+   "docs.advntr.dev": 1
+  }
+ },
+ {
+  "file": "StackDeobfuscatorFabric-1.4.3+08e71cc.jar",
+  "bytes": 283193,
+  "sha256": "dbbad14c15bdaf3f216eead24dc11d5325492057703a1868326152f82519c961",
+  "sha1": "fe57a455ae80c13e15474c7d241f66d1f1f2439c",
+  "expected_sha1": "c36982af69e6d9d9dbac52e4d6c43e8a64fc6163",
+  "fabric": {
+   "id": "stackdeobfuscator",
+   "version": "1.4.3+08e71cc",
+   "name": "StackDeobfuscator",
+   "description": "Deobfuscates stacktraces to yarn/quilt/mojang mappings",
+   "license": "LGPL-3.0-only",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.14.11",
+    "minecraft": ">=1.14-alpha.18.49.a",
+    "java": ">=17"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "booky10"
+   ]
+  },
+  "entries": 25,
+  "classes": 7,
+  "nested_jars": [
+   "META-INF/jars/StackDeobfuscatorCommon-1.4.3+08e71cc.jar",
+   "META-INF/jars/mapping-io-0.6.1.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 4,
+   "discord.gg": 1,
+   "modrinth.com": 1,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "status-effect-bars-1.0.10.jar",
+  "bytes": 47295,
+  "sha256": "bfac1067db6840dae2e1a1f77e982395ee4a817c57491c7fec483bc58ccf0636",
+  "sha1": "8139844881a40f6f1008369338ae746cde517ab1",
+  "expected_sha1": "0cd06e44bff08c9a05f7d96249b267fc77c56cc8",
+  "fabric": {
+   "id": "status-effect-bars",
+   "version": "1.0.10",
+   "name": "Status Effect Bars",
+   "description": "Adds small customizable bars to the status effects overlay and in the inventory to show the remaining duration of effects.",
+   "license": "LGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": ">=1.21.11- <26",
+    "java": ">=21",
+    "cloth-config2": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "A5b84"
+   ]
+  },
+  "entries": 42,
+  "classes": 15,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "www.curseforge.com": 1
+  }
+ },
+ {
+  "file": "structure_layout_optimizer-1.1.5+1.21.11-fabric.jar",
+  "bytes": 104417,
+  "sha256": "08a712c6f5ce604274ff9302dd013bce47d3dd91144ea565cb05714bb663a16b",
+  "sha1": "291202ab56493b38f17d97947ae89fff3547d235",
+  "expected_sha1": "291202ab56493b38f17d97947ae89fff3547d235",
+  "fabric": {
+   "id": "structure_layout_optimizer",
+   "version": "1.1.5+1.21.11-fabric",
+   "name": "Structure Layout Optimizer",
+   "description": "An attempt at optimizing jigsaw generation",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": ">=1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "resourcefulconfig": "*"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "TelepathicGrunt"
+   ]
+  },
+  "entries": 61,
+  "classes": 41,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 5,
+   "www.curseforge.com": 2,
+   "modrinth.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "tcdcommons-5.1.0+fabric-1.21.11.jar",
+  "bytes": 451715,
+  "sha256": "70cf24d9e7e3a51309b1eeee7196def336c09b4fa3f22615e4bc6d1b1fffa2c1",
+  "sha1": "2ad3dedb1a0a1c81586e368ff0942e014ffdc51e",
+  "expected_sha1": "c8acc1e0b48af47a98a13602719574e9793fb495",
+  "fabric": {
+   "id": "tcdcommons",
+   "version": "5.1.0+fabric-1.21.11",
+   "name": "TCDCommons API",
+   "description": "TheCSDev's personal Minecraft modding library.",
+   "license": "All rights reserved",
+   "environment": "*",
+   "depends": {
+    "java": ">=21",
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.18.2",
+    "fabric-api": ">=0.139.5"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "server"
+   ],
+   "mixins": 4,
+   "authors": [
+    "TheCSDev"
+   ]
+  },
+  "entries": 324,
+  "classes": 218,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "thecsdev.com": 6
+  }
+ },
+ {
+  "file": "tekst-2.3.0+1.21.11.jar",
+  "bytes": 67409,
+  "sha256": "ab0fc3464b3257e17cb9273ffae18c1b966f88920514b2932e0e458794ffbc60",
+  "sha1": "7e1ed8d8a34fdea9d0d865a64bf2f4468fa0a91d",
+  "expected_sha1": "ad68267bb3e1dec4fe7e9fef2f375ee618e029ad",
+  "fabric": {
+   "id": "tekst",
+   "version": "2.3.0+1.21.11",
+   "name": "Tekst",
+   "description": "Doing silly stuff to optimize Text rendering.",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "oneconfigv1": "*",
+    "polydium": ">=1.4.29",
+    "sodium": "*"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Tektonikal"
+   ]
+  },
+  "entries": 43,
+  "classes": 31,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "polyfrost": 7
+  },
+  "suspicious": {},
+  "domains": {
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "tooltip-scroll-1.5.1+1.21.10.jar",
+  "bytes": 71754,
+  "sha256": "8d72a4b823d3c7058485e74163b9f43f0fe602a5420e12e5aed3a2509da45feb",
+  "sha1": "551da9efbeb8375617aabd1219fbd3f9379ba128",
+  "expected_sha1": "cf4adde9c92d15f1817ee6126ee794633ea1ca9e",
+  "fabric": {
+   "id": "tooltipscroll",
+   "version": "1.5.1+1.21.10",
+   "name": "Tooltip Scroll",
+   "description": "Allows the tooltip GUI to be moved with the scrollwheel or configurable keys.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.9",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Provismet"
+   ]
+  },
+  "entries": 33,
+  "classes": 12,
+  "nested_jars": [
+   "META-INF/jars/lilylib-4.0.1-mc1.21.10.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3
+  }
+ },
+ {
+  "file": "ukulib-1.10.2+1.21.11.jar",
+  "bytes": 336247,
+  "sha256": "776b5ba7b3d999dd6191cf13b3b3f0acc5f45cc033fc4c5ce1455047142d5ccf",
+  "sha1": "f853a6901f1f0ae23169f0d9e7d12b5feedddd68",
+  "expected_sha1": "8dfeaf1cacb1dce35c06489d99f193e538a3827f",
+  "fabric": {
+   "id": "ukulib",
+   "version": "1.10.2+1.21.11",
+   "name": "ukulib",
+   "description": "small utility library used in my mods",
+   "license": "MPL-2.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "~1.21.11",
+    "fabricloader": ">=0.17",
+    "fabric-resource-loader-v1": "*",
+    "fabric-command-api-v2": "*",
+    "fabric-key-binding-api-v1": "*"
+   },
+   "entrypoints": [
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "uku"
+   ]
+  },
+  "entries": 84,
+  "classes": 50,
+  "nested_jars": [
+   "META-INF/jars/fabric-command-api-v2-2.4.6+4ebb5c0853.jar",
+   "META-INF/jars/fabric-key-binding-api-v1-1.1.7+4fc5413f53.jar",
+   "META-INF/jars/fabric-resource-loader-v1-1.0.10+78c8b46653.jar",
+   "META-INF/jars/toml4j-0.7.2.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "modrinth.com": 1,
+   "uku3lig.net": 1,
+   "api.mclo.gs": 1
+  }
+ },
+ {
+  "file": "ukus-armor-hud-0.10.2+mc1.21.11.jar",
+  "bytes": 46623,
+  "sha256": "b59fc6d90ae35b64d45f7ca17cb963a95fc6bbb6e377983d03420d8e3a59da5b",
+  "sha1": "f080191a3abc7041e26c13b4d369275629272a6e",
+  "expected_sha1": "e11951aab0ff32626feb48045da0574260784543",
+  "fabric": {
+   "id": "ukus-armor-hud",
+   "version": "0.10.2+mc1.21.11",
+   "name": "uku's Armor HUD",
+   "description": "This mod adds a minimalistic vanilla-like widget that shows your armor items and a warning if durability is low enough. Forked by uku.",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "minecraft": ">=1.21.11",
+    "fabricloader": ">=0.17",
+    "ukulib": "^1.10.0",
+    "fabric-resource-loader-v1": "*"
+   },
+   "entrypoints": [
+    "main",
+    "ukulib"
+   ],
+   "mixins": 1,
+   "authors": [
+    "BerdinskiyBear",
+    "uku"
+   ]
+  },
+  "entries": 39,
+  "classes": 19,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "UniLib-1.2.1+1.21.11-fabric.jar",
+  "bytes": 1849136,
+  "sha256": "7e36206791d76db6249bedd4c823a9ed9840b49b8c2f355cdcb147ce5601af52",
+  "sha1": "595e65b23bab63ab90aaa05c0901d74c2fba1dcd",
+  "expected_sha1": "74f50874b3e9551f0df33c272ce62f5856acdd7d",
+  "fabric": {
+   "id": "unilib",
+   "version": "1.2.1",
+   "name": "UniLib",
+   "description": "A common set of Utilities, designed for over 50 versions of Minecraft!",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.12.0",
+    "minecraft": ">=1.21.11 <1.22",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "authors": [
+    "CDAGaming"
+   ]
+  },
+  "entries": 942,
+  "classes": 799,
+  "nested_jars": [
+   "META-INF/jars/fabric-api-base-1.0.5+4ebb5c0853.jar",
+   "META-INF/jars/fabric-resource-loader-v1-1.0.10+78c8b46653.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {
+   "URLClassLoader": 10,
+   "defineClass": 19,
+   "java.lang.reflect": 3
+  },
+  "domains": {
+   "maven.apache.org": 21,
+   "ns.adobe.com": 13,
+   "github.com": 12,
+   "www.w3.org": 11,
+   "javax.xml.xmlconstants": 6,
+   "xml.org": 4,
+   "apache.org": 3,
+   "opensource.org": 2,
+   "raw.githubusercontent.com": 2,
+   "gitlab.com": 2,
+   "purl.org": 2,
+   "bugs.eclipse.org": 1
+  }
+ },
+ {
+  "file": "vanillahud-3.5.22+1.21.11.jar",
+  "bytes": 430835,
+  "sha256": "a552f75a8096ad1275dba5a2a6cf1a3db3380975121bdbb7361eae7694356464",
+  "sha1": "b4ecb2712d6e926d83751758dd28532e8bbb8689",
+  "expected_sha1": "f627e87513c6681e3dba97bfbe7dbdae7efff8a9",
+  "fabric": {
+   "id": "vanillahud",
+   "version": "3.5.22",
+   "name": "VanillaHUD",
+   "description": "Adds in a load of customization to a few native UI elements such as the bossbar, scoreboard, etc.",
+   "license": "GPL-3.0",
+   "environment": "client",
+   "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "oneconfigv1": ">=1.10.3",
+    "polycompose": ">=3.1.2"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Polyfrost"
+   ]
+  },
+  "entries": 182,
+  "classes": 159,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {
+   "Polyfrost": 3,
+   "polyfrost": 2274
+  },
+  "suspicious": {},
+  "domains": {
+   "polyfrost.org": 1,
+   "github.com": 1,
+   "raw.githubusercontent.com": 1
+  }
+ },
+ {
+  "file": "vmp-fabric-mc1.21.11-0.2.0+beta.7.227-all.jar",
+  "bytes": 243859,
+  "sha256": "66285a4748ad4076415e83f9991b70f04e6ffa89b6433f7518c0ba6781e139a0",
+  "sha1": "02baf1210cc178f39b5016517d169995ad28318d",
+  "expected_sha1": "6d665e488ea4f301d639cdf9fd4abf3ffdb44e0d",
+  "fabric": {
+   "id": "vmp",
+   "version": "0.2.0+beta.7.227+1.21.11",
+   "name": "Very Many Players",
+   "description": "A Fabric mod designed to improve server performance at high playercounts",
+   "license": "MIT",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.14.13",
+    "minecraft": ">=1.20.2-beta.2",
+    "java": ">=17"
+   },
+   "entrypoints": [
+    "main"
+   ],
+   "mixins": 1,
+   "authors": [
+    "ishland"
+   ]
+  },
+  "entries": 157,
+  "classes": 90,
+  "nested_jars": [
+   "META-INF/jars/asyncutil-0.1.0.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2
+  }
+ },
+ {
+  "file": "voicechat-fabric-1.21.11-2.6.24.jar",
+  "bytes": 5596246,
+  "sha256": "80237b62a79ff8afa60d60379ab1b67d52787f718dbfeff3864f6380d2d99809",
+  "sha1": "0a9d6c6d3d398f8e0becf9489f7e88cdc65a2722",
+  "expected_sha1": "5892ae4658614f18ccdc8a9762cebbb83136ae34",
+  "fabric": {
+   "id": "voicechat",
+   "version": "1.21.11-2.6.24",
+   "name": "Simple Voice Chat",
+   "description": "A working voice chat in Minecraft!",
+   "license": "All Rights Reserved",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Max Henkel"
+   ]
+  },
+  "entries": 997,
+  "classes": 700,
+  "nested_jars": [
+   "META-INF/jars/fabric-api-base-1.0.5+4ebb5c0853.jar",
+   "META-INF/jars/fabric-command-api-v2-2.4.6+4ebb5c0853.jar",
+   "META-INF/jars/fabric-key-binding-api-v1-1.1.7+4fc5413f53.jar",
+   "META-INF/jars/fabric-lifecycle-events-v1-2.6.15+4ebb5c0853.jar",
+   "META-INF/jars/fabric-networking-api-v1-5.1.4+4ebb5c0853.jar",
+   "META-INF/jars/fabric-rendering-v1-16.2.5+1fb1cde953.jar",
+   "META-INF/jars/fabric-resource-loader-v0-3.3.4+4fc5413f53.jar",
+   "META-INF/jars/fabric-resource-loader-v1-1.0.10+78c8b46653.jar",
+   "META-INF/jars/voicechat-api-2.6.24.jar"
+  ],
+  "native_entries": [
+   "natives/linux-aarch64/liblame4j.so",
+   "natives/linux-aarch64/libopus4j.so",
+   "natives/linux-aarch64/librnnoise4j.so",
+   "natives/linux-aarch64/libspeex4j.so",
+   "natives/linux-x64/liblame4j.so",
+   "natives/linux-x64/libopus4j.so",
+   "natives/linux-x64/librnnoise4j.so",
+   "natives/linux-x64/libspeex4j.so",
+   "natives/mac-aarch64/liblame4j.dylib",
+   "natives/mac-aarch64/libopus4j.dylib",
+   "natives/mac-aarch64/librnnoise4j.dylib",
+   "natives/mac-aarch64/libspeex4j.dylib",
+   "natives/mac-x64/liblame4j.dylib",
+   "natives/mac-x64/libopus4j.dylib",
+   "natives/mac-x64/librnnoise4j.dylib",
+   "natives/mac-x64/libspeex4j.dylib",
+   "natives/windows-aarch64/liblame4j.dll",
+   "natives/windows-aarch64/libopus4j.dll",
+   "natives/windows-aarch64/librnnoise4j.dll",
+   "natives/windows-aarch64/libspeex4j.dll",
+   "natives/windows-x64/liblame4j.dll",
+   "natives/windows-x64/libopus4j.dll",
+   "natives/windows-x64/librnnoise4j.dll",
+   "natives/windows-x64/libspeex4j.dll"
+  ],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "maven.apache.org": 9,
+   "www.w3.org": 3,
+   "maven.maxhenkel.de": 3,
+   "github.com": 2,
+   "discord.gg": 2,
+   "opus-codec.org": 1,
+   "modrepo.de": 1
+  }
+ },
+ {
+  "file": "WalksyLib-2.0.10+1.21.11.jar",
+  "bytes": 1984179,
+  "sha256": "024f82d151f41ae2015f0ee205c5941f89658fd6353cf50b79237f7c07c3ee21",
+  "sha1": "8b88f8b06e11acf1f657659d8f10b52f77b61178",
+  "expected_sha1": "74d8d6ed327d59b612314a35d0db82412da8dcfa",
+  "fabric": {
+   "id": "walksylib",
+   "version": "2.0.10+1.21.11",
+   "name": "Walksy Lib",
+   "description": "A config library for Walksy's mods",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "Walksy"
+   ]
+  },
+  "entries": 706,
+  "classes": 526,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 9,
+   "api.modrinth.com": 5,
+   "github.com": 2,
+   "discord.com": 1
+  }
+ },
+ {
+  "file": "waveycapes-fabric-1.11.3-mc1.21.11.jar",
+  "bytes": 1519891,
+  "sha256": "debeb8fafdf49dd82bcaab1a3035a771d69e22f930842a256717125578cefe71",
+  "sha1": "9c62c75d1d2341ae13a6741dbe0b4285fcc6d9ad",
+  "expected_sha1": "febaa4519888a17462b74fa591ec5dc8b5d6bcf1",
+  "fabric": {
+   "id": "waveycapes",
+   "version": "1.11.3",
+   "name": "WaveyCapes",
+   "description": "The cape shouldn't be a static slab!",
+   "license": "tr7zw Protective License",
+   "depends": {
+    "minecraft": "1.21.x",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "tr7zw"
+   ]
+  },
+  "entries": 93,
+  "classes": 50,
+  "nested_jars": [
+   "META-INF/jars/TRansition-1.0.27-1.21.11-fabric-SNAPSHOT.jar",
+   "META-INF/jars/TRender-1.0.17-1.21.11-fabric-SNAPSHOT.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "modrinth.com": 1,
+   "github.com": 1,
+   "discord.gg": 1
+  }
+ },
+ {
+  "file": "WindowsPriorityBoost-1.0.0.jar",
+  "bytes": 3126808,
+  "sha256": "ba3419dc547866c6e15755a2f62258760d621585e489d50d80a2e1b9be3ee569",
+  "sha1": "6e7ba827bd16be84fc335d7357e85453e02371f0",
+  "expected_sha1": "1d069d8c141083ac762451ca48514fb3868a976c",
+  "fabric": {
+   "id": "windows-priority-boost",
+   "version": "1.0.0",
+   "name": "Windows Priority Boost",
+   "description": "Registers Minecraft as a game with MMCSS",
+   "license": "MIT",
+   "environment": "client",
+   "depends": {
+    "java": ">=8"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "authors": [
+    {
+     "name": "arcane",
+     "contact": {
+      "homepage": "https://github.com/girlbossdev"
+     }
+    }
+   ]
+  },
+  "entries": 17,
+  "classes": 5,
+  "nested_jars": [
+   "META-INF/jars/jna-5.19.1.jar",
+   "META-INF/jars/jna-platform-5.19.1.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 3
+  }
+ },
+ {
+  "file": "wWaypoints 0.9.1 Fabric 1.21.11.jar",
+  "bytes": 3537878,
+  "sha256": "a4bb8e6aadfa4d6616d91d13ab3d0da33ad0f2b137af4843862bbdefe6cb9579",
+  "sha1": "8b2a671e79d3eccefe2faa658005ad77013e53ad",
+  "expected_sha1": "dfa2bb6bb058bde99cb84a50fac1cf3a1f112369",
+  "fabric": {
+   "id": "wwaypoints",
+   "version": "0.9.1",
+   "name": "wWaypoints",
+   "description": "In-world waypoints with clumps, groups, and a clean editor.",
+   "license": "All Rights Reserved",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+   },
+   "entrypoints": [
+    "client",
+    "main",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "wSmoothie",
+    "Sheet_Ghost"
+   ]
+  },
+  "entries": 1402,
+  "classes": 1304,
+  "nested_jars": [],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "www.patreon.com": 4,
+   "discord.gg": 4,
+   "modrinth.com": 3,
+   "api.mojang.com": 1,
+   "sessionserver.mojang.com": 1,
+   "backend.wsmoothie.com": 1,
+   "api.wsmoothie.com": 1,
+   "mc-heads.net": 1,
+   "github.com": 1
+  }
+ },
+ {
+  "file": "yet_another_config_lib_v3-3.8.2+1.21.11-fabric.jar",
+  "bytes": 1126948,
+  "sha256": "49c279bc28c80ca17d6c21c3dd299ec1c115b892272f21b3f034ed782829babd",
+  "sha1": "f99cda70903f16dd6927a276150b2762b4d5ab66",
+  "expected_sha1": "f99cda70903f16dd6927a276150b2762b4d5ab66",
+  "fabric": {
+   "id": "yet_another_config_lib_v3",
+   "version": "3.8.2+1.21.11-fabric",
+   "name": "YetAnotherConfigLib",
+   "description": "YetAnotherConfigLib (yacl) is just that. A builder-based configuration library for Minecraft.",
+   "license": "LGPL-3.0-or-later",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=17",
+    "fabric-api": ">=0.140.0+1.21.11"
+   },
+   "entrypoints": [
+    "client"
+   ],
+   "mixins": 2,
+   "authors": [
+    "isXander"
+   ]
+  },
+  "entries": 443,
+  "classes": 354,
+  "nested_jars": [
+   "META-INF/jars/common-image-3.12.0.jar",
+   "META-INF/jars/common-io-3.12.0.jar",
+   "META-INF/jars/common-lang-3.12.0.jar",
+   "META-INF/jars/gson-0.2.1.jar",
+   "META-INF/jars/imageio-core-3.12.0.jar",
+   "META-INF/jars/imageio-metadata-3.12.0.jar",
+   "META-INF/jars/imageio-webp-3.12.0.jar",
+   "META-INF/jars/json-0.2.1.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "isxander.dev": 1
+  }
+ },
+ {
+  "file": "zconfig-1.0.0+1.21.x.jar",
+  "bytes": 403923,
+  "sha256": "1d5bb0ad19c2e2ded988b62f147252b647907e1cfc4fda210290b862a8339e7f",
+  "sha1": "a0b12120b80fadfa8683682010f68c291098ee76",
+  "expected_sha1": "cb9fe03e6f64b900317d7edf305c1d7d43412a60",
+  "fabric": {
+   "id": "zconfig",
+   "version": "1.0.0+1.21.x",
+   "name": "ZConfig",
+   "description": "A mixin config mod for zfastnoise",
+   "license": "Mozilla Public License 2.0",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.19.3",
+    "java": ">=21"
+   },
+   "entrypoints": [],
+   "mixins": 0,
+   "authors": [
+    "ZenXArch"
+   ]
+  },
+  "entries": 26,
+  "classes": 11,
+  "nested_jars": [
+   "META-INF/jars/core-3.8.3.jar",
+   "META-INF/jars/toml-3.8.3.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "mastodon.social": 1,
+   "discord.gg": 1,
+   "codeberg.org": 1,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "zfastnoise-1.1.2+1.21.11.jar",
+  "bytes": 48076,
+  "sha256": "7124fdb8b4ee4f6ab1ffa6abcd4e9c69f6e6eba0c5097de2680a64c3fdc09b62",
+  "sha1": "31c1ff42d9ac5fc561a840aed886b8b0aae71986",
+  "expected_sha1": "8eaf8675ab2d608d35799d85c095cfe4b02c94ef",
+  "fabric": {
+   "id": "zfastnoise",
+   "version": "1.1.2+1.21.11",
+   "name": "Fast Noise",
+   "description": "Vanilla worldgen optimization mod",
+   "license": "Mozilla Public License 2.0",
+   "environment": "*",
+   "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "zconfig": ">=1.0.0+1.21.x"
+   },
+   "mixins": 1,
+   "authors": [
+    "ZenXArch"
+   ]
+  },
+  "entries": 49,
+  "classes": 23,
+  "nested_jars": [
+   "META-INF/jars/zfastnoise-ocl-1.0.0-beta.1+1.21.11.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "mastodon.social": 1,
+   "discord.gg": 1,
+   "codeberg.org": 1,
+   "modrinth.com": 1
+  }
+ },
+ {
+  "file": "zoomify-2.15.2+1.21.11.jar",
+  "bytes": 873443,
+  "sha256": "642b498a6802ad3ed7f37e25556139f5f3cb6ee634927695cec70c7c3fa20312",
+  "sha1": "e1f738a9026e9f087d96861935f994b010b8131a",
+  "expected_sha1": "e1f738a9026e9f087d96861935f994b010b8131a",
+  "fabric": {
+   "id": "zoomify",
+   "version": "2.15.2+1.21.11",
+   "name": "Zoomify",
+   "description": "A zoom mod with infinite customizability.",
+   "license": "LGPL-3.0-or-later",
+   "environment": "client",
+   "depends": {
+    "fabricloader": ">=0.18.0",
+    "fabric-language-kotlin": ">=1.13.8+kotlin.2.3.0",
+    "minecraft": "~1.21.11",
+    "java": ">=17",
+    "yet_another_config_lib_v3": ">=3.6.6"
+   },
+   "entrypoints": [
+    "client",
+    "controlify",
+    "modmenu"
+   ],
+   "mixins": 1,
+   "authors": [
+    "isXander"
+   ]
+  },
+  "entries": 189,
+  "classes": 124,
+  "nested_jars": [
+   "META-INF/jars/ktoml-core-jvm-0.7.1.jar"
+  ],
+  "native_entries": [],
+  "branding": {},
+  "suspicious": {},
+  "domains": {
+   "github.com": 2,
+   "isxander.dev": 1
+  }
+ }
+]
