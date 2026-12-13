@@ -384,12 +384,17 @@ pub struct ZipEntryData {
     pub compression: async_zip::Compression,
 }
 
+/// Per-entry cap for the whole-archive readers below. These exist for the
+/// mod-jar brand patcher, whose targets legitimately contain 20-50 MB
+/// native libraries; the 16 MiB metadata cap elsewhere is unchanged.
+const COLLECT_ALL_ENTRY_BYTES: u64 = 512 * 1024 * 1024;
+
 async fn collect_all_entries<R: AsyncBufRead + AsyncSeek + Unpin>(
     mut reader: ZipFileReader<R>,
 ) -> PolyIOResult<Vec<ZipEntryData>> {
     let mut metas: Vec<(String, usize, async_zip::Compression)> = Vec::new();
     for (index, entry) in reader.file().entries().iter().enumerate() {
-        if entry.uncompressed_size() > MAX_ZIP_ENTRY_BYTES {
+        if entry.uncompressed_size() > COLLECT_ALL_ENTRY_BYTES {
             return Err(std::io::Error::new(
                 std::io::ErrorKind::InvalidData,
                 "zip entry exceeds the patcher size cap",

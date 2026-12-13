@@ -19,15 +19,22 @@ use sha2::{Digest, Sha256};
 use tokio::io::AsyncReadExt;
 use twoclient_io::ZipEntryData;
 
-const DOVE_PNG: &[u8] = include_bytes!("../../assets/dove-256.png");
+const DOVE_SVG: &[u8] = include_bytes!("../../assets/dove-logo.svg");
+const WORDMARK_SVG: &[u8] = include_bytes!("../../assets/wordmark-two.svg");
+const MARK_64_PNG: &[u8] = include_bytes!("../../assets/mark_64.png");
+const MARK_128_PNG: &[u8] = include_bytes!("../../assets/mark_128.png");
+const MARK_256_PNG: &[u8] = include_bytes!("../../assets/mark_256.png");
+const WORD_54_PNG: &[u8] = include_bytes!("../../assets/word_54.png");
+const WORD_108_PNG: &[u8] = include_bytes!("../../assets/word_108.png");
+const WORD_216_PNG: &[u8] = include_bytes!("../../assets/word_216.png");
+const BANNER_ICON_PNG: &[u8] = include_bytes!("../../assets/banner-icon-1024.png");
 
-const REPLACEMENTS: [(&[u8], &[u8]); 3] = [
+const REPLACEMENTS: [(&[u8], &[u8]); 4] = [
     (b"OneClient", b"TwoClient"),
     (b"ONECLIENT", b"TWOCLIENT"),
     (b"oneclient", b"twoclient"),
+    (b"Oneclient", b"Twoclient"),
 ];
-
-const LOGO_ENTRIES: [&str; 2] = ["icon.png", "oneconfig-icon.png"];
 const MANIFEST_NAME: &str = ".twoclient-brand-patch.json";
 const MAX_NEST_DEPTH: u32 = 3;
 
@@ -58,30 +65,61 @@ fn patched_name(name: &str) -> String {
     name.replace("OneClient", "TwoClient")
         .replace("ONECLIENT", "TWOCLIENT")
         .replace("oneclient", "twoclient")
+        .replace("Oneclient", "Twoclient")
+}
+
+/// Replacement bytes for known logo/wordmark entries, matched by exact
+/// jar path. The watermark and menu logos are tinted SVGs in the mod, so
+/// currentColor dove/wordmark art inherits the mod's accent color; the
+/// startup splash PNGs are white-on-transparent art from the official
+/// banner, matching the originals' format.
+fn logo_replacement(name: &str, depth: u32, polyplus_jar: bool) -> Option<&'static [u8]> {
+    match name {
+        "assets/polyplus/mainmenu/logo.svg"
+        | "assets/polyplus/mainmenu/footer-logo.svg" => Some(DOVE_SVG),
+        "assets/polyplus/brand/oneclient.svg" => Some(WORDMARK_SVG),
+        "assets/polyplus/startup/mark_64.png" => Some(MARK_64_PNG),
+        "assets/polyplus/startup/mark_128.png" => Some(MARK_128_PNG),
+        "assets/polyplus/startup/mark_256.png" => Some(MARK_256_PNG),
+        "assets/polyplus/startup/word_54.png" => Some(WORD_54_PNG),
+        "assets/polyplus/startup/word_108.png" => Some(WORD_108_PNG),
+        "assets/polyplus/startup/word_216.png" => Some(WORD_216_PNG),
+        _ if depth == 0 && polyplus_jar && name == "icon.png" => Some(BANNER_ICON_PNG),
+        _ if name.rsplit('/').next() == Some("oneconfig-icon.png") => Some(MARK_256_PNG),
+        _ => None,
+    }
 }
 
 async fn patch_entries(
     entries: Vec<ZipEntryData>,
     depth: u32,
+    polyplus_jar: bool,
 ) -> (Vec<ZipEntryData>, bool) {
     let mut changed = false;
     let mut out = Vec::with_capacity(entries.len());
     for mut entry in entries {
-        let new_name = patched_name(&entry.name);
+        // Logo entries keep their exact paths: mod code loads them by
+        // hardcoded resource name (e.g. `brand/oneclient.svg`), so only
+        // the bytes change, never the entry name.
+        let is_logo = logo_replacement(&entry.name, depth, polyplus_jar).is_some();
+        let new_name = if is_logo {
+            entry.name.clone()
+        } else {
+            patched_name(&entry.name)
+        };
         if new_name != entry.name {
             changed = true;
         }
-        let file_name = entry.name.rsplit('/').next().unwrap_or(&entry.name);
-        if LOGO_ENTRIES.contains(&file_name) {
-            if entry.data != DOVE_PNG {
-                entry.data = DOVE_PNG.to_vec();
+        if let Some(replacement) = logo_replacement(&entry.name, depth, polyplus_jar) {
+            if entry.data != replacement {
+                entry.data = replacement.to_vec();
                 changed = true;
             }
         } else if entry.name.ends_with(".jar") && depth < MAX_NEST_DEPTH {
             if let Ok(inner) = twoclient_io::read_all_zip_entries_bytes(entry.data.clone()).await
             {
                 let (patched, inner_changed) =
-                    Box::pin(patch_entries(inner, depth + 1)).await;
+                    Box::pin(patch_entries(inner, depth + 1, polyplus_jar)).await;
                 if inner_changed
                     && let Ok(bytes) = twoclient_io::write_zip_entries_bytes(&patched).await
                 {
@@ -103,7 +141,7 @@ async fn patch_entries(
 #[cfg(test)]
 pub async fn patch_zip_bytes(data: Vec<u8>) -> Option<Vec<u8>> {
     let entries = twoclient_io::read_all_zip_entries_bytes(data).await.ok()?;
-    let (patched, changed) = patch_entries(entries, 0).await;
+    let (patched, changed) = patch_entries(entries, 0, true).await;
     if !changed {
         return None;
     }
@@ -171,7 +209,8 @@ pub async fn patch_mod_jars(mods_dir: &Path) -> usize {
                 continue;
             }
         };
-        let (new_entries, changed) = patch_entries(entries, 0).await;
+        let polyplus_jar = file_name.to_lowercase().contains("polyplus");
+        let (new_entries, changed) = patch_entries(entries, 0, polyplus_jar).await;
         if !changed {
             manifest.insert(file_name, hash);
             dirty = true;
@@ -254,6 +293,11 @@ mod tests {
                     b"OneClient - Minecraft",
                 ),
                 entry("assets/polyplus/lang/en_us.json", b"{\"t\":\"OneClient\"}"),
+                entry("assets/polyplus/mainmenu/logo.svg", b"<svg>star</svg>"),
+                entry("assets/polyplus/brand/oneclient.svg", b"<svg>word</svg>"),
+                entry("assets/polyplus/mainmenu/footer-logo.svg", b"<svg>foot</svg>"),
+                entry("assets/polyplus/startup/mark_128.png", b"old-mark"),
+                entry("assets/polyplus/startup/word_108.png", b"old-word"),
                 entry("icon.png", b"old-star-png-bytes"),
                 entry("META-INF/jars/inner.jar", &inner),
                 entry("untouched.txt", b"hello"),
@@ -283,7 +327,12 @@ mod tests {
             by_name["assets/polyplus/lang/en_us.json"],
             b"{\"t\":\"TwoClient\"}"
         );
-        assert_eq!(by_name["icon.png"], DOVE_PNG);
+        assert_eq!(by_name["icon.png"], BANNER_ICON_PNG);
+        assert_eq!(by_name["assets/polyplus/mainmenu/logo.svg"], DOVE_SVG);
+        assert_eq!(by_name["assets/polyplus/mainmenu/footer-logo.svg"], DOVE_SVG);
+        assert_eq!(by_name["assets/polyplus/brand/oneclient.svg"], WORDMARK_SVG);
+        assert_eq!(by_name["assets/polyplus/startup/mark_128.png"], MARK_128_PNG);
+        assert_eq!(by_name["assets/polyplus/startup/word_108.png"], WORD_108_PNG);
         assert_eq!(by_name["untouched.txt"], b"hello");
 
         let inner_entries =
@@ -295,6 +344,41 @@ mod tests {
             mods.join(MANIFEST_NAME).exists(),
             "manifest persisted for the skip fast-path"
         );
+    }
+
+    #[tokio::test]
+    async fn oversized_entries_do_not_skip_the_whole_jar() {
+        // Regression: PolyPlus ships 18-46 MiB natives; the old 16 MiB
+        // entry cap made the whole jar unreadable to the patcher forever.
+        let dir = TempDir::new().await.unwrap();
+        let mods = dir.dir_path().to_path_buf();
+        let jar = mods.join("polyplus-big.jar");
+        let big = vec![0u8; 20 * 1024 * 1024];
+        make_jar(
+            &jar,
+            &[
+                entry("natives/big.dll", &big),
+                entry("title.txt", b"OneClient"),
+            ],
+        )
+        .await;
+
+        assert_eq!(patch_mod_jars(&mods).await, 1);
+        let entries = twoclient_io::read_all_zip_entries(&jar).await.unwrap();
+        let title = entries.iter().find(|e| e.name == "title.txt").unwrap();
+        assert_eq!(title.data, b"TwoClient");
+        let native = entries.iter().find(|e| e.name == "natives/big.dll").unwrap();
+        assert_eq!(native.data.len(), big.len(), "oversized entry preserved");
+    }
+
+    #[tokio::test]
+    #[ignore = "needs real mod jars: set TWOCLIENT_BRAND_TEST_MODS to a mods dir copy"]
+    async fn patches_real_jars_from_env_dir() {
+        let Some(dir) = std::env::var_os("TWOCLIENT_BRAND_TEST_MODS") else {
+            return;
+        };
+        let patched = patch_mod_jars(Path::new(&dir)).await;
+        assert!(patched >= 1, "expected at least one jar patched");
     }
 
     #[tokio::test]
